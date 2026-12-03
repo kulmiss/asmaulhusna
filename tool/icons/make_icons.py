@@ -1,8 +1,9 @@
 """Draws the launcher icon, splash mark and notification icon.
 
-Original artwork: an 8-point star (khatam) with "٩٩" (99). No people.
+Original artwork: an 8-point star (khatam) with "99" in Latin digits, as
+Somali writes numbers. No people.
 Run:  python3 -I tool/icons/make_icons.py <repo root>
-Needs: Pillow, Playwright + Chrome (for the Arabic digits in the Amiri font).
+Needs: Pillow, Playwright + Chrome (draws the digits in the app's Cormorant font).
 """
 import asyncio
 import math
@@ -15,7 +16,7 @@ from playwright.async_api import async_playwright
 ROOT = pathlib.Path(sys.argv[1]).resolve()
 OUT = ROOT / "assets" / "icon"
 OUT.mkdir(parents=True, exist_ok=True)
-AMIRI = (ROOT / "assets" / "fonts" / "Amiri-Bold.ttf").as_uri()
+DIGITS_FONT = (ROOT / "assets" / "fonts" / "CormorantGaramond-SemiBold.ttf").as_uri()
 
 NIGHT_TOP, NIGHT = "#1E3350", "#0B1626"
 GOLD, GOLD_LIGHT = "#D9B46C", "#F3E3B8"
@@ -31,7 +32,7 @@ def star_points(cx, cy, r, turn):
 
 
 def mark_svg(size, color, scale, digits=True, glow=False):
-    """The khatam + ٩٩ mark, centred, `scale` = share of the canvas used."""
+    """The khatam + "99" mark, centred, `scale` = share of the canvas used."""
     c = size / 2
     r = size * scale / 2
     sq = []
@@ -40,9 +41,11 @@ def mark_svg(size, color, scale, digits=True, glow=False):
     inner = []
     for turn in (0, math.pi / 4):
         inner.append(f'<polygon points="{star_points(c, c, r * 0.80, turn)}"/>')
+    size_px = r * 0.74
     text = (
-        f'<text x="{c}" y="{c + r * 0.27}" text-anchor="middle" '
-        f'font-family="A" font-size="{r * 0.86:.1f}" fill="{color}">٩٩</text>'
+        f'<text x="{c}" y="{c + size_px * 0.31:.1f}" text-anchor="middle" '
+        f'font-family="A" font-weight="600" font-size="{size_px:.1f}" '
+        f'style="font-variant-numeric: lining-nums" fill="{color}">99</text>'
         if digits else ""
     )
     filt = (
@@ -73,7 +76,7 @@ def lattice(size, color, opacity, cell):
 
 def page(svg_body, size, background="transparent"):
     return f"""<!DOCTYPE html><html><head><style>
-    @font-face {{ font-family: A; src: url({AMIRI}); }}
+    @font-face {{ font-family: A; src: url({DIGITS_FONT}); }}
     html,body {{ margin:0; background:{background}; }}
     </style></head><body>
     <svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="0 0 {size} {size}">{svg_body}</svg>
