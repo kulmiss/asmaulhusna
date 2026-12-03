@@ -28,6 +28,7 @@ class DivineName {
     required this.explanation,
     required this.explanationSource,
     required this.spellingRef,
+    this.spellingRefHidden = false,
     required this.status,
   });
 
@@ -56,6 +57,11 @@ class DivineName {
       explanation: text('explanation', allowEmpty: true),
       explanationSource: text('explanation_source', allowEmpty: true),
       spellingRef: text('spelling_ref', allowEmpty: true),
+      spellingRefHidden: switch (json['spelling_ref_hidden']) {
+        final bool b => b,
+        null => false,
+        _ => throw FormatException('Field "spelling_ref_hidden" must be true or false', json),
+      },
       status: ReviewStatus.parse(text('status')),
     );
   }
@@ -74,6 +80,10 @@ class DivineName {
   /// Quran verse ("59:23") the Arabic spelling was copied from, or empty when
   /// the Arabic comes from the hadith text.
   final String spellingRef;
+
+  /// The owner chose not to show the verse number (the verse is not about
+  /// Allah, although the word is spelt the same).
+  final bool spellingRefHidden;
   final ReviewStatus status;
 
   bool get needsReview => status != ReviewStatus.approved;

@@ -11,6 +11,7 @@ The app reads the JSON. **Nothing here was written by AI**: every value is copie
 | `arabic` (when `spelling_ref` is set) | Tanzil Uthmani text v1.1, the word copied **verbatim** from that verse (CC BY 3.0) |
 | `arabic` (when `spelling_ref` is empty) | The vocalised Arabic of Tirmidhi 3507 (the exact name form is not in the Quran) |
 | `transliteration`, `meaning` | Darussalam English translation of Tirmidhi 3507 (sunnah.com). Names 8, 13, 31, 70: Darussalam's Hilali & Khan Quran translation, so no two names share a meaning. Used with permission: see `LICENSE-darussalam.md` |
+| `meaning` of 98 | Owner's choice (Kulmiss) |
 | `meaning_tirmidhi_3507` | The original Tirmidhi 3507 gloss, kept for comparison |
 | `explanation` | Empty: waiting for you to choose a source |
 
@@ -24,14 +25,14 @@ The app reads the JSON. **Nothing here was written by AI**: every value is copie
 - `review_note`: what to check for this row.
 - `status`: `needs_review` → change to `approved` only after you check the row.
 
-## Things to decide (see `review_note`)
+## Decisions so far
 
-1. **The list: Allah + 98 (as in Tirmidhi 3507).** Kept on your instruction, *pending your final
-   confirm* (`list_status` in the JSON).
-2. **One duplicate meaning left: "Guide" (94 Al-Hādī, 98 Ar-Rashīd).** Neither Darussalam source has a
-   second wording. Choose one, or name another source.
-3. **Reference verses**: 15 `spelling_ref` verses do not contain the word "Allah". They are listed
-   with their Arabic text in [`verse-check.md`](verse-check.md).
+1. **List: Allah + 98** (as in Tirmidhi 3507). Kept, *pending your final confirm* (`list_status`).
+2. **Meanings**: Darussalam (Tirmidhi 3507, plus Hilali & Khan for 8, 13, 31, 70), used with permission.
+   98 Ar-Rashīd = "Rightly-Guiding" is **your own wording** (no Darussalam wording exists). No two names
+   share a meaning.
+3. **Verse numbers hidden** for 33, 36, 43, 93, 98 (`spelling_ref_hidden`): those verses are not about
+   Allah. The spelling still comes from that verse. See [`verse-check.md`](verse-check.md).
 
 ## How to fix a row
 

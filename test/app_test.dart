@@ -68,6 +68,17 @@ void main() {
     expect(find.text('Arabic: Jāmiʿ at-Tirmidhī 3507'), findsOneWidget);
   });
 
+  testWidgets('verse number is hidden where the owner chose so (43)', (tester) async {
+    usePhoneSize(tester);
+    await pumpApp(tester);
+    await tester.enterText(find.byKey(const Key('search')), '43');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Al-Karīm'));
+    await tester.pumpAndSettle();
+    expect(find.text('Arabic spelling: from the Qurʾān (Tanzil)'), findsOneWidget);
+    expect(find.textContaining('44:49'), findsNothing);
+  });
+
   testWidgets('favourite from detail shows in Favourites tab and is saved', (tester) async {
     usePhoneSize(tester);
     final app = await pumpApp(tester);

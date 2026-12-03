@@ -57,6 +57,12 @@ void main() {
       expect(() => NamesRepository.parse('{"names": [1]}'), throwsFormatException);
     });
 
+    test('rejects a non-boolean spelling_ref_hidden', () {
+      final c = _content();
+      _names(c)[0]['spelling_ref_hidden'] = 'yes';
+      expect(() => NamesRepository.parse(jsonEncode(c)), throwsFormatException);
+    });
+
     test('approved status is understood', () {
       final c = _content();
       _names(c)[0]['status'] = 'approved';
