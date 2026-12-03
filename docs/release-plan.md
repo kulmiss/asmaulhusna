@@ -16,6 +16,14 @@ Firebase, keystore, Play and audio steps are yours. Setup details are in
 | 6 | Play Console: store listing | You | Texts and pictures from `store/` |
 | 7 | Play Console: app content | You | Privacy policy, Ads: No, Data safety, Content rating, Target audience |
 | 8 | Audio | You | Not needed for 1.0. The player stays hidden. |
+| 9 | Merge the PRs | You | #5 → #6 → #7 → #8 → #9 → #10, each with "Create a merge commit". Build from `main` |
+| 10 | Somali texts | You | Checked in `content/somali-review.csv` (app works without Somali meanings: English is shown) |
+| 11 | Play Console: "Alarms & reminders" | You | If Play asks about exact alarms, answer: *a daily reminder at a time the user picks; the user grants it in phone settings; without it the reminder still works.* If Play refuses, tell me: I switch the reminder back to inexact (one line) |
+| 12 | Release notes | You | Paste `store/release-notes-1.0.0.md` into "What's new" |
+
+**Code side ready (checked 3 Dec 2026):** version 1.0.0 (1), all tests pass, release AAB
+builds, gitleaks clean, accessibility checked in English and Somali, store texts and
+pictures meet Play limits.
 
 Never commit `key.properties`, `*.jks`, `*.keystore` or `google-services.json`.
 CI blocks them, and gitleaks checks every PR.

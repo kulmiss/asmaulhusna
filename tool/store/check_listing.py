@@ -1,7 +1,7 @@
 """Check the Play store texts and graphics against Google Play's limits.
 
-Text: title <= 30, short description <= 80, full description <= 4000
-characters. Graphics: icon 512x512 PNG with alpha (<= 1 MB); feature graphic
+Text: title <= 30, short description <= 80, full description <= 4000,
+release notes <= 500 characters. Graphics: icon 512x512 PNG with alpha (<= 1 MB); feature graphic
 1024x500 without alpha; 2-8 phone screenshots without alpha, 320-3840 px per
 side, long side at most 2x the short side. Exits 1 on any problem.
 
@@ -28,6 +28,12 @@ def main() -> int:
             print(f"{lang.name}/{name}: {n} / {limit}")
             if not text or n > limit:
                 problems.append(f"{lang.name}/{name}: {n} characters (limit {limit})")
+
+    notes = (ROOT / "store/release-notes-1.0.0.md").read_text(encoding="utf-8")
+    en_notes = notes.split("## en-US (max 500 characters)\n", 1)[1].strip()
+    print(f"release notes en-US: {len(en_notes)} / 500")
+    if not en_notes or len(en_notes) > 500:
+        problems.append(f"release notes: {len(en_notes)} characters (limit 500)")
 
     icon = Image.open(GRAPHICS / "icon-512.png")
     if icon.size != (512, 512) or icon.mode != "RGBA" or (GRAPHICS / "icon-512.png").stat().st_size > 1024 * 1024:

@@ -18,6 +18,11 @@ Asmaul Husna helps you learn the 99 Beautiful Names of Allah, one name at a time
 
 ★ DAILY REMINDER (OPTIONAL)
 • One quiet reminder a day with the name of the day, at the time you choose.
+• On time when you allow "Alarms & reminders"; you can say no and it still works.
+
+★ ENGLISH AND SOMALI
+• The whole app in English or Af-Soomaali. Choose on first open, change any time in Settings.
+• The names stay in Arabic with full tashkeel in both languages.
 
 ★ WHERE THE CONTENT COMES FROM
 Every name shows its sources in the app.

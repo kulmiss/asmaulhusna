@@ -13,9 +13,9 @@ class ArabicMarquee extends StatefulWidget {
     super.key,
     required this.text,
     required this.style,
-    this.speed = 26,
+    this.speed = 55,
     this.gap = 72,
-    this.pause = const Duration(milliseconds: 2200),
+    this.pause = const Duration(milliseconds: 1500),
   });
 
   final String text;

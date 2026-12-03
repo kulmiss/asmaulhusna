@@ -17,8 +17,8 @@ collects and why.
 
 ## What stays on your phone only
 
-Your favourites, learned names, quiz results, tasbih counts, theme and
-reminder time are saved only on your phone. We cannot see them. Uninstalling
+Your favourites, learned names, quiz results, tasbih counts, language,
+theme and reminder time are saved only on your phone. We cannot see them. Uninstalling
 the app deletes them.
 
 ## What the app may send (Google Firebase)
@@ -44,6 +44,12 @@ https://policies.google.com/privacy
 
 Analytics data is kept for 2 months (the shortest Analytics setting).
 The Crashlytics dashboard shows crash reports for 90 days.
+
+## Phone permissions
+
+- **Notifications**: only if you turn on the daily reminder or app updates.
+- **Alarms & reminders** (optional): so the daily reminder arrives exactly on
+  time. If you say no, the reminder still works but may come later.
 
 ## Children
 

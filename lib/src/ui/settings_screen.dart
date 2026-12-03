@@ -176,7 +176,20 @@ class _ReminderSettings extends StatelessWidget {
               }
             },
           ),
-          Text(context.strings.reminderNote, style: text.bodySmall),
+          if (reminders.enabled && reminders.onTime)
+            Text(context.strings.reminderOnTime, style: text.bodySmall)
+          else if (reminders.enabled) ...[
+            Text(context.strings.reminderMayBeLate, style: text.bodySmall),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                key: const Key('reminder-on-time'),
+                icon: const Icon(Icons.alarm_on_outlined),
+                label: Text(context.strings.reminderAllowOnTime),
+                onPressed: reminders.askOnTime,
+              ),
+            ),
+          ],
         ],
       ),
     );

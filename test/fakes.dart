@@ -14,6 +14,12 @@ class FakeNotifier implements LocalNotifier {
   final List<int> cancelled = [];
   final List<String> shown = [];
 
+  /// Android "Alarms & reminders" (exact alarms).
+  bool exactAllowed = false;
+  bool grantExactOnAsk = true;
+  int exactAsks = 0;
+  bool? lastExact;
+
   @override
   Future<void> init({required void Function(String? payload) onOpen}) async {}
 
@@ -27,7 +33,20 @@ class FakeNotifier implements LocalNotifier {
   }
 
   @override
-  Future<void> schedule(List<ScheduledNote> notes) async => scheduled.addAll(notes);
+  Future<bool> canScheduleExact() async => exactAllowed;
+
+  @override
+  Future<bool> requestExactPermission() async {
+    exactAsks++;
+    if (grantExactOnAsk) exactAllowed = true;
+    return exactAllowed;
+  }
+
+  @override
+  Future<void> schedule(List<ScheduledNote> notes, {required bool exact}) async {
+    lastExact = exact;
+    scheduled.addAll(notes);
+  }
 
   @override
   Future<void> cancel(Iterable<int> notificationIds) async {

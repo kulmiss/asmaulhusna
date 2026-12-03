@@ -116,7 +116,9 @@ abstract class AppStrings {
   String get reminderHeader;
   String get reminderSwitch;
   String get reminderTime;
-  String get reminderNote;
+  String get reminderOnTime;
+  String get reminderMayBeLate;
+  String get reminderAllowOnTime;
   String get aboutHeader;
   String aboutList(String source);
   String get aboutArabic;
@@ -370,7 +372,12 @@ class AppStringsEn extends AppStrings {
   @override
   String get reminderTime => 'Time';
   @override
-  String get reminderNote => 'It may arrive a few minutes late. This saves battery.';
+  String get reminderOnTime => 'It will arrive on time.';
+  @override
+  String get reminderMayBeLate =>
+      'Android may send it up to an hour late. Allow “Alarms & reminders” so it comes on time.';
+  @override
+  String get reminderAllowOnTime => 'Allow on-time reminders';
   @override
   String get aboutHeader => 'ABOUT THE CONTENT';
   @override
@@ -653,8 +660,12 @@ class AppStringsSo extends AppStrings {
   @override
   String get reminderTime => 'Waqtiga';
   @override
-  String get reminderNote =>
-      'Waxaa laga yaabaa inuu dhowr daqiiqo daaho. Tani waxay badbaadisaa batariga.';
+  String get reminderOnTime => 'Wuxuu iman doonaa waqtigiisa.';
+  @override
+  String get reminderMayBeLate =>
+      'Android-ku wuxuu soo diri karaa ilaa saacad dambe. Oggolow “Alarms & reminders” si uu waqtigiisa u yimaado.';
+  @override
+  String get reminderAllowOnTime => 'Oggolow xasuusin waqtigeeda ah';
   @override
   String get aboutHeader => 'KU SAABSAN QORAALKA';
   @override
