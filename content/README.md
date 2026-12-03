@@ -47,6 +47,9 @@ The app reads the JSON. **Nothing here was written by AI**: every value is copie
   - `meaning` rows: the 99 meanings in Somali. **All empty on purpose**: no verified Somali source yet.
     The app shows the English meaning (with a short note) until you add verified Somali meanings with
     their source in `names-somali.json`.
+  - Sources searched and why none is used yet: [`somali-meanings-sources.md`](somali-meanings-sources.md).
+  - To load your verified file: `python3 -I tool/l10n/import_somali_meanings.py your-file.csv`
+    (columns `id,meaning_so,source`). Each row becomes "Provided by owner, verified", needs review.
 - The 99 names stay in Arabic, and the transliteration stays the same in both languages.
 
 ## How to fix a row
