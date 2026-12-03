@@ -1,0 +1,229 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../app_scope.dart';
+import '../data/divine_name.dart';
+import '../theme/lantern_theme.dart';
+import '../theme/patterns.dart';
+import 'audio_buttons.dart';
+import 'motion.dart';
+import 'widgets.dart';
+
+/// Swipe through [ids], starting at [initialIndex].
+class DetailScreen extends StatefulWidget {
+  const DetailScreen({super.key, required this.ids, required this.initialIndex})
+    : assert(ids.length > 0);
+
+  final List<int> ids;
+  final int initialIndex;
+
+  @override
+  State<DetailScreen> createState() => _DetailScreenState();
+}
+
+class _DetailScreenState extends State<DetailScreen> {
+  late final PageController _pages = PageController(initialPage: widget.initialIndex);
+  late int _index = widget.initialIndex;
+
+  @override
+  void dispose() {
+    _pages.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final scope = AppScope.of(context);
+    final p = LanternPalette.of(context);
+    final current = scope.names.byId(widget.ids[_index]);
+    return Scaffold(
+      extendBodyBehindAppBar: true,
+      appBar: AppBar(
+        title: Text(
+          '${current.id} / ${scope.names.names.length}',
+          style: Theme.of(context).textTheme.labelSmall?.copyWith(fontSize: 13),
+        ),
+        centerTitle: true,
+        actions: [
+          ListenableBuilder(
+            listenable: scope.favourites,
+            builder: (context, _) {
+              final fav = scope.favourites.isFavourite(current.id);
+              return IconButton(
+                key: const Key('favourite'),
+                tooltip: fav ? 'Remove from favourites' : 'Add to favourites',
+                isSelected: fav,
+                color: p.goldText,
+                onPressed: () => scope.favourites.toggle(current.id),
+                icon: const Icon(Icons.favorite_border),
+                selectedIcon: const Icon(Icons.favorite),
+              );
+            },
+          ),
+          const SizedBox(width: 4),
+        ],
+      ),
+      body: LanternBackground(
+        child: PageView.builder(
+          controller: _pages,
+          itemCount: widget.ids.length,
+          onPageChanged: (i) => setState(() => _index = i),
+          itemBuilder: (context, i) => NameDetailView(name: scope.names.byId(widget.ids[i])),
+        ),
+      ),
+    );
+  }
+}
+
+class NameDetailView extends StatelessWidget {
+  const NameDetailView({super.key, required this.name});
+
+  final DivineName name;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = LanternPalette.of(context);
+    final text = Theme.of(context).textTheme;
+    return SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+        children: [
+          FadeIn(child: _ArabicPanel(name: name)),
+          const SizedBox(height: 18),
+          Semantics(
+            header: true,
+            child: Text(
+              name.transliteration,
+              textAlign: TextAlign.center,
+              style: text.headlineMedium,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            name.meaning,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontFamily: AppFonts.display,
+              fontStyle: FontStyle.italic,
+              fontWeight: FontWeight.w500,
+              fontSize: 20,
+              height: 1.3,
+              color: p.goldText,
+            ),
+          ),
+          const SizedBox(height: 14),
+          Center(child: PlayNameButton(id: name.id)),
+          const SizedBox(height: 14),
+          _SourcesCard(name: name),
+        ],
+      ),
+    );
+  }
+}
+
+class _ArabicPanel extends StatelessWidget {
+  const _ArabicPanel({required this.name});
+
+  final DivineName name;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = LanternPalette.of(context);
+    return Semantics(
+      container: true,
+      label: 'Arabic: ${name.transliteration}',
+      excludeSemantics: true,
+      child: Container(
+        decoration: BoxDecoration(
+          color: p.surface.withValues(alpha: 0.75),
+          borderRadius: BorderRadius.circular(22),
+          border: Border.all(color: p.gold.withValues(alpha: 0.8)),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Column(
+          children: [
+            const ArabesqueBand(),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(18, 16, 18, 0),
+              child: CustomPaint(
+                painter: ArchFramePainter(
+                  stroke: p.gold.withValues(alpha: 0.7),
+                  fill: p.gold.withValues(alpha: 0.06),
+                ),
+                child: Container(
+                  height: 190,
+                  alignment: Alignment.center,
+                  padding: const EdgeInsets.fromLTRB(16, 26, 16, 6),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      name.arabic,
+                      textDirection: TextDirection.rtl,
+                      textScaler: TextScaler.noScaling,
+                      style: TextStyle(
+                        fontFamily: AppFonts.arabic,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 66,
+                        height: 1.75,
+                        color: p.arabic,
+                        shadows: [
+                          if (Theme.of(context).brightness == Brightness.dark)
+                            Shadow(color: p.gold.withValues(alpha: 0.35), blurRadius: 22),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 14),
+            const ArabesqueBand(),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _SourcesCard extends StatelessWidget {
+  const _SourcesCard({required this.name});
+
+  final DivineName name;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = LanternPalette.of(context);
+    final text = Theme.of(context).textTheme;
+    final arabicLine = name.spellingFromQuran
+        ? 'Arabic spelling: Qurʾān ${name.spellingRef} (Tanzil)'
+        : 'Arabic: Jāmiʿ at-Tirmidhī 3507';
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: p.surface.withValues(alpha: 0.8),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: p.line),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(child: Text('MEANING & SOURCES', style: text.labelSmall)),
+              if (name.needsReview) const ReviewChip(),
+            ],
+          ),
+          const SizedBox(height: 10),
+          if (name.hasExplanation) ...[
+            Text(name.explanation, style: text.bodyMedium),
+            const SizedBox(height: 6),
+            Text(name.explanationSource, style: text.bodySmall),
+            const SizedBox(height: 12),
+          ],
+          Text(arabicLine, style: text.bodySmall),
+          const SizedBox(height: 4),
+          Text('Meaning: ${name.meaningSource}', style: text.bodySmall),
+        ],
+      ),
+    );
+  }
+}
