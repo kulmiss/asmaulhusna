@@ -25,6 +25,20 @@ final String _hadithArabic =
             as Map<String, Object?>)['arabic']!
         as String;
 
+final Map<String, Object?> _hilali =
+    (jsonDecode(File('tool/sources/hilali-khan-excerpts.json').readAsStringSync())
+            as Map<String, Object?>)['verses']!
+        as Map<String, Object?>;
+
+final String _hadithEnglish =
+    ((((jsonDecode(File('tool/sources/tirmidhi-3507.json').readAsStringSync())
+                            as Map<String, Object?>)['hadiths']!
+                        as List<Object?>)
+                    .single!
+                as Map<String, Object?>)['english']!
+            as Map<String, Object?>)['text']!
+        as String;
+
 const _requiredText = [
   'arabic',
   'arabic_source',
@@ -160,6 +174,40 @@ void main() {
       for (final key in header) {
         expect(csv[key], '${_rows[i][key]}', reason: 'row ${i + 1} $key');
       }
+    }
+  });
+
+  test('list is kept pending the owner final confirm', () {
+    expect(_json['list_status'], 'pending_owner_final_confirm');
+    expect(_rows.first['review_note'], contains('PENDING THE OWNER'));
+  });
+
+  test('every meaning is verbatim from its named Darussalam source', () {
+    for (final r in _rows) {
+      final meaning = r['meaning']! as String;
+      final source = r['meaning_source']! as String;
+      final original = r['meaning_tirmidhi_3507']! as String;
+      expect(_hadithEnglish.toLowerCase(), contains(original.toLowerCase()), reason: '${r['id']}');
+      if (source.contains('Hilali')) {
+        final ref = RegExp(r'Quran (\d+:\d+)').firstMatch(source)!.group(1)!;
+        expect(_hilali[ref]! as String, contains(meaning), reason: '${r['id']} not in $ref');
+      } else {
+        expect(meaning, original, reason: '${r['id']}');
+      }
+    }
+  });
+
+  test('duplicate meanings: only the flagged Guide pair (94, 98) remains', () {
+    final seen = <String, List<int>>{};
+    for (final r in _rows) {
+      seen.putIfAbsent((r['meaning']! as String).toLowerCase(), () => []).add(r['id']! as int);
+    }
+    final dups = seen.values.where((ids) => ids.length > 1).toList();
+    expect(dups, [
+      [94, 98],
+    ]);
+    for (final id in [94, 98]) {
+      expect(_rows[id - 1]['review_note'], contains('owner to choose'));
     }
   });
 

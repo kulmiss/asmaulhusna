@@ -30,6 +30,23 @@ for line in open(TANZIL, encoding="utf-8"):
     s, a, t = line.split("|", 2)
     verses.append((int(s), int(a), t.split(" ")))
 
+HILALI = json.load(open(
+    __import__("os").path.join(__import__("os").path.dirname(TANZIL), "hilali-khan-excerpts.json"),
+    encoding="utf-8"))["verses"]
+
+# Owner asked for a distinct meaning where Tirmidhi 3507 gives the same English
+# word to two names. Tirmidhi 3507 has only one gloss per name, so these come
+# from Darussalam's Hilali & Khan Quran translation, words copied verbatim from
+# the verse where the name appears. id -> (meaning, verse)
+MEANING_FROM_HILALI = {
+    8: ("Watcher over His creatures", "59:23"),   # Al-Muhaimin (Ar-Raqib keeps "Watcher")
+    13: ("Inventor of all things", "59:24"),      # Al-Bari' (Al-Badi' keeps "Originator")
+    31: ("Most Subtle and Courteous", "6:103"),   # Al-Latif (Ar-Ra'uf keeps "Kind")
+    70: ("Omnipotent", "54:55"),                  # Al-Muqtadir (Al-Muqit keeps "Powerful")
+}
+for _id, (_text, _ref) in MEANING_FROM_HILALI.items():
+    assert _text in HILALI[_ref], (_id, _text, _ref)
+
 hadith = [h for h in json.load(open(HADITH, encoding="utf-8"))["hadiths"]
           if h["idInBook"] == 3591][0]
 ar = hadith["arabic"]
@@ -179,11 +196,18 @@ for n, (a_h, (meaning, translit)) in enumerate(zip(names_ar, names_en), start=1)
         "transliteration_source": "Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com",
         "meaning": meaning[0].upper() + meaning[1:],
         "meaning_source": "Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com",
+        "meaning_tirmidhi_3507": meaning[0].upper() + meaning[1:],
         "explanation": "",
         "explanation_source": "PENDING: owner to choose a source",
         "status": "needs_review",
         "review_note": "",
     })
+
+for r in rows:
+    if r["id"] in MEANING_FROM_HILALI:
+        text, ref = MEANING_FROM_HILALI[r["id"]]
+        r["meaning"] = text
+        r["meaning_source"] = f"Hilali & Khan, The Noble Qur'an (Darussalam), words from Quran {ref}, via Tanzil"
 
 _glosses = Counter(r["meaning"].lower() for r in rows)
 for r in rows:
@@ -191,9 +215,12 @@ for r in rows:
     if r["id"] == 1:
         r["transliteration_source"] = "Adapted from 'Allāhu Lā Ilāha Illā Huwa' in the Darussalam translation (sunnah.com): case ending -u dropped"
         r["meaning_source"] = "Darussalam translation (sunnah.com): gloss of the phrase 'Allāhu Lā Ilāha Illā Huwa'"
-        notes.append("Source gloss is for the whole phrase 'Allāhu Lā Ilāha Illā Huwa'. Many popular lists do not count 'Allah' and add Al-Ahad instead: owner to decide.")
+        notes.append("List kept as in Tirmidhi 3507 (Allah + 98) on the owner's instruction: PENDING THE OWNER'S FINAL CONFIRM. Many popular lists do not count 'Allah' and add Al-Ahad instead. The source gloss is for the whole phrase 'Allāhu Lā Ilāha Illā Huwa'.")
+    if r["id"] in MEANING_FROM_HILALI:
+        notes.append(f"Meaning changed from the Tirmidhi gloss '{r['meaning_tirmidhi_3507']}' so it differs from another name. Check.")
     if _glosses[r["meaning"].lower()] > 1:
-        notes.append("Same English gloss as another name: owner may want a clearer meaning.")
+        others = [str(x["id"]) for x in rows if x["meaning"].lower() == r["meaning"].lower() and x["id"] != r["id"]]
+        notes.append(f"Same English gloss as name {', '.join(others)}. No second wording in the Darussalam sources: owner to choose.")
     if not r["quran_match"].startswith("quran_exact"):
         notes.append("Arabic shown from the Tirmidhi text, not Tanzil (no exact nominative name in the Quran). Needs a printed-source check.")
     if r["spelling_ref"] and score(r["spelling_ref"]) == 0:
@@ -206,9 +233,10 @@ json.dump({
     "list": "Jāmiʿ at-Tirmidhī 3507 (narration of al-Walid ibn Muslim)",
     "grade_note": "Darussalam grades the listing as Da'if; the hadith that Allah has 99 names is in Bukhari and Muslim without a list.",
     "status": "needs_review",
+    "list_status": "pending_owner_final_confirm",
     "licences": {
         "tanzil": "Tanzil Quran Text (Uthmani, v1.1) (C) 2007-2026 Tanzil Project, CC BY 3.0, verbatim, https://tanzil.net",
-        "darussalam_english": "English glosses are from the Darussalam translation shown on sunnah.com. Copyright belongs to the publisher. Owner must confirm permission or replace before release.",
+        "darussalam_english": "English transliterations and meanings from Darussalam translations, used with permission granted to Kulmiss (the owner keeps the proof). See content/LICENSE-darussalam.md.",
     },
     "names": rows,
 }, open(OUT_JSON, "w", encoding="utf-8"), ensure_ascii=False, indent=2)

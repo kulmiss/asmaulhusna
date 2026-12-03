@@ -10,7 +10,8 @@ The app reads the JSON. **Nothing here was written by AI**: every value is copie
 | List and order | Jāmiʿ at-Tirmidhī 3507 (narration of al-Walīd ibn Muslim), Arabic text from sunnah.com |
 | `arabic` (when `spelling_ref` is set) | Tanzil Uthmani text v1.1, the word copied **verbatim** from that verse (CC BY 3.0) |
 | `arabic` (when `spelling_ref` is empty) | The vocalised Arabic of Tirmidhi 3507 (the exact name form is not in the Quran) |
-| `transliteration`, `meaning` | Darussalam English translation of Tirmidhi 3507 (sunnah.com) |
+| `transliteration`, `meaning` | Darussalam English translation of Tirmidhi 3507 (sunnah.com). Names 8, 13, 31, 70: Darussalam's Hilali & Khan Quran translation, so no two names share a meaning. Used with permission: see `LICENSE-darussalam.md` |
+| `meaning_tirmidhi_3507` | The original Tirmidhi 3507 gloss, kept for comparison |
 | `explanation` | Empty: waiting for you to choose a source |
 
 ## Columns
@@ -25,14 +26,12 @@ The app reads the JSON. **Nothing here was written by AI**: every value is copie
 
 ## Things to decide (see `review_note`)
 
-1. **Allah + 98, or 99 without Allah?** In this text of Tirmidhi 3507 the count starts with "Allah"
-   and has no "al-Aḥad". Many popular lists leave out "Allah" and add "al-Aḥad".
-2. **Duplicate English glosses** (row ids): Watcher (8, 44), Originator (13, 95), Kind (31, 83),
-   Powerful (40, 70), Guide (94, 98).
-3. **Verses that may not be about Allah**: some `spelling_ref` verses do not contain the word
-   "Allah" (15 rows, e.g. 11:87, 44:49). The spelling is the same word, but check before showing a reference.
-4. **Darussalam licence**: the English glosses are from a published translation. Get permission
-   or replace them before release.
+1. **The list: Allah + 98 (as in Tirmidhi 3507).** Kept on your instruction, *pending your final
+   confirm* (`list_status` in the JSON).
+2. **One duplicate meaning left: "Guide" (94 Al-Hādī, 98 Ar-Rashīd).** Neither Darussalam source has a
+   second wording. Choose one, or name another source.
+3. **Reference verses**: 15 `spelling_ref` verses do not contain the word "Allah". They are listed
+   with their Arabic text in [`verse-check.md`](verse-check.md).
 
 ## How to fix a row
 
