@@ -1,0 +1,153 @@
+import 'dart:async';
+
+import 'package:asmaulhusna/src/notifications/local_notifier.dart';
+import 'package:asmaulhusna/src/push/push_service.dart';
+import 'package:asmaulhusna/src/review/review_controller.dart';
+import 'package:asmaulhusna/src/telemetry/telemetry.dart';
+import 'package:asmaulhusna/src/update/update_controller.dart';
+
+class FakeNotifier implements LocalNotifier {
+  bool allow = true;
+  int permissionAsks = 0;
+  final List<ScheduledNote> scheduled = [];
+  final List<int> cancelled = [];
+  final List<String> shown = [];
+
+  @override
+  Future<void> init({required void Function(String? payload) onOpen}) async {}
+
+  @override
+  Future<String?> launchPayload() async => null;
+
+  @override
+  Future<bool> requestPermission() async {
+    permissionAsks++;
+    return allow;
+  }
+
+  @override
+  Future<void> schedule(List<ScheduledNote> notes) async => scheduled.addAll(notes);
+
+  @override
+  Future<void> cancel(Iterable<int> notificationIds) async {
+    cancelled.addAll(notificationIds);
+    scheduled.removeWhere((n) => notificationIds.contains(n.notificationId));
+  }
+
+  @override
+  Future<void> showNow({
+    required int notificationId,
+    required String channel,
+    required String title,
+    required String body,
+    String? payload,
+  }) async => shown.add(title);
+}
+
+class FakePush implements PushService {
+  FakePush({this.available = true, this.allow = true});
+
+  @override
+  final bool available;
+  bool allow;
+  bool subscribed = false;
+  int subscribeCalls = 0;
+  final messages = StreamController<PushMessage>.broadcast();
+  final opened = StreamController<int>.broadcast();
+
+  @override
+  Future<bool> requestPermission() async => allow;
+
+  @override
+  Future<void> setSubscribed(bool on) async {
+    subscribeCalls++;
+    subscribed = on;
+  }
+
+  @override
+  Stream<PushMessage> get foregroundMessages => messages.stream;
+
+  @override
+  Stream<int> get openedNameIds => opened.stream;
+
+  Future<void> close() async {
+    await messages.close();
+    await opened.close();
+  }
+}
+
+class FakeTelemetry implements Telemetry {
+  FakeTelemetry({this.available = true});
+
+  @override
+  final bool available;
+  final List<String> screens = [];
+  final List<(String, Map<String, Object>)> events = [];
+  final List<Object> errors = [];
+  bool? collection;
+
+  @override
+  void screen(String name) => screens.add(name);
+
+  @override
+  void event(String name, [Map<String, Object> params = const {}]) {
+    // Same rule as the real one: blocked events fail the test.
+    final reason = blockReason(name, params);
+    if (reason != null) throw StateError('Blocked analytics event: $reason');
+    events.add((name, params));
+  }
+
+  @override
+  Future<void> recordError(Object error, StackTrace? stack, {bool fatal = false}) async =>
+      errors.add(error);
+
+  @override
+  Future<void> setCollectionEnabled(bool on) async => collection = on;
+
+  List<String> get eventNames => [for (final e in events) e.$1];
+}
+
+class FakeUpdateService implements UpdateService {
+  PlayUpdateInfo? info;
+  int flexibleStarts = 0;
+  int immediateRuns = 0;
+  int completes = 0;
+  final _downloaded = StreamController<void>.broadcast();
+
+  void finishDownload() => _downloaded.add(null);
+
+  @override
+  Future<PlayUpdateInfo?> check() async => info;
+  @override
+  Future<bool> startFlexible() async {
+    flexibleStarts++;
+    return true;
+  }
+
+  @override
+  Future<void> completeFlexible() async => completes++;
+  @override
+  Future<void> performImmediate() async => immediateRuns++;
+  @override
+  Stream<void> get downloaded => _downloaded.stream;
+
+  Future<void> close() => _downloaded.close();
+}
+
+class FakeFlags implements UpdateFlags {
+  FakeFlags([this.mode = UpdateMode.soft, this.minVersionCode = 0]);
+  UpdateMode mode;
+  int minVersionCode;
+  @override
+  Future<({UpdateMode mode, int minVersionCode})> read() async =>
+      (mode: mode, minVersionCode: minVersionCode);
+}
+
+class FakeReviewService implements ReviewService {
+  bool available = true;
+  int requests = 0;
+  @override
+  Future<bool> isAvailable() async => available;
+  @override
+  Future<void> request() async => requests++;
+}

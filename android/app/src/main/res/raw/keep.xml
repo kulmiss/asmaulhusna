@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Keep icons that are only used from code or by the launcher (notification icon is used in Phase 2). -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/ic_stat_asmaulhusna,@mipmap/ic_launcher_round,@color/notification_gold" />

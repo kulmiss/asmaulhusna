@@ -1,0 +1,84 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# A new push to the same PR cancels the old run.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  secrets:
+    name: Secret scan (gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Install gitleaks
+        env:
+          GITLEAKS_VERSION: 8.30.1
+        run: |
+          curl -sSfL -o gitleaks.tgz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -sSfL -o checksums.txt "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_checksums.txt"
+          grep " gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz$" checksums.txt | sed 's/gitleaks_.*/gitleaks.tgz/' | sha256sum -c -
+          tar -xzf gitleaks.tgz gitleaks
+      - name: Scan all commits
+        run: ./gitleaks git . --redact --verbose --exit-code 1
+      - name: Block secret files by name
+        run: |
+          if git ls-files | grep -E -i '(^|/)(google-services\.json|GoogleService-Info\.plist|firebase_options\.dart|firebase\.json|key\.properties|\.env)$|\.(jks|keystore)$'; then
+            echo "A secret file is committed. Remove it." && exit 1
+          fi
+
+  flutter:
+    name: Analyze, test, build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+      - uses: subosito/flutter-action@v2.23.0
+        with:
+          channel: stable
+          flutter-version: 3.50.1
+          cache: true
+      - run: flutter --version
+      - run: flutter pub get
+      - name: Format check
+        run: dart format --output=none --set-exit-if-changed lib test
+      - name: Analyze (no errors, no warnings, no infos)
+        run: flutter analyze --fatal-infos --fatal-warnings
+      - name: Content files match their sources
+        run: |
+          python3 -I tool/build_names.py tool/sources/quran-uthmani.txt tool/sources/tirmidhi-3507.json content/names-review.json content/names-review.csv > /dev/null
+          git diff --exit-code -- content/
+      - name: Audio tool self-test (synthetic tones only)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          python3 -I tool/audio/prepare_audio.py --self-test
+      - name: Tests (unit, widget, golden)
+        run: flutter test
+      - name: Release build
+        run: flutter build appbundle --release
+      - name: No exact-alarm or advertising-ID permission in the app
+        run: |
+          unzip -p build/app/outputs/bundle/release/app-release.aab base/manifest/AndroidManifest.xml > manifest.pb
+          if grep -a -q -E 'SCHEDULE_EXACT_ALARM|USE_EXACT_ALARM' manifest.pb; then
+            echo "Exact alarm permission found. The reminder must stay inexact." && exit 1
+          fi
+          if grep -a -q -E 'permission\.AD_ID|ACCESS_ADSERVICES|INSTALL_REFERRER' manifest.pb; then
+            echo "Advertising ID permission found. It must be removed." && exit 1
+          fi
+      - name: App size
+        run: |
+          ls -l build/app/outputs/bundle/release/app-release.aab | awk '{printf "AAB size: %.2f MB\n", $5/1048576}' | tee -a "$GITHUB_STEP_SUMMARY"

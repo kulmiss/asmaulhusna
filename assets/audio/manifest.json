@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "note": "Empty on purpose. Add a file here only after the owner approves the recitation set and its licence. Keys are name ids 1-99, values are paths like assets/audio/001.m4a.",
+  "licence": "",
+  "files": {}
+}
