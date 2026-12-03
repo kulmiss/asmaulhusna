@@ -54,6 +54,9 @@ app.*.map.json
 *.keystore
 **/google-services.json
 **/GoogleService-Info.plist
+# Made by `flutterfire configure`. Never commit (public repo).
+lib/firebase_options.dart
+firebase.json
 .env
 .env.*
 

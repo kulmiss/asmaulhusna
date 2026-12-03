@@ -33,7 +33,7 @@ jobs:
         run: ./gitleaks git . --redact --verbose --exit-code 1
       - name: Block secret files by name
         run: |
-          if git ls-files | grep -E -i '(^|/)(google-services\.json|GoogleService-Info\.plist|key\.properties|\.env)$|\.(jks|keystore)$'; then
+          if git ls-files | grep -E -i '(^|/)(google-services\.json|GoogleService-Info\.plist|firebase_options\.dart|firebase\.json|key\.properties|\.env)$|\.(jks|keystore)$'; then
             echo "A secret file is committed. Remove it." && exit 1
           fi
 
