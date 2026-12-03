@@ -23,7 +23,10 @@ The app reads the JSON. **Nothing here was written by AI**: every value is copie
 - `quran_exact_refs`: up to 5 verses with the exact same word.
 - `similar_words_unchecked`: words with similar letters, found by a loose search. Not checked.
 - `review_note`: what to check for this row.
-- `status`: `needs_review` → change to `approved` only after you check the row.
+- `status`: `needs_review` until **you** approve the row. To approve, tell me the row numbers
+  (or add them yourself to `approved_ids` in `tool/sources/approvals.json`). The build script then
+  sets `approved`. When all 99 are approved, the app hides the "Draft content" banner and the
+  "Needs review" badges. Do not edit `status` in the CSV/JSON by hand: CI rebuilds them and would fail.
 
 ## Decisions so far
 

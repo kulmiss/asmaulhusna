@@ -7,10 +7,12 @@ Rules (from the project owner):
   the Quran. Otherwise the vocalised hadith text of Tirmidhi 3507 is used,
   and that source is named.
 - Nothing is invented. Every field names its source. Every row is
-  "needs_review".
+  "needs_review" until the owner lists its id in
+  tool/sources/approvals.json.
 """
 import csv
 import json
+import pathlib
 import re
 import sys
 import unicodedata
@@ -20,6 +22,16 @@ TANZIL = sys.argv[1]
 HADITH = sys.argv[2]
 OUT_JSON = sys.argv[3]
 OUT_CSV = sys.argv[4]
+APPROVALS = pathlib.Path(__file__).resolve().parent / "sources/approvals.json"
+
+_approved = json.load(open(APPROVALS, encoding="utf-8"))["approved_ids"]
+if (
+    not all(isinstance(i, int) and not isinstance(i, bool) for i in _approved)
+    or len(set(_approved)) != len(_approved)
+    or not set(_approved) <= set(range(1, 100))
+):
+    sys.exit(f"{APPROVALS}: approved_ids must be unique whole numbers from 1 to 99")
+APPROVED = set(_approved)
 
 # ---------- load sources ----------
 verses = []  # (sura, aya, [tokens])
@@ -208,7 +220,7 @@ for n, (a_h, (meaning, translit)) in enumerate(zip(names_ar, names_en), start=1)
         "meaning_tirmidhi_3507": meaning[0].upper() + meaning[1:],
         "explanation": "",
         "explanation_source": "PENDING: owner to choose a source",
-        "status": "needs_review",
+        "status": "approved" if n in APPROVED else "needs_review",
         "review_note": "",
     })
 
@@ -251,7 +263,7 @@ for r in rows:
 json.dump({
     "list": "Jāmiʿ at-Tirmidhī 3507 (narration of al-Walid ibn Muslim)",
     "grade_note": "Darussalam grades the listing as Da'if; the hadith that Allah has 99 names is in Bukhari and Muslim without a list.",
-    "status": "needs_review",
+    "status": "approved" if APPROVED == set(range(1, 100)) else "needs_review",
     "list_status": "confirmed_final",
     "licences": {
         "tanzil": "Tanzil Quran Text (Uthmani, v1.1) (C) 2007-2026 Tanzil Project, CC BY 3.0, verbatim, https://tanzil.net",

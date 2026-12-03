@@ -100,11 +100,16 @@ void main() {
     }
   });
 
-  test('nothing is marked approved: everything waits for the owner', () {
-    expect(_json['status'], 'needs_review');
+  test('only names the owner listed in approvals.json are approved', () {
+    final approvals =
+        jsonDecode(File('tool/sources/approvals.json').readAsStringSync()) as Map<String, Object?>;
+    final approved = (approvals['approved_ids']! as List<Object?>).cast<int>().toSet();
     for (final r in _rows) {
-      expect(r['status'], 'needs_review', reason: 'name ${r['id']}');
+      final want = approved.contains(r['id']) ? 'approved' : 'needs_review';
+      expect(r['status'], want, reason: 'name ${r['id']}');
     }
+    final all = approved.length == 99;
+    expect(_json['status'], all ? 'approved' : 'needs_review');
   });
 
   test('every required field and its source is filled in', () {
