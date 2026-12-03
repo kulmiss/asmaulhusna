@@ -230,7 +230,7 @@ for r in rows:
     if r["id"] == 1:
         r["transliteration_source"] = "Adapted from 'Allāhu Lā Ilāha Illā Huwa' in the Darussalam translation (sunnah.com): case ending -u dropped"
         r["meaning_source"] = "Darussalam translation (sunnah.com): gloss of the phrase 'Allāhu Lā Ilāha Illā Huwa'"
-        notes.append("List kept as in Tirmidhi 3507 (Allah + 98) on the owner's instruction: PENDING THE OWNER'S FINAL CONFIRM. Many popular lists do not count 'Allah' and add Al-Ahad instead. The source gloss is for the whole phrase 'Allāhu Lā Ilāha Illā Huwa'.")
+        notes.append("List as in Tirmidhi 3507 (Allah + 98): CONFIRMED FINAL by the owner. The source gloss is for the whole phrase 'Allāhu Lā Ilāha Illā Huwa'.")
     if r["id"] in MEANING_FROM_HILALI:
         notes.append(f"Meaning changed from the Tirmidhi gloss '{r['meaning_tirmidhi_3507']}' so it differs from another name. Check.")
     if _glosses[r["meaning"].lower()] > 1:
@@ -252,7 +252,7 @@ json.dump({
     "list": "Jāmiʿ at-Tirmidhī 3507 (narration of al-Walid ibn Muslim)",
     "grade_note": "Darussalam grades the listing as Da'if; the hadith that Allah has 99 names is in Bukhari and Muslim without a list.",
     "status": "needs_review",
-    "list_status": "pending_owner_final_confirm",
+    "list_status": "confirmed_final",
     "licences": {
         "tanzil": "Tanzil Quran Text (Uthmani, v1.1) (C) 2007-2026 Tanzil Project, CC BY 3.0, verbatim, https://tanzil.net",
         "darussalam_english": "English transliterations and meanings from Darussalam translations, used with permission granted to Kulmiss (the owner keeps the proof). See content/LICENSE-darussalam.md.",
