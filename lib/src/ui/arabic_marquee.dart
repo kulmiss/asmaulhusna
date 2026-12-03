@@ -13,7 +13,7 @@ class ArabicMarquee extends StatefulWidget {
     super.key,
     required this.text,
     required this.style,
-    this.speed = 30,
+    this.speed = 26,
     this.gap = 72,
     this.pause = const Duration(milliseconds: 2200),
   });
@@ -34,8 +34,8 @@ class ArabicMarquee extends StatefulWidget {
   State<ArabicMarquee> createState() => _ArabicMarqueeState();
 }
 
-/// Share of the width that fades out at each edge.
-const _fade = 0.07;
+/// Share of the width that fades out softly at each edge.
+const arabicMarqueeFade = 0.04;
 
 class _ArabicMarqueeState extends State<ArabicMarquee> with SingleTickerProviderStateMixin {
   late final AnimationController _controller = AnimationController(vsync: this);
@@ -110,7 +110,7 @@ class _ArabicMarqueeState extends State<ArabicMarquee> with SingleTickerProvider
           blendMode: BlendMode.dstIn,
           shaderCallback: (rect) => const LinearGradient(
             colors: [Color(0x00000000), Color(0xFF000000), Color(0xFF000000), Color(0x00000000)],
-            stops: [0, _fade, 1 - _fade, 1],
+            stops: [0, arabicMarqueeFade, 1 - arabicMarqueeFade, 1],
           ).createShader(rect),
           child: ClipRect(
             child: SizedBox(
@@ -119,7 +119,9 @@ class _ArabicMarqueeState extends State<ArabicMarquee> with SingleTickerProvider
                 animation: _controller,
                 builder: (context, child) {
                   final t = _controller.value;
-                  final moving = t <= pauseShare ? 0.0 : (t - pauseShare) / (1 - pauseShare);
+                  final linear = t <= pauseShare ? 0.0 : (t - pauseShare) / (1 - pauseShare);
+                  // Each pass starts and ends gently.
+                  final moving = Curves.easeInOutSine.transform(linear);
                   // Arabic reads right to left, so the line moves to the right.
                   return Transform.translate(
                     key: const Key('arabic-marquee-shift'),
@@ -127,20 +129,24 @@ class _ArabicMarqueeState extends State<ArabicMarquee> with SingleTickerProvider
                     child: child,
                   );
                 },
-                child: OverflowBox(
-                  alignment: Alignment.centerRight,
-                  maxWidth: double.infinity,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    textDirection: TextDirection.rtl,
-                    children: [
-                      // Keeps the start of the name clear of the soft edge.
-                      SizedBox(width: constraints.maxWidth * _fade),
-                      _text(),
-                      SizedBox(width: widget.gap),
-                      // The second copy makes the loop seamless; screen readers skip it.
-                      ExcludeSemantics(child: _text()),
-                    ],
+                // Drawn once, then only moved: smooth even on slower phones.
+                child: RepaintBoundary(
+                  key: const Key('arabic-marquee-picture'),
+                  child: OverflowBox(
+                    alignment: Alignment.centerRight,
+                    maxWidth: double.infinity,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      textDirection: TextDirection.rtl,
+                      children: [
+                        // Keeps the start of the name clear of the soft edge.
+                        SizedBox(width: constraints.maxWidth * arabicMarqueeFade),
+                        _text(),
+                        SizedBox(width: widget.gap),
+                        // The second copy makes the loop seamless; screen readers skip it.
+                        ExcludeSemantics(child: _text()),
+                      ],
+                    ),
                   ),
                 ),
               ),

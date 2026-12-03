@@ -58,9 +58,11 @@ class NameOfDayCard extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 10),
-                    Flexible(
+                    // Ends on the card's right edge, like the list below.
+                    Expanded(
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerRight,
                         child: Text(
                           name.arabic,
                           textDirection: TextDirection.rtl,

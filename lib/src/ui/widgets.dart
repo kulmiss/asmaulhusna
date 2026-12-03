@@ -80,7 +80,9 @@ class NameTile extends StatelessWidget {
                       child: Icon(Icons.favorite, size: 16, color: p.goldText),
                     ),
                   const SizedBox(width: 6),
-                  Flexible(
+                  // Takes its share of the row, so every Arabic name ends on
+                  // the same right edge.
+                  Expanded(
                     child: Text(
                       name.arabic,
                       textDirection: TextDirection.rtl,

@@ -4,7 +4,9 @@ import 'dart:io';
 
 import 'package:asmaulhusna/src/data/names_repository.dart';
 import 'package:asmaulhusna/src/state/favourites_controller.dart';
+import 'package:asmaulhusna/src/ui/arabic_marquee.dart';
 import 'package:asmaulhusna/src/ui/strings.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -48,6 +50,42 @@ void main() {
       await tester.pump(const Duration(seconds: 30));
       expect(find.byKey(const Key('arabic-marquee')), findsOneWidget);
       expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('name 85 moves smoothly: cached picture, gentle start', (tester) async {
+      usePhoneSize(tester);
+      await pumpApp(tester);
+      await _openName(tester, '85', 'Dhul');
+      // The moving text is drawn once and only moved (no redraw each frame).
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('arabic-marquee-shift')),
+          matching: find.byKey(const Key('arabic-marquee-picture')),
+        ),
+        findsOneWidget,
+      );
+      expect(
+        tester.widget(find.byKey(const Key('arabic-marquee-picture'))),
+        isA<RepaintBoundary>(),
+      );
+
+      // Gentle start: right after the pause it moves slower than its average speed.
+      await tester.pump(const Duration(milliseconds: 2200));
+      final a = _marqueeShift(tester);
+      await tester.pump(const Duration(milliseconds: 500));
+      final b = _marqueeShift(tester);
+      expect(b - a, greaterThan(0));
+      expect(b - a, lessThan(30 * 0.5 * 0.6), reason: 'eases in, no jump');
+    });
+
+    testWidgets('name 85: only a thin soft edge', (tester) async {
+      usePhoneSize(tester);
+      await pumpApp(tester);
+      await _openName(tester, '85', 'Dhul');
+      final mask = tester.widget<ShaderMask>(find.byKey(const Key('arabic-marquee')));
+      final shader = mask.shaderCallback(const Rect.fromLTWH(0, 0, 300, 100));
+      expect(shader, isNotNull);
+      expect(arabicMarqueeFade, lessThanOrEqualTo(0.04));
     });
 
     testWidgets('a short name stays still', (tester) async {
@@ -125,6 +163,32 @@ void main() {
       await tester.scrollUntilVisible(find.textContaining('Version 1.0.0 (1)'), 200);
       expect(find.textContaining('Kulmiss'), findsNothing);
     });
+  });
+
+  testWidgets('home list: every Arabic name lines up on the right edge', (tester) async {
+    usePhoneSize(tester);
+    await pumpApp(tester);
+    final names = realNames();
+    for (final id in [1, 2, 3, 4, 5]) {
+      final arabic = find.text(names.byId(id).arabic).first;
+      final paragraph = tester.renderObject<RenderParagraph>(arabic);
+      final rect = tester.getRect(arabic);
+      // Where the first letter starts (Arabic starts on the right).
+      final start =
+          rect.left + paragraph.getOffsetForCaret(const TextPosition(offset: 0), Rect.zero).dx;
+      expect(start, moreOrLessEquals(411 - 16, epsilon: 1.5), reason: 'name $id');
+    }
+  });
+
+  testWidgets('name of the day card: Arabic on the right edge too', (tester) async {
+    usePhoneSize(tester);
+    await pumpApp(tester);
+    final card = tester.getRect(find.byKey(const Key('name-of-day')));
+    final arabic = find.descendant(
+      of: find.byKey(const Key('name-of-day')),
+      matching: find.byWidgetPredicate((w) => w is Text && w.textDirection == TextDirection.rtl),
+    );
+    expect(tester.getRect(arabic).right, moreOrLessEquals(card.right - 16, epsilon: 1.5));
   });
 
   group('back to top', () {
