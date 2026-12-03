@@ -196,6 +196,64 @@ void main() {
       expect(meanings.meaning(n(2), 'en'), n(2).meaning);
     });
 
+    test('all 99: Somali when present, English when not', () {
+      // Somali only for even ids (test data, not real meanings).
+      final half = NameMeanings.fromSomali(
+        {for (var id = 2; id <= 99; id += 2) id: 'so-$id'},
+        sources: {for (var id = 2; id <= 99; id += 2) id: 'test source'},
+      );
+      for (final name in names.names) {
+        final want = name.id.isEven ? 'so-${name.id}' : name.meaning;
+        expect(half.meaning(name, 'so'), want, reason: 'name ${name.id}');
+        expect(half.meaning(name, 'en'), name.meaning, reason: 'name ${name.id}');
+      }
+    });
+
+    test('a Somali meaning without its source is refused', () {
+      final raw =
+          jsonDecode(File('content/names-somali.json').readAsStringSync()) as Map<String, Object?>;
+      final rows = (raw['names']! as List<Object?>).cast<Map<String, Object?>>();
+      rows[0]['meaning_so'] = 'x';
+      rows[0]['meaning_so_source'] = '';
+      rows[0]['status'] = 'needs_review';
+      expect(() => NameMeanings.parseSomali(jsonEncode(raw)), throwsFormatException);
+    });
+
+    testWidgets('a drafted Somali meaning shows "needs review" until approved', (tester) async {
+      usePhoneSize(tester);
+      final handle = tester.ensureSemantics();
+      await pumpApp(
+        tester,
+        language: 'so',
+        meanings: NameMeanings.fromSomali(
+          {2: 'Somali test meaning'},
+          sources: {2: 'provided by owner, verified'},
+        ),
+      );
+      await tester.tap(find.text('Ar-Raḥmān'));
+      await tester.pumpAndSettle();
+      expect(find.text('Somali test meaning'), findsWidgets);
+      expect(find.text('Macnaha: provided by owner, verified'), findsOneWidget);
+      expect(find.text(const AppStringsSo().needsReview), findsOneWidget);
+      handle.dispose();
+    });
+
+    testWidgets('an approved Somali meaning has no "needs review"', (tester) async {
+      usePhoneSize(tester);
+      await pumpApp(
+        tester,
+        language: 'so',
+        meanings: NameMeanings.fromSomali(
+          {2: 'Somali test meaning'},
+          sources: {2: 'provided by owner, verified'},
+          approved: {2},
+        ),
+      );
+      await tester.tap(find.text('Ar-Raḥmān'));
+      await tester.pumpAndSettle();
+      expect(find.text(const AppStringsSo().needsReview), findsNothing);
+    });
+
     test('the bundled Somali file is empty on purpose (owner adds verified meanings)', () {
       final bundled = NameMeanings.parseSomali(
         File('content/names-somali.json').readAsStringSync(),

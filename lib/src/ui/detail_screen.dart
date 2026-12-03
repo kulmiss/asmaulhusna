@@ -237,7 +237,9 @@ class _SourcesCard extends StatelessWidget {
           Row(
             children: [
               Expanded(child: Text(strings.meaningAndSources, style: text.labelSmall)),
-              if (name.needsReview) const ReviewChip(),
+              if (name.needsReview ||
+                  (somali && meanings.hasSomali(name.id) && !meanings.somaliApproved(name.id)))
+                const ReviewChip(),
             ],
           ),
           const SizedBox(height: 10),
