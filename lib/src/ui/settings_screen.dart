@@ -24,7 +24,7 @@ class SettingsScreen extends StatelessWidget {
           listenable: scope.settings,
           builder: (context, _) => SegmentedButton<AppThemeMode>(
             key: const Key('theme-mode'),
-            showSelectedIcon: false,
+            showSelectedIcon: true,
             segments: const [
               ButtonSegment(
                 value: AppThemeMode.system,

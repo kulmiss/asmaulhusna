@@ -186,25 +186,30 @@ class TasbihScreen extends StatelessWidget {
                                     track: p.line,
                                     color: p.gold,
                                   ),
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      FittedBox(
-                                        child: Text(
-                                          '$today',
-                                          key: const Key('tasbih-count'),
-                                          style: TextStyle(
-                                            fontFamily: AppFonts.ui,
-                                            fontWeight: FontWeight.w700,
-                                            fontSize: size * 0.26,
-                                            color: p.ink,
+                                  // Big text must stay inside the ring: shrink to fit.
+                                  child: Padding(
+                                    padding: EdgeInsets.all(size * 0.16),
+                                    child: FittedBox(
+                                      fit: BoxFit.scaleDown,
+                                      child: Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Text(
+                                            '$today',
+                                            key: const Key('tasbih-count'),
+                                            style: TextStyle(
+                                              fontFamily: AppFonts.ui,
+                                              fontWeight: FontWeight.w700,
+                                              fontSize: size * 0.26,
+                                              color: p.ink,
+                                            ),
                                           ),
-                                        ),
+                                          Text('of ${t.goal} today', style: text.bodyMedium),
+                                          const SizedBox(height: 4),
+                                          Text('Total $total', style: text.bodySmall),
+                                        ],
                                       ),
-                                      Text('of ${t.goal} today', style: text.bodyMedium),
-                                      const SizedBox(height: 4),
-                                      Text('Total $total', style: text.bodySmall),
-                                    ],
+                                    ),
                                   ),
                                 ),
                               );

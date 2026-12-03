@@ -77,7 +77,7 @@ class NameTile extends StatelessWidget {
                   if (fav)
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 6),
-                      child: Icon(Icons.favorite, size: 16, color: p.gold),
+                      child: Icon(Icons.favorite, size: 16, color: p.goldText),
                     ),
                   const SizedBox(width: 6),
                   Flexible(
@@ -121,7 +121,7 @@ class EmptyState extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 40, color: p.gold),
+          Icon(icon, size: 40, color: p.goldText),
           const SizedBox(height: 14),
           Text(
             message,

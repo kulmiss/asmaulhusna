@@ -46,7 +46,7 @@ class AppScope extends InheritedWidget {
   final UpdateController updates;
   final ReviewController review;
 
-  /// e.g. "0.1.0 (1)".
+  /// e.g. "1.0.0 (1)".
   final String appVersion;
 
   static AppScope of(BuildContext context) {

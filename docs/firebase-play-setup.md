@@ -64,7 +64,7 @@ The app works without any of this. Each part turns on when you finish it.
      - Collection is optional: **Yes**. Users can turn it off in Settings → Privacy, and push is opt-in.
      - Purpose: **Analytics**, **App functionality** (crash fixes, push).
      - No location, no personal info, no contacts, no ads.
-4. **Testing → Internal testing → Create release**: upload `app-release.aab`, name it `0.1.0 (1)`, save, review, **Start rollout**. Add testers (your email list) and open the opt-in link on your phone.
+4. **Testing → Internal testing → Create release**: upload `app-release.aab`, name it `1.0.0 (1)`, save, review, **Start rollout**. Add testers (your email list) and open the opt-in link on your phone.
 5. **Store listing**: we do this in Phase 5.
 
 ## Part D: Test in-app update and review (needs Play)
@@ -73,7 +73,7 @@ In-app update and review only work when the app is **installed from Google Play*
 
 **Update test**
 1. Install build 1 from the internal testing link.
-2. In `pubspec.yaml` change `version: 0.1.0+1` → `0.1.1+2`. Build and upload it to internal testing.
+2. In `pubspec.yaml` change `version: 1.0.0+1` → `1.0.1+2`. Build and upload it to internal testing.
 3. Wait until Play shows the update, then open the app:
    - With `update_mode = soft`: a small Play dialog offers the update; after the download, the app shows **"An update is ready. Restart"**.
    - With `update_mode = forced` (or `min_version_code = 2`): a full-screen Play update appears.

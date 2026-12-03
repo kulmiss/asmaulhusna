@@ -119,8 +119,8 @@ class _Start extends StatelessWidget {
         FilledButton(
           key: const Key('quiz-start-10'),
           style: FilledButton.styleFrom(
-            backgroundColor: p.gold,
-            foregroundColor: Theme.of(context).colorScheme.onSecondary,
+            backgroundColor: p.buttonFill,
+            foregroundColor: p.onButton,
             minimumSize: const Size.fromHeight(52),
           ),
           onPressed: () => onStart(10),
@@ -270,8 +270,8 @@ class _QuestionView extends StatelessWidget {
           FilledButton(
             key: const Key('quiz-next'),
             style: FilledButton.styleFrom(
-              backgroundColor: p.gold,
-              foregroundColor: Theme.of(context).colorScheme.onSecondary,
+              backgroundColor: p.buttonFill,
+              foregroundColor: p.onButton,
               minimumSize: const Size.fromHeight(50),
             ),
             onPressed: onNext,
@@ -430,8 +430,8 @@ class _Result extends StatelessWidget {
         FilledButton(
           key: const Key('quiz-again'),
           style: FilledButton.styleFrom(
-            backgroundColor: p.gold,
-            foregroundColor: Theme.of(context).colorScheme.onSecondary,
+            backgroundColor: p.buttonFill,
+            foregroundColor: p.onButton,
             minimumSize: const Size.fromHeight(50),
           ),
           onPressed: onAgain,
