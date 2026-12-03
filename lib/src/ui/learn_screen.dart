@@ -137,7 +137,7 @@ class _LearnScreenState extends State<LearnScreen> {
                 ),
                 const SizedBox(height: 12),
                 SegmentedButton<_Deck>(
-                  showSelectedIcon: false,
+                  showSelectedIcon: true,
                   segments: const [
                     ButtonSegment(value: _Deck.toLearn, label: Text('To learn')),
                     ButtonSegment(value: _Deck.all, label: Text('All 99')),
@@ -192,8 +192,8 @@ class _LearnScreenState extends State<LearnScreen> {
                         FilledButton.icon(
                           key: const Key('learned'),
                           style: FilledButton.styleFrom(
-                            backgroundColor: p.gold,
-                            foregroundColor: Theme.of(context).colorScheme.onSecondary,
+                            backgroundColor: p.buttonFill,
+                            foregroundColor: p.onButton,
                           ),
                           onPressed: () => _mark(id, true),
                           icon: const Icon(Icons.check),
@@ -224,7 +224,7 @@ class _AllLearned extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.verified_outlined, size: 44, color: p.gold),
+            Icon(Icons.verified_outlined, size: 44, color: p.goldText),
             const SizedBox(height: 12),
             Text(
               'You have marked all the names as learned.',
@@ -329,7 +329,7 @@ class _CardFace extends StatelessWidget {
                   children: [
                     NumberMedallion(number: name.id, size: 36),
                     const Spacer(),
-                    if (learned) Icon(Icons.check_circle, color: p.gold, size: 22),
+                    if (learned) Icon(Icons.check_circle, color: p.goldText, size: 22),
                   ],
                 ),
               ),

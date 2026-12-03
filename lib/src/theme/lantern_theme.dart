@@ -66,6 +66,11 @@ class LanternPalette extends ThemeExtension<LanternPalette> {
   final Color pattern;
   final double patternOpacity;
 
+  /// Filled buttons: gold that keeps 4.5:1 with [onButton] text.
+  Color get buttonFill => background.computeLuminance() > 0.5 ? goldText : gold;
+  Color get onButton =>
+      background.computeLuminance() > 0.5 ? const Color(0xFFFFFFFF) : const Color(0xFF1A1206);
+
   static LanternPalette of(BuildContext context) => Theme.of(context).extension<LanternPalette>()!;
 
   @override
@@ -113,6 +118,11 @@ ThemeData buildLanternTheme(Brightness brightness) {
     onSurface: p.ink,
     onSurfaceVariant: p.inkMuted,
     surfaceContainerHighest: p.surfaceStrong,
+    // Selected toggles: dark text on soft gold (light), light text on deep gold (dark).
+    secondaryContainer: brightness == Brightness.dark
+        ? const Color(0xFF4A3B1E)
+        : const Color(0xFFEAD9B0),
+    onSecondaryContainer: p.ink,
     outline: p.gold,
     outlineVariant: p.line,
   );
