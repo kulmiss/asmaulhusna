@@ -177,9 +177,11 @@ void main() {
     }
   });
 
-  test('list is kept pending the owner final confirm', () {
-    expect(_json['list_status'], 'pending_owner_final_confirm');
-    expect(_rows.first['review_note'], contains('PENDING THE OWNER'));
+  test('the list (Allah + 98) is confirmed final by the owner', () {
+    expect(_json['list_status'], 'confirmed_final');
+    expect(_rows.first['review_note'], contains('CONFIRMED FINAL'));
+    expect(_rows.first['review_note'], isNot(contains('PENDING')));
+    expect(_rows.first['transliteration'], 'Allāh');
   });
 
   test('every meaning is verbatim from its named Darussalam source', () {
