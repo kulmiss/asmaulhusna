@@ -62,10 +62,12 @@ jobs:
         run: |
           python3 -I tool/build_names.py tool/sources/quran-uthmani.txt tool/sources/tirmidhi-3507.json content/names-review.json content/names-review.csv > /dev/null
           git diff --exit-code -- content/
-      - name: Fonts can draw every character the app shows
+      - name: Fonts draw every character; store texts and graphics meet Play limits
         run: |
-          pip install --quiet fonttools==4.67.0
-          python3 -I tool/fonts/check_fonts.py
+          python3 -m venv /tmp/tools-venv
+          /tmp/tools-venv/bin/pip install --quiet fonttools==4.67.0 pillow==12.0.0
+          /tmp/tools-venv/bin/python -I tool/fonts/check_fonts.py
+          /tmp/tools-venv/bin/python -I tool/store/check_listing.py
       - name: Audio tool self-test (synthetic tones only)
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
