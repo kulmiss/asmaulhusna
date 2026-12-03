@@ -27,7 +27,7 @@ The app reads the JSON. **Nothing here was written by AI**: every value is copie
 
 ## Decisions so far
 
-1. **List: Allah + 98** (as in Tirmidhi 3507). Kept, *pending your final confirm* (`list_status`).
+1. **List: Allah + 98** (as in Tirmidhi 3507). **Confirmed final** by you (`list_status: confirmed_final`).
 2. **Meanings**: Darussalam (Tirmidhi 3507, plus Hilali & Khan for 8, 13, 31, 70), used with permission.
    98 Ar-Rashīd = "Rightly-Guiding" is **your own wording** (no Darussalam wording exists). No two names
    share a meaning.
