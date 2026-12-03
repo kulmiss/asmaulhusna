@@ -1,15 +1,18 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:asmaulhusna/src/app.dart';
 import 'package:asmaulhusna/src/audio/audio_catalog.dart';
 import 'package:asmaulhusna/src/audio/audio_controller.dart';
 import 'package:asmaulhusna/src/daily/name_of_day.dart';
 import 'package:asmaulhusna/src/data/names_repository.dart';
+import 'package:asmaulhusna/src/learn/learn_controller.dart';
 import 'package:asmaulhusna/src/notifications/reminder_controller.dart';
 import 'package:asmaulhusna/src/push/push_controller.dart';
 import 'package:asmaulhusna/src/state/favourites_controller.dart';
 import 'package:asmaulhusna/src/state/settings_controller.dart';
+import 'package:asmaulhusna/src/tasbih/tasbih_controller.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -72,6 +75,8 @@ class TestApp {
     this.notifier,
     this.pushService,
     this.openRequests,
+    this.learn,
+    this.tasbih,
   );
 
   final SharedPreferences prefs;
@@ -84,6 +89,8 @@ class TestApp {
   final FakeNotifier notifier;
   final FakePush pushService;
   final OpenNameRequests openRequests;
+  final LearnController learn;
+  final TasbihController tasbih;
 }
 
 Future<TestApp> pumpApp(
@@ -94,6 +101,7 @@ Future<TestApp> pumpApp(
   FakePush? pushService,
   int appOpens = 1,
   DateTime Function()? now,
+  Random? quizRandom,
 }) async {
   SharedPreferences.setMockInitialValues(prefsValues);
   final prefs = await SharedPreferences.getInstance();
@@ -122,6 +130,8 @@ Future<TestApp> pumpApp(
     notifier,
     fakePush,
     OpenNameRequests(),
+    LearnController(prefs, maxId: names.names.length),
+    TasbihController(prefs, now: clock),
   );
   addTearDown(app.daily.dispose);
   addTearDown(app.openRequests.close);
@@ -135,7 +145,10 @@ Future<TestApp> pumpApp(
       daily: app.daily,
       reminders: app.reminders,
       push: app.push,
+      learn: app.learn,
+      tasbih: app.tasbih,
       openNameRequests: app.openRequests.stream,
+      quizRandom: quizRandom,
     ),
   );
   await tester.pumpAndSettle();

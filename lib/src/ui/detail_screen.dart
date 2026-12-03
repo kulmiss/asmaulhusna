@@ -6,6 +6,7 @@ import '../theme/lantern_theme.dart';
 import '../theme/patterns.dart';
 import 'audio_buttons.dart';
 import 'motion.dart';
+import 'tasbih_screen.dart';
 import 'widgets.dart';
 
 /// Swipe through [ids], starting at [initialIndex].
@@ -112,6 +113,8 @@ class NameDetailView extends StatelessWidget {
           ),
           const SizedBox(height: 14),
           Center(child: PlayNameButton(id: name.id)),
+          const SizedBox(height: 6),
+          Center(child: _TasbihButton(name: name)),
           const SizedBox(height: 14),
           _SourcesCard(name: name),
         ],
@@ -226,6 +229,37 @@ class _SourcesCard extends StatelessWidget {
           Text('Meaning: ${name.meaningSource}', style: text.bodySmall),
         ],
       ),
+    );
+  }
+}
+
+class _TasbihButton extends StatelessWidget {
+  const _TasbihButton({required this.name});
+
+  final DivineName name;
+
+  @override
+  Widget build(BuildContext context) {
+    final tasbih = AppScope.of(context).tasbih;
+    final p = LanternPalette.of(context);
+    return ListenableBuilder(
+      listenable: tasbih,
+      builder: (context, _) {
+        final today = tasbih.today(name.id);
+        return OutlinedButton.icon(
+          key: const Key('open-tasbih'),
+          style: OutlinedButton.styleFrom(
+            foregroundColor: p.goldText,
+            side: BorderSide(color: p.gold.withValues(alpha: 0.7)),
+            minimumSize: const Size(160, 48),
+          ),
+          onPressed: () =>
+              Navigator.of(context)
+                  .push(MaterialPageRoute<void>(builder: (_) => TasbihScreen(name: name))),
+          icon: const Icon(Icons.touch_app_outlined),
+          label: Text(today == 0 ? 'Tasbih' : 'Tasbih · $today today'),
+        );
+      },
     );
   }
 }

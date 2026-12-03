@@ -41,11 +41,20 @@ build is signed with the debug key: fine for testing, not for Google Play.
   are scheduled and refreshed on every app start.
 - **Push (FCM)**: optional. Off until `android/app/google-services.json` exists. See [`docs/push-setup.md`](docs/push-setup.md).
 
-## Adding approved audio (later)
+## Learn, Quiz, Tasbih (Phase 3)
 
-1. Put files in `assets/audio/` (for example `002.m4a`).
-2. List them in `assets/audio/manifest.json`: `"files": {"2": "assets/audio/002.m4a"}` and fill in `licence`.
-3. Play and Play-all appear only for names that have a file.
+- **Learn**: flip cards (Arabic on the front, meaning on the back), "I know it", progress saved, "Start again".
+- **Quiz**: 10 or 25 questions, name → meaning or meaning → name, 4 choices, only from the reviewed list.
+- **Tasbih** (from a name's page): big tap area, count per name per day, all-time total, daily goal
+  (33, 99, 100 or your own), vibration on/off.
+
+## Adding approved audio (only after the owner confirms the set)
+
+1. Put the files in one folder, named by id: `001.mp3` … `099.mp3` (any format).
+2. Run `python3 -I tool/audio/prepare_audio.py <folder> . --set-name "<set>" --licence "<licence>"`.
+   It trims silence, levels the volume, makes mono AAC files (about 2 MB in total) and writes
+   `assets/audio/manifest.json`.
+3. Play and Play all appear for every name that has a file.
 
 ## Credits
 

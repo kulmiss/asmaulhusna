@@ -3,9 +3,11 @@ import 'package:flutter/widgets.dart';
 import 'audio/audio_controller.dart';
 import 'daily/name_of_day.dart';
 import 'data/names_repository.dart';
+import 'learn/learn_controller.dart';
 import 'notifications/reminder_controller.dart';
 import 'push/push_controller.dart';
 import 'state/favourites_controller.dart';
+import 'tasbih/tasbih_controller.dart';
 import 'state/settings_controller.dart';
 
 /// Gives every screen the loaded data and controllers.
@@ -19,6 +21,8 @@ class AppScope extends InheritedWidget {
     required this.daily,
     required this.reminders,
     required this.push,
+    required this.learn,
+    required this.tasbih,
     required super.child,
   });
 
@@ -29,6 +33,8 @@ class AppScope extends InheritedWidget {
   final DailyController daily;
   final ReminderController reminders;
   final PushController push;
+  final LearnController learn;
+  final TasbihController tasbih;
 
   static AppScope of(BuildContext context) {
     final scope = context.dependOnInheritedWidgetOfExactType<AppScope>();
@@ -44,5 +50,7 @@ class AppScope extends InheritedWidget {
       audio != old.audio ||
       daily != old.daily ||
       reminders != old.reminders ||
-      push != old.push;
+      push != old.push ||
+      learn != old.learn ||
+      tasbih != old.tasbih;
 }

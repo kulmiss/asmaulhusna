@@ -1,5 +1,7 @@
 // Golden (screenshot) tests with the real fonts. Update on purpose only:
 //   flutter test --update-goldens test/golden_test.dart
+import 'dart:math';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -13,12 +15,20 @@ Future<void> _shoot(
   Future<void> Function()? go,
   FakePush? push,
   int appOpens = 1,
+  Map<String, Object> prefs = const {},
+  Random? quizRandom,
 }) async {
   await loadAppFonts();
   usePhoneSize(tester);
   tester.platformDispatcher.platformBrightnessTestValue = brightness;
   addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
-  await pumpApp(tester, pushService: push, appOpens: appOpens);
+  await pumpApp(
+    tester,
+    pushService: push,
+    appOpens: appOpens,
+    prefsValues: prefs,
+    quizRandom: quizRandom,
+  );
   if (go != null) await go();
   await tester.pumpAndSettle();
   await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/$name.png'));
@@ -74,6 +84,74 @@ void main() {
     testWidgets(
       'push ask $mode',
       (tester) => _shoot(tester, 'push_ask_$mode', b, push: FakePush(), appOpens: 2),
+    );
+
+    Future<void> tab(WidgetTester tester, String label) async {
+      await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text(label)));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets(
+      'learn front $mode',
+      (tester) => _shoot(
+        tester,
+        'learn_front_$mode',
+        b,
+        prefs: {
+          'learn.learned.v1': [for (var i = 1; i <= 12; i++) '$i'],
+        },
+        go: () => tab(tester, 'Learn'),
+      ),
+    );
+
+    testWidgets(
+      'learn back $mode',
+      (tester) => _shoot(
+        tester,
+        'learn_back_$mode',
+        b,
+        go: () async {
+          await tab(tester, 'Learn');
+          await tester.tap(find.byKey(const Key('card-front')).first);
+          await tester.pumpAndSettle();
+        },
+      ),
+    );
+
+    testWidgets(
+      'quiz answered $mode',
+      (tester) => _shoot(
+        tester,
+        'quiz_answered_$mode',
+        b,
+        quizRandom: Random(2),
+        go: () async {
+          await tab(tester, 'Quiz');
+          await tester.tap(find.byKey(const Key('quiz-start-10')));
+          await tester.pumpAndSettle();
+          await tester.tap(find.byKey(const Key('quiz-option-1')));
+          await tester.pumpAndSettle();
+        },
+      ),
+    );
+
+    testWidgets(
+      'tasbih $mode',
+      (tester) => _shoot(
+        tester,
+        'tasbih_$mode',
+        b,
+        go: () async {
+          await tester.tap(find.text('Ar-Raḥmān'));
+          await tester.pumpAndSettle();
+          await tester.tap(find.byKey(const Key('open-tasbih')));
+          await tester.pumpAndSettle();
+          for (var i = 0; i < 12; i++) {
+            await tester.tap(find.byKey(const Key('tasbih-tap')));
+            await tester.pump();
+          }
+        },
+      ),
     );
   }
 }

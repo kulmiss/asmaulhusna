@@ -12,12 +12,14 @@ import 'src/audio/audio_catalog.dart';
 import 'src/audio/audio_controller.dart';
 import 'src/daily/name_of_day.dart';
 import 'src/data/names_repository.dart';
+import 'src/learn/learn_controller.dart';
 import 'src/notifications/local_notifier.dart';
 import 'src/notifications/reminder_controller.dart';
 import 'src/push/push_controller.dart';
 import 'src/push/push_service.dart';
 import 'src/state/favourites_controller.dart';
 import 'src/state/settings_controller.dart';
+import 'src/tasbih/tasbih_controller.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -54,6 +56,8 @@ Future<void> main() async {
       daily: DailyController(now: DateTime.now, count: names.names.length),
       reminders: reminders,
       push: push,
+      learn: LearnController(prefs, maxId: names.names.length),
+      tasbih: TasbihController(prefs, now: DateTime.now),
       openNameRequests: openRequests.stream,
     ),
   );
