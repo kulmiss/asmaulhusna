@@ -63,7 +63,9 @@ jobs:
           python3 -I tool/build_names.py tool/sources/quran-uthmani.txt tool/sources/tirmidhi-3507.json content/names-review.json content/names-review.csv > /dev/null
           git diff --exit-code -- content/
       - name: Audio tool self-test (synthetic tones only)
-        run: python3 -I tool/audio/prepare_audio.py --self-test
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          python3 -I tool/audio/prepare_audio.py --self-test
       - name: Tests (unit, widget, golden)
         run: flutter test
       - name: Release build
