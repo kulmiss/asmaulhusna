@@ -3,16 +3,18 @@ import 'dart:async';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 
+import 'push_link.dart';
+
 /// A push message received while the app is open.
 @immutable
 class PushMessage {
-  const PushMessage({required this.title, required this.body, this.nameId});
+  const PushMessage({required this.title, required this.body, this.tap});
 
   final String title;
   final String body;
 
-  /// Optional: open this name when tapped (send data key "nameId").
-  final int? nameId;
+  /// Optional: what a tap opens (data key "nameId" or "link").
+  final PushTap? tap;
 }
 
 /// Optional push (FCM). [available] is false when Firebase is not set up
@@ -26,8 +28,8 @@ abstract class PushService {
   Future<void> setSubscribed(bool on);
   Stream<PushMessage> get foregroundMessages;
 
-  /// Name ids from pushes the user tapped (with data "nameId").
-  Stream<int> get openedNameIds;
+  /// Pushes the user tapped that open a name or a link.
+  Stream<PushTap> get openedTaps;
 }
 
 class NoPushService implements PushService {
@@ -42,13 +44,10 @@ class NoPushService implements PushService {
   @override
   Stream<PushMessage> get foregroundMessages => const Stream.empty();
   @override
-  Stream<int> get openedNameIds => const Stream.empty();
+  Stream<PushTap> get openedTaps => const Stream.empty();
 }
 
-int? _nameIdOf(RemoteMessage m) {
-  final id = int.tryParse('${m.data['nameId'] ?? ''}');
-  return id != null && id >= 1 && id <= 99 ? id : null;
-}
+PushTap? _tapOf(RemoteMessage m) => tapFromData(m.data);
 
 class FirebasePushService implements PushService {
   FirebasePushService._(this._messaging);
@@ -96,22 +95,22 @@ class FirebasePushService implements PushService {
         (m) => PushMessage(
           title: m.notification!.title ?? '',
           body: m.notification!.body ?? '',
-          nameId: _nameIdOf(m),
+          tap: _tapOf(m),
         ),
       );
 
   @override
-  Stream<int> get openedNameIds {
-    final controller = StreamController<int>();
+  Stream<PushTap> get openedTaps {
+    final controller = StreamController<PushTap>();
     unawaited(
       _messaging.getInitialMessage().then((m) {
-        final id = m == null ? null : _nameIdOf(m);
-        if (id != null) controller.add(id);
+        final tap = m == null ? null : _tapOf(m);
+        if (tap != null) controller.add(tap);
       }),
     );
     final sub = FirebaseMessaging.onMessageOpenedApp.listen((m) {
-      final id = _nameIdOf(m);
-      if (id != null) controller.add(id);
+      final tap = _tapOf(m);
+      if (tap != null) controller.add(tap);
     });
     controller.onCancel = () async {
       await sub.cancel();

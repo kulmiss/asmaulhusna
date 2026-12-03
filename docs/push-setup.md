@@ -28,7 +28,13 @@ flutter run
 1. Firebase console → **Messaging** (Engage) → **Create your first campaign** → **Firebase Notification messages**.
 2. Title and text: your message.
 3. Target: **Topic** → `updates`.
-4. Optional: **Additional options → Custom data** → key `nameId`, value `1`–`99`. Tapping the push then opens that name.
+4. Optional: **Additional options → Custom data**, to choose what a tap opens:
+   - key `nameId`, value `1`–`99`: opens that name in the app.
+   - key `link`, value a full link: opens it with the phone's own app.
+     A website (`https://…`) opens in the default browser (usually Chrome).
+     A Play link (`https://play.google.com/store/apps/details?id=…` or `market://details?id=…`) opens the Play Store.
+   - Only `https`, `http` and `market` links work. Anything else is ignored and the tap just opens the app.
+   - If you send both, `nameId` wins.
 5. Publish. A user who said yes receives it. A user who said no receives nothing.
 
 ## Privacy

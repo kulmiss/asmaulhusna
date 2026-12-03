@@ -18,6 +18,7 @@ import 'src/learn/learn_controller.dart';
 import 'src/notifications/local_notifier.dart';
 import 'src/notifications/reminder_controller.dart';
 import 'src/push/push_controller.dart';
+import 'src/push/push_link.dart';
 import 'src/push/push_service.dart';
 import 'src/review/review_controller.dart';
 import 'src/state/app_opens.dart';
@@ -60,12 +61,15 @@ Future<void> main() async {
     };
   }
 
+  const linkOpener = ExternalLinkOpener();
+  Future<void> openTap(PushTap? tap) async {
+    if (tap == null) return;
+    await routePushTap(tap, openName: openRequests.add, opener: linkOpener);
+  }
+
   final notifier = PluginLocalNotifier();
   await notifier.init(
-    onOpen: (payload) {
-      final id = nameIdFromPayload(payload, max: names.names.length);
-      if (id != null) openRequests.add(id);
-    },
+    onOpen: (payload) => unawaited(openTap(tapFromPayload(payload, maxNameId: names.names.length))),
   );
 
   final pushService = FirebasePushService.create(firebaseReady: firebaseReady);
@@ -113,18 +117,17 @@ Future<void> main() async {
 
   // After the first frame: work that must not slow down the start.
   WidgetsBinding.instance.addPostFrameCallback((_) async {
-    final launchId = nameIdFromPayload(await notifier.launchPayload(), max: names.names.length);
-    if (launchId != null) openRequests.add(launchId);
+    await openTap(tapFromPayload(await notifier.launchPayload(), maxNameId: names.names.length));
     await reminders.reschedule(); // keeps the next 30 days fresh
     await push.onAppStart();
-    pushService.openedNameIds.listen(openRequests.add);
+    pushService.openedTaps.listen((tap) => unawaited(openTap(tap)));
     pushService.foregroundMessages.listen(
       (m) => notifier.showNow(
         notificationId: 2000 + DateTime.now().millisecondsSinceEpoch % 1000,
         channel: Channels.updates,
         title: m.title,
         body: m.body,
-        payload: m.nameId == null ? null : payloadForName(m.nameId!),
+        payload: payloadForTap(m.tap),
       ),
     );
     await updates.run();
