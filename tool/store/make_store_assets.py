@@ -31,11 +31,13 @@ DARK = dict(bg="#0B1626", glow="#1E3350", ink="#EDE6D6", muted="#C4BBA8", gold="
 # (golden file, theme, caption, sub-caption). Captions describe features only.
 SCREENS = [
     ("list_light", LIGHT, "The 99 Names of Allah", "Arabic with full tashkeel"),
-    ("detail_dark", DARK, "Every name, with its source", "Meanings from trusted, named sources"),
-    ("learn_front_light", LIGHT, "Learn with flip cards", "Mark each name as you learn it"),
+    ("detail_dark", DARK, "Big, clear Arabic", "Each name on its own page"),
+    ("learn_front_light", LIGHT, "Learn the 99 names", "Flip cards: Arabic first, then the meaning"),
     ("quiz_answered_dark", DARK, "Test yourself", "A gentle quiz on the meanings"),
-    ("tasbih_light", LIGHT, "Tasbih for each name", "Count, set a daily goal, feel each tap"),
+    ("tasbih_light", LIGHT, "Dhikr counter", "Count, set a daily goal, feel each tap"),
     ("list_dark", DARK, "Calm in light and dark", "Works fully offline. No ads."),
+    ("detail_light", LIGHT, "Every name, with its source", "Meanings from trusted, named sources"),
+    ("tasbih_dark", DARK, "Gentle at night", "Your counts stay on your phone"),
 ]
 
 
