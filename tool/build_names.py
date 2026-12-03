@@ -44,6 +44,15 @@ MEANING_FROM_HILALI = {
     31: ("Most Subtle and Courteous", "6:103"),   # Al-Latif (Ar-Ra'uf keeps "Kind")
     70: ("Omnipotent", "54:55"),                  # Al-Muqtadir (Al-Muqit keeps "Powerful")
 }
+# Owner's own wording, used only where no Darussalam source has one.
+MEANING_OWNER_CHOICE = {
+    98: "Rightly-Guiding",  # Ar-Rashid; Al-Hadi (94) keeps Darussalam's "Guide"
+}
+
+# Spelling verses that are not about Allah: the app hides the verse number
+# (owner's decision). The spelling itself is still copied from that verse.
+HIDE_SPELLING_REF = {33, 36, 43, 93, 98}
+
 for _id, (_text, _ref) in MEANING_FROM_HILALI.items():
     assert _text in HILALI[_ref], (_id, _text, _ref)
 
@@ -209,6 +218,12 @@ for r in rows:
         r["meaning"] = text
         r["meaning_source"] = f"Hilali & Khan, The Noble Qur'an (Darussalam), words from Quran {ref}, via Tanzil"
 
+for r in rows:
+    if r["id"] in MEANING_OWNER_CHOICE:
+        r["meaning"] = MEANING_OWNER_CHOICE[r["id"]]
+        r["meaning_source"] = "Owner's choice (Kulmiss): no Darussalam wording for this name"
+    r["spelling_ref_hidden"] = r["id"] in HIDE_SPELLING_REF
+
 _glosses = Counter(r["meaning"].lower() for r in rows)
 for r in rows:
     notes = []
@@ -223,7 +238,11 @@ for r in rows:
         notes.append(f"Same English gloss as name {', '.join(others)}. No second wording in the Darussalam sources: owner to choose.")
     if not r["quran_match"].startswith("quran_exact"):
         notes.append("Arabic shown from the Tirmidhi text, not Tanzil (no exact nominative name in the Quran). Needs a printed-source check.")
-    if r["spelling_ref"] and score(r["spelling_ref"]) == 0:
+    if r["id"] in MEANING_OWNER_CHOICE:
+        notes.append(f"Meaning is the owner's choice (Tirmidhi gloss was '{r['meaning_tirmidhi_3507']}').")
+    if r["spelling_ref_hidden"]:
+        notes.append(f"Verse {r['spelling_ref']} is not about Allah: the app hides the verse number (owner's decision).")
+    elif r["spelling_ref"] and score(r["spelling_ref"]) == 0:
         notes.append(f"Verse {r['spelling_ref']} does not contain the word 'Allah'. It may be about someone else (for example 11:87, 44:49). Spelling is the same word; check before showing this reference.")
     if r["quran_match"] == "quran_exact_multiple_forms":
         notes.append("More than one Uthmani spelling found; first one used. Check.")
@@ -244,7 +263,7 @@ json.dump({
 with open(OUT_CSV, "w", encoding="utf-8-sig", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
     w.writeheader()
-    w.writerows(rows)
+    w.writerows([{k: (str(v).lower() if isinstance(v, bool) else v) for k, v in r.items()} for r in rows])
 
 print(Counter(r["quran_match"] for r in rows))
 for r in rows:

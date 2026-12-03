@@ -193,9 +193,11 @@ class _SourcesCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = LanternPalette.of(context);
     final text = Theme.of(context).textTheme;
-    final arabicLine = name.spellingFromQuran
-        ? 'Arabic spelling: Qurʾān ${name.spellingRef} (Tanzil)'
-        : 'Arabic: Jāmiʿ at-Tirmidhī 3507';
+    final arabicLine = !name.spellingFromQuran
+        ? 'Arabic: Jāmiʿ at-Tirmidhī 3507'
+        : name.spellingRefHidden
+        ? 'Arabic spelling: from the Qurʾān (Tanzil)'
+        : 'Arabic spelling: Qurʾān ${name.spellingRef} (Tanzil)';
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(

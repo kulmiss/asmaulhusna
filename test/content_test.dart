@@ -188,7 +188,9 @@ void main() {
       final source = r['meaning_source']! as String;
       final original = r['meaning_tirmidhi_3507']! as String;
       expect(_hadithEnglish.toLowerCase(), contains(original.toLowerCase()), reason: '${r['id']}');
-      if (source.contains('Hilali')) {
+      if (source.startsWith("Owner's choice")) {
+        expect(r['id'], 98, reason: 'only 98 is the owner\'s own wording');
+      } else if (source.contains('Hilali')) {
         final ref = RegExp(r'Quran (\d+:\d+)').firstMatch(source)!.group(1)!;
         expect(_hilali[ref]! as String, contains(meaning), reason: '${r['id']} not in $ref');
       } else {
@@ -197,17 +199,21 @@ void main() {
     }
   });
 
-  test('duplicate meanings: only the flagged Guide pair (94, 98) remains', () {
-    final seen = <String, List<int>>{};
+  test('no two names share a meaning', () {
+    final seen = <String>{};
     for (final r in _rows) {
-      seen.putIfAbsent((r['meaning']! as String).toLowerCase(), () => []).add(r['id']! as int);
+      expect(seen.add((r['meaning']! as String).toLowerCase()), isTrue, reason: '${r['id']}');
     }
-    final dups = seen.values.where((ids) => ids.length > 1).toList();
-    expect(dups, [
-      [94, 98],
-    ]);
-    for (final id in [94, 98]) {
-      expect(_rows[id - 1]['review_note'], contains('owner to choose'));
+  });
+
+  test('verse numbers hidden for exactly the 5 verses not about Allah', () {
+    final hidden = [
+      for (final r in _rows)
+        if (r['spelling_ref_hidden'] == true) r['id'],
+    ];
+    expect(hidden, [33, 36, 43, 93, 98]);
+    for (final r in _rows) {
+      expect(r['spelling_ref_hidden'], isA<bool>(), reason: '${r['id']}');
     }
   });
 
