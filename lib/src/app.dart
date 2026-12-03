@@ -93,7 +93,7 @@ class _AsmaulHusnaAppState extends State<AsmaulHusnaApp> {
       SnackBar(
         key: const Key('update-ready'),
         duration: const Duration(days: 1),
-        content: const Text('An update is ready.'),
+        content: const Text('A new version is ready.'),
         action: SnackBarAction(label: 'Restart', onPressed: widget.updates.installNow),
       ),
     );

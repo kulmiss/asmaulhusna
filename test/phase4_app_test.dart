@@ -75,7 +75,7 @@ void main() {
     _expectLast(app.telemetryService, 'update_prompt', {'kind': 'flexible'});
     update.finishDownload();
     await tester.pumpAndSettle();
-    expect(find.text('An update is ready.'), findsOneWidget);
+    expect(find.text('A new version is ready.'), findsOneWidget);
     await tester.tap(find.text('Restart'));
     await tester.pumpAndSettle();
     expect(update.completes, 1);

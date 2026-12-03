@@ -112,7 +112,7 @@ class PushAskCard extends StatelessWidget {
               Text('Stay in touch?', style: text.titleMedium),
               const SizedBox(height: 4),
               Text(
-                'May we send you an occasional update from Kulmiss? '
+                'May we tell you now and then when a new version is available? '
                 'You can change this any time in Settings.',
                 style: text.bodySmall,
               ),

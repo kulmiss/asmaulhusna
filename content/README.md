@@ -37,6 +37,8 @@ The app reads the JSON. **Nothing here was written by AI**: every value is copie
 3. **Verse numbers hidden** for 33, 36, 43, 93, 98 (`spelling_ref_hidden`): those verses are not about
    Allah. The spelling still comes from that verse. See [`verse-check.md`](verse-check.md).
 
+4. **All 99 names approved** by you on 3 Dec 2026 (`tool/sources/approvals.json`). The list is final.
+
 ## How to fix a row
 
 Tell me the row number and the change, or edit the CSV and send it back. The build script and the

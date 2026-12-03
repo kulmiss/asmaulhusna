@@ -8,8 +8,8 @@ Firebase, keystore, Play and audio steps are yours. Setup details are in
 
 | # | Task | Who | Done when |
 |---|---|---|---|
-| 1 | Check all 99 names | You | All ids are in `tool/sources/approvals.json`. CI is green. The "Draft content" banner is gone. |
-| 2 | Remake store screenshots | Me (or you) | `python3 -I tool/store/make_store_assets.py` after the goldens update |
+| 1 | Check all 99 names | You | ✅ Done 3 Dec 2026: all 99 in `tool/sources/approvals.json`, banner gone |
+| 2 | Remake store screenshots | Me | ✅ Done: no "Draft" in the pictures |
 | 3 | Keystore + `android/key.properties` | You | Release build says it is signed with your key (not debug) |
 | 4 | `android/app/google-services.json` | You | Settings shows the Privacy and Updates switches |
 | 5 | Privacy policy online | You | Fill the 2 blanks in `store/privacy-policy.md`, put it online, copy the URL |

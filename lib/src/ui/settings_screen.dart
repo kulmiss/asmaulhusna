@@ -65,7 +65,7 @@ class SettingsScreen extends StatelessWidget {
                 'appears exactly; otherwise from the Arabic text of Jāmiʿ at-Tirmidhī 3507.',
             'Transliteration and meanings: Darussalam English translations, used with '
                 'permission (Jāmiʿ at-Tirmidhī 3507; four meanings from Hilali & Khan).',
-            AppText.reviewBanner,
+            if (scope.names.names.any((n) => n.needsReview)) AppText.reviewBanner,
           ],
         ),
         const SizedBox(height: 20),
@@ -75,7 +75,7 @@ class SettingsScreen extends StatelessWidget {
           lines: [
             AppText.tanzilCredit,
             'Fonts: Amiri, Cormorant Garamond and Manrope, under the SIL Open Font Licence.',
-            'Made by Kulmiss. Version ${scope.appVersion}.',
+            'Version ${scope.appVersion}.',
           ],
         ),
       ],
@@ -186,11 +186,11 @@ class _PushSettings extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('UPDATES', style: text.labelSmall),
+            Text('APP UPDATES', style: text.labelSmall),
             SwitchListTile(
               key: const Key('push-switch'),
               contentPadding: EdgeInsets.zero,
-              title: const Text('Occasional updates from Kulmiss'),
+              title: const Text('Occasional app updates'),
               value: push.optedIn,
               onChanged: (on) async {
                 final ok = await push.setOptIn(on);

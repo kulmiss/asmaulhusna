@@ -122,10 +122,11 @@ Future<TestApp> pumpApp(
   FakeUpdateService? updateService,
   FakeFlags? updateFlags,
   int versionCode = 1,
+  NamesRepository? names,
 }) async {
   SharedPreferences.setMockInitialValues(prefsValues);
   final prefs = await SharedPreferences.getInstance();
-  final names = realNames();
+  names ??= realNames();
   final notifier = FakeNotifier();
   final fakePush = pushService ?? FakePush(available: false);
   final location = testLocation();

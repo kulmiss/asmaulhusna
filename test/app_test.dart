@@ -14,12 +14,15 @@ Color _scaffoldBg(WidgetTester tester) =>
     Theme.of(tester.element(find.byType(NavigationBar))).scaffoldBackgroundColor;
 
 void main() {
-  testWidgets('home shows the list, the review banner and no play buttons', (tester) async {
+  testWidgets('home shows the list, no draft banner (all approved) and no play buttons', (
+    tester,
+  ) async {
     usePhoneSize(tester);
     await pumpApp(tester);
     expect(find.text(AppText.appName), findsOneWidget);
     expect(find.text(AppText.titleArabic), findsOneWidget);
-    expect(find.byKey(const Key('review-banner')), findsOneWidget);
+    expect(find.byKey(const Key('review-banner')), findsNothing);
+    expect(find.text(AppText.reviewBanner), findsNothing);
     expect(find.text('99 names'), findsOneWidget);
     expect(find.text('Ar-Raḥmān'), findsOneWidget);
     expect(find.byKey(const Key('play-all')), findsNothing);
@@ -50,7 +53,7 @@ void main() {
     expect(find.text('2 / 99'), findsOneWidget);
     expect(find.text(realNames().byId(2).arabic), findsOneWidget);
     expect(find.text('Arabic spelling: Qurʾān 59:22 (Tanzil)'), findsOneWidget);
-    expect(find.text(AppText.needsReview), findsOneWidget);
+    expect(find.text(AppText.needsReview), findsNothing);
     expect(find.byKey(const Key('play-name')), findsNothing);
 
     await tester.fling(find.byType(PageView), const Offset(-400, 0), 1000);
@@ -161,11 +164,18 @@ void main() {
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await pumpApp(tester);
     expect(tester.takeException(), isNull);
-    await tester.scrollUntilVisible(find.byKey(const Key('search')), 200);
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('search')),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.enterText(find.byKey(const Key('search')), '85');
     await tester.pumpAndSettle();
     await tester.tap(find.textContaining('Dhul'));
-    await tester.pumpAndSettle();
+    // Name 85 scrolls (marquee), so it never settles: let it run a while.
+    for (var i = 0; i < 40; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
     expect(tester.takeException(), isNull);
   });
 
@@ -176,7 +186,8 @@ void main() {
     expect(find.bySemanticsLabel(RegExp(r'^Name 2\. Ar-Raḥmān\.')), findsOneWidget);
     await tester.tap(find.text('Ar-Raḥmān'));
     await tester.pumpAndSettle();
-    expect(find.bySemanticsLabel('Content needs review'), findsOneWidget);
+    expect(find.bySemanticsLabel('Arabic: Ar-Raḥmān'), findsOneWidget);
+    expect(find.bySemanticsLabel('Content needs review'), findsNothing, reason: 'all approved');
     expect(find.byTooltip('Add to favourites'), findsOneWidget);
     await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
     await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));

@@ -19,6 +19,7 @@ Future<void> _shoot(
   Random? quizRandom,
   bool firebase = false,
   FakeUpdateService? updateService,
+  bool settle = true,
 }) async {
   await loadAppFonts();
   usePhoneSize(tester);
@@ -34,7 +35,14 @@ Future<void> _shoot(
     quizRandom: quizRandom,
   );
   if (go != null) await go(app);
-  await tester.pumpAndSettle();
+  if (settle) {
+    await tester.pumpAndSettle();
+  } else {
+    // A running marquee never settles: take the picture during its first pause.
+    for (var i = 0; i < 8; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+  }
   await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/$name.png'));
 }
 
@@ -67,7 +75,19 @@ void main() {
           await tester.enterText(find.byKey(const Key('search')), '85');
           await tester.pumpAndSettle();
           await tester.tap(find.textContaining('Dhul'));
-          await tester.pumpAndSettle();
+        },
+        settle: false,
+      ),
+    );
+
+    testWidgets(
+      'list scrolled, back to top $mode',
+      (tester) => _shoot(
+        tester,
+        'list_back_to_top_$mode',
+        b,
+        go: (_) async {
+          await tester.drag(find.byType(CustomScrollView).first, const Offset(0, -2500));
         },
       ),
     );
