@@ -1,0 +1,157 @@
+import 'dart:ui' show Color;
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:timezone/timezone.dart' as tz;
+
+/// One scheduled reminder.
+@immutable
+class ScheduledNote {
+  const ScheduledNote({
+    required this.notificationId,
+    required this.when,
+    required this.title,
+    required this.body,
+    required this.payload,
+  });
+
+  final int notificationId;
+  final tz.TZDateTime when;
+  final String title;
+  final String body;
+  final String payload;
+}
+
+/// Notification channels (Android shows these in the app's settings).
+abstract final class Channels {
+  static const daily = 'daily';
+  static const updates = 'updates';
+}
+
+/// The small part of the notifications plugin we use. Tests use a fake.
+abstract class LocalNotifier {
+  /// [onOpen] gets the payload when the user taps a notification.
+  Future<void> init({required void Function(String? payload) onOpen});
+
+  /// Payload of the notification that opened the app, if any.
+  Future<String?> launchPayload();
+
+  /// Asks for notification permission (Android 13+). True when allowed.
+  Future<bool> requestPermission();
+
+  Future<void> schedule(List<ScheduledNote> notes);
+  Future<void> cancel(Iterable<int> notificationIds);
+  Future<void> showNow({
+    required int notificationId,
+    required String channel,
+    required String title,
+    required String body,
+    String? payload,
+  });
+}
+
+class PluginLocalNotifier implements LocalNotifier {
+  PluginLocalNotifier([FlutterLocalNotificationsPlugin? plugin])
+    : _plugin = plugin ?? FlutterLocalNotificationsPlugin();
+
+  final FlutterLocalNotificationsPlugin _plugin;
+
+  AndroidFlutterLocalNotificationsPlugin? get _android =>
+      _plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
+
+  static const _icon = 'ic_stat_asmaulhusna';
+  static const _gold = Color.fromARGB(255, 0xA8, 0x80, 0x3C);
+
+  static NotificationDetails _details(String channel) => NotificationDetails(
+    android: AndroidNotificationDetails(
+      channel,
+      channel == Channels.daily ? 'Name of the day' : 'Updates',
+      channelDescription: channel == Channels.daily
+          ? 'A gentle daily reminder of the name of the day'
+          : 'Occasional updates from Kulmiss',
+      icon: _icon,
+      color: _gold,
+      importance: Importance.defaultImportance,
+      priority: Priority.defaultPriority,
+    ),
+    iOS: const DarwinNotificationDetails(),
+  );
+
+  @override
+  Future<void> init({required void Function(String? payload) onOpen}) async {
+    await _plugin.initialize(
+      settings: const InitializationSettings(
+        android: AndroidInitializationSettings(_icon),
+        iOS: DarwinInitializationSettings(
+          requestAlertPermission: false,
+          requestBadgePermission: false,
+          requestSoundPermission: false,
+        ),
+      ),
+      onDidReceiveNotificationResponse: (r) => onOpen(r.payload),
+    );
+  }
+
+  @override
+  Future<String?> launchPayload() async {
+    final details = await _plugin.getNotificationAppLaunchDetails();
+    if (details == null || !details.didNotificationLaunchApp) return null;
+    return details.notificationResponse?.payload;
+  }
+
+  @override
+  Future<bool> requestPermission() async {
+    final android = _android;
+    if (android != null) return await android.requestNotificationsPermission() ?? false;
+    final ios = _plugin.resolvePlatformSpecificImplementation<IOSFlutterLocalNotificationsPlugin>();
+    return await ios?.requestPermissions(alert: true, sound: true) ?? false;
+  }
+
+  @override
+  Future<void> schedule(List<ScheduledNote> notes) async {
+    for (final n in notes) {
+      await _plugin.zonedSchedule(
+        id: n.notificationId,
+        scheduledDate: n.when,
+        notificationDetails: _details(Channels.daily),
+        // Inexact on purpose: saves battery and needs no exact-alarm permission.
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        title: n.title,
+        body: n.body,
+        payload: n.payload,
+      );
+    }
+  }
+
+  @override
+  Future<void> cancel(Iterable<int> notificationIds) async {
+    for (final id in notificationIds) {
+      await _plugin.cancel(id: id);
+    }
+  }
+
+  @override
+  Future<void> showNow({
+    required int notificationId,
+    required String channel,
+    required String title,
+    required String body,
+    String? payload,
+  }) => _plugin.show(
+    id: notificationId,
+    title: title,
+    body: body,
+    notificationDetails: _details(channel),
+    payload: payload,
+  );
+}
+
+/// "name:42" -> 42. Anything else -> null.
+int? nameIdFromPayload(String? payload, {int max = 99}) {
+  if (payload == null || !payload.startsWith('name:')) return null;
+  final id = int.tryParse(payload.substring(5));
+  if (id == null || id < 1 || id > max) return null;
+  return id;
+}
+
+String payloadForName(int id) => 'name:$id';

@@ -1,7 +1,10 @@
 import 'package:flutter/widgets.dart';
 
 import 'audio/audio_controller.dart';
+import 'daily/name_of_day.dart';
 import 'data/names_repository.dart';
+import 'notifications/reminder_controller.dart';
+import 'push/push_controller.dart';
 import 'state/favourites_controller.dart';
 import 'state/settings_controller.dart';
 
@@ -13,6 +16,9 @@ class AppScope extends InheritedWidget {
     required this.favourites,
     required this.settings,
     required this.audio,
+    required this.daily,
+    required this.reminders,
+    required this.push,
     required super.child,
   });
 
@@ -20,6 +26,9 @@ class AppScope extends InheritedWidget {
   final FavouritesController favourites;
   final SettingsController settings;
   final AudioController audio;
+  final DailyController daily;
+  final ReminderController reminders;
+  final PushController push;
 
   static AppScope of(BuildContext context) {
     final scope = context.dependOnInheritedWidgetOfExactType<AppScope>();
@@ -32,5 +41,8 @@ class AppScope extends InheritedWidget {
       names != old.names ||
       favourites != old.favourites ||
       settings != old.settings ||
-      audio != old.audio;
+      audio != old.audio ||
+      daily != old.daily ||
+      reminders != old.reminders ||
+      push != old.push;
 }

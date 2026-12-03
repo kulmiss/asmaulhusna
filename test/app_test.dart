@@ -150,6 +150,7 @@ void main() {
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await pumpApp(tester);
     expect(tester.takeException(), isNull);
+    await tester.scrollUntilVisible(find.byKey(const Key('search')), 200);
     await tester.enterText(find.byKey(const Key('search')), '85');
     await tester.pumpAndSettle();
     await tester.tap(find.textContaining('Dhul'));

@@ -5,6 +5,7 @@ import '../data/divine_name.dart';
 import '../data/search.dart';
 import '../theme/lantern_theme.dart';
 import 'audio_buttons.dart';
+import 'daily_cards.dart';
 import 'detail_screen.dart';
 import 'strings.dart';
 import 'widgets.dart';
@@ -36,6 +37,7 @@ class _NamesScreenState extends State<NamesScreen> {
     return CustomScrollView(
       slivers: [
         SliverToBoxAdapter(child: _Header(draft: anyDraft)),
+        const SliverToBoxAdapter(child: PushAskCard()),
         SliverToBoxAdapter(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
@@ -122,7 +124,9 @@ class _Header extends StatelessWidget {
               color: p.goldText,
             ),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: 10),
+          const NameOfDayCard(),
+          const SizedBox(height: 8),
           Text('$count names', style: text.bodySmall),
           if (draft) ...[
             const SizedBox(height: 10),

@@ -3,6 +3,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'fakes.dart';
 import 'helpers.dart';
 
 Future<void> _shoot(
@@ -10,12 +11,14 @@ Future<void> _shoot(
   String name,
   Brightness brightness, {
   Future<void> Function()? go,
+  FakePush? push,
+  int appOpens = 1,
 }) async {
   await loadAppFonts();
   usePhoneSize(tester);
   tester.platformDispatcher.platformBrightnessTestValue = brightness;
   addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
-  await pumpApp(tester);
+  await pumpApp(tester, pushService: push, appOpens: appOpens);
   if (go != null) await go();
   await tester.pumpAndSettle();
   await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/$name.png'));
@@ -66,6 +69,11 @@ void main() {
           await tester.pumpAndSettle();
         },
       ),
+    );
+
+    testWidgets(
+      'push ask $mode',
+      (tester) => _shoot(tester, 'push_ask_$mode', b, push: FakePush(), appOpens: 2),
     );
   }
 }

@@ -4,12 +4,33 @@ import 'dart:io';
 import 'package:asmaulhusna/src/app.dart';
 import 'package:asmaulhusna/src/audio/audio_catalog.dart';
 import 'package:asmaulhusna/src/audio/audio_controller.dart';
+import 'package:asmaulhusna/src/daily/name_of_day.dart';
 import 'package:asmaulhusna/src/data/names_repository.dart';
+import 'package:asmaulhusna/src/notifications/reminder_controller.dart';
+import 'package:asmaulhusna/src/push/push_controller.dart';
 import 'package:asmaulhusna/src/state/favourites_controller.dart';
 import 'package:asmaulhusna/src/state/settings_controller.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:timezone/data/latest.dart' as tz_data;
+import 'package:timezone/timezone.dart' as tz;
+
+import 'fakes.dart';
+
+/// Fixed "today" for tests and goldens: 3 December 2026, 10:00.
+final DateTime testToday = DateTime(2026, 12, 3, 10);
+
+bool _tzReady = false;
+
+/// Time zone used by reminder tests (East Africa, no summer time).
+tz.Location testLocation() {
+  if (!_tzReady) {
+    tz_data.initializeTimeZones();
+    _tzReady = true;
+  }
+  return tz.getLocation('Africa/Nairobi');
+}
 
 /// The real bundled content, read from disk.
 NamesRepository realNames() =>
@@ -40,12 +61,29 @@ void usePhoneSize(WidgetTester tester, {double pixelRatio = 2.0}) {
 }
 
 class TestApp {
-  TestApp(this.prefs, this.favourites, this.settings, this.audio);
+  TestApp(
+    this.prefs,
+    this.favourites,
+    this.settings,
+    this.audio,
+    this.daily,
+    this.reminders,
+    this.push,
+    this.notifier,
+    this.pushService,
+    this.openRequests,
+  );
 
   final SharedPreferences prefs;
   final FavouritesController favourites;
   final SettingsController settings;
   final AudioController audio;
+  final DailyController daily;
+  final ReminderController reminders;
+  final PushController push;
+  final FakeNotifier notifier;
+  final FakePush pushService;
+  final OpenNameRequests openRequests;
 }
 
 Future<TestApp> pumpApp(
@@ -53,22 +91,51 @@ Future<TestApp> pumpApp(
   Map<String, Object> prefsValues = const {},
   AudioCatalog audio = AudioCatalog.empty,
   AudioBackend Function()? backend,
+  FakePush? pushService,
+  int appOpens = 1,
+  DateTime Function()? now,
 }) async {
   SharedPreferences.setMockInitialValues(prefsValues);
   final prefs = await SharedPreferences.getInstance();
   final names = realNames();
+  final notifier = FakeNotifier();
+  final fakePush = pushService ?? FakePush(available: false);
+  final location = testLocation();
+  final clock = now ?? () => testToday;
+  final push = PushController(prefs: prefs, service: fakePush);
+  for (var i = 0; i < appOpens; i++) {
+    await push.onAppStart();
+  }
   final app = TestApp(
     prefs,
     FavouritesController(prefs, maxId: names.names.length),
     SettingsController(prefs),
     AudioController(audio, backendFactory: backend),
+    DailyController(now: clock),
+    ReminderController(
+      prefs: prefs,
+      notifier: notifier,
+      names: names,
+      now: () => tz.TZDateTime.from(clock(), location),
+    ),
+    push,
+    notifier,
+    fakePush,
+    OpenNameRequests(),
   );
+  addTearDown(app.daily.dispose);
+  addTearDown(app.openRequests.close);
+  addTearDown(fakePush.close);
   await tester.pumpWidget(
     AsmaulHusnaApp(
       names: names,
       favourites: app.favourites,
       settings: app.settings,
       audio: app.audio,
+      daily: app.daily,
+      reminders: app.reminders,
+      push: app.push,
+      openNameRequests: app.openRequests.stream,
     ),
   );
   await tester.pumpAndSettle();

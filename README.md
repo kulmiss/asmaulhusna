@@ -34,6 +34,13 @@ build is signed with the debug key: fine for testing, not for Google Play.
 | `tool/icons/make_icons.py` | Draws the launcher, splash and notification icons |
 | `test/goldens/` | Screenshots used by the golden tests |
 
+## Daily name, reminder, push (Phase 2)
+
+- **Name of the day**: the same for everyone on the same date (1 Jan 2026 = name 1, then +1 a day, in a cycle).
+- **Daily reminder** (Settings): inexact, so it may be a few minutes late; no exact-alarm permission. The next 30 days
+  are scheduled and refreshed on every app start.
+- **Push (FCM)**: optional. Off until `android/app/google-services.json` exists. See [`docs/push-setup.md`](docs/push-setup.md).
+
 ## Adding approved audio (later)
 
 1. Put files in `assets/audio/` (for example `002.m4a`).
