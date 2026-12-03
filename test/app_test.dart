@@ -4,6 +4,7 @@ import 'package:asmaulhusna/src/state/settings_controller.dart';
 import 'package:asmaulhusna/src/theme/lantern_theme.dart';
 import 'package:asmaulhusna/src/ui/motion.dart';
 import 'package:asmaulhusna/src/ui/strings.dart';
+import 'package:asmaulhusna/l10n/app_strings.g.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -22,7 +23,7 @@ void main() {
     expect(find.text(AppText.appName), findsOneWidget);
     expect(find.text(AppText.titleArabic), findsOneWidget);
     expect(find.byKey(const Key('review-banner')), findsNothing);
-    expect(find.text(AppText.reviewBanner), findsNothing);
+    expect(find.text(const AppStringsEn().reviewBanner), findsNothing);
     expect(find.text('99 names'), findsOneWidget);
     expect(find.text('Ar-Raḥmān'), findsOneWidget);
     expect(find.byKey(const Key('play-all')), findsNothing);
@@ -53,7 +54,7 @@ void main() {
     expect(find.text('2 / 99'), findsOneWidget);
     expect(find.text(realNames().byId(2).arabic), findsOneWidget);
     expect(find.text('Arabic spelling: Qurʾān 59:22 (Tanzil)'), findsOneWidget);
-    expect(find.text(AppText.needsReview), findsNothing);
+    expect(find.text(const AppStringsEn().needsReview), findsNothing);
     expect(find.byKey(const Key('play-name')), findsNothing);
 
     await tester.fling(find.byType(PageView), const Offset(-400, 0), 1000);

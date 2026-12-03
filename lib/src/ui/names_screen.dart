@@ -10,6 +10,7 @@ import 'daily_cards.dart';
 import 'detail_screen.dart';
 import 'strings.dart';
 import 'widgets.dart';
+import '../l10n/l10n.dart';
 
 class NamesScreen extends StatefulWidget {
   const NamesScreen({super.key});
@@ -32,7 +33,7 @@ class _NamesScreenState extends State<NamesScreen> {
   Widget build(BuildContext context) {
     final scope = AppScope.of(context);
     final all = scope.names.names;
-    final shown = searchNames(all, _query);
+    final shown = searchNames(all, _query, meaningOf: context.meaningOf);
     final anyDraft = all.any((n) => n.needsReview);
 
     return BackToTop(
@@ -50,12 +51,12 @@ class _NamesScreenState extends State<NamesScreen> {
                 onChanged: (v) => setState(() => _query = v),
                 textInputAction: TextInputAction.search,
                 decoration: InputDecoration(
-                  hintText: 'Search name, meaning or number',
+                  hintText: context.strings.searchHint,
                   prefixIcon: const Icon(Icons.search),
                   suffixIcon: _query.isEmpty
                       ? null
                       : IconButton(
-                          tooltip: 'Clear search',
+                          tooltip: context.strings.clearSearch,
                           icon: const Icon(Icons.close),
                           onPressed: () => setState(() {
                             _search.clear();
@@ -67,8 +68,8 @@ class _NamesScreenState extends State<NamesScreen> {
             ),
           ),
           if (shown.isEmpty)
-            const SliverToBoxAdapter(
-              child: EmptyState(icon: Icons.search_off, message: 'No name matches your search.'),
+            SliverToBoxAdapter(
+              child: EmptyState(icon: Icons.search_off, message: context.strings.noSearchResults),
             )
           else
             SliverList.builder(
@@ -127,7 +128,7 @@ class _Header extends StatelessWidget {
           const SizedBox(height: 10),
           const NameOfDayCard(),
           const SizedBox(height: 8),
-          Text('$count names', style: text.bodySmall),
+          Text(context.strings.namesCount(count), style: text.bodySmall),
           if (draft) ...[
             const SizedBox(height: 10),
             Container(
@@ -143,7 +144,7 @@ class _Header extends StatelessWidget {
                 children: [
                   Icon(Icons.fact_check_outlined, size: 18, color: p.goldText),
                   const SizedBox(width: 10),
-                  Expanded(child: Text(AppText.reviewBanner, style: text.bodySmall)),
+                  Expanded(child: Text(context.strings.reviewBanner, style: text.bodySmall)),
                 ],
               ),
             ),

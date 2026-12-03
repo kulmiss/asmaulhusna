@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import 'audio/audio_controller.dart';
 import 'daily/name_of_day.dart';
+import 'data/name_meanings.dart';
 import 'data/names_repository.dart';
 import 'learn/learn_controller.dart';
 import 'notifications/reminder_controller.dart';
@@ -18,6 +19,7 @@ class AppScope extends InheritedWidget {
   const AppScope({
     super.key,
     required this.names,
+    required this.meanings,
     required this.favourites,
     required this.settings,
     required this.audio,
@@ -34,6 +36,9 @@ class AppScope extends InheritedWidget {
   });
 
   final NamesRepository names;
+
+  /// Meanings in the chosen language (Somali falls back to English).
+  final NameMeanings meanings;
   final FavouritesController favourites;
   final SettingsController settings;
   final AudioController audio;
@@ -58,6 +63,7 @@ class AppScope extends InheritedWidget {
   @override
   bool updateShouldNotify(AppScope old) =>
       names != old.names ||
+      meanings != old.meanings ||
       favourites != old.favourites ||
       settings != old.settings ||
       audio != old.audio ||

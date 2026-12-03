@@ -39,6 +39,16 @@ The app reads the JSON. **Nothing here was written by AI**: every value is copie
 
 4. **All 99 names approved** by you on 3 Dec 2026 (`tool/sources/approvals.json`). The list is final.
 
+## Somali (Af-Soomaali)
+
+- `somali-review.csv`: every Somali text in the app, with a `somali_source` column, for you to check.
+  - `ui` rows: buttons, settings, learn, quiz, tasbih, reminders. **Draft translation by Claude (AI)**,
+    UI text only. Fix any row and send it back (or edit `lib/l10n/app_so.arb`).
+  - `meaning` rows: the 99 meanings in Somali. **All empty on purpose**: no verified Somali source yet.
+    The app shows the English meaning (with a short note) until you add verified Somali meanings with
+    their source in `names-somali.json`.
+- The 99 names stay in Arabic, and the transliteration stays the same in both languages.
+
 ## How to fix a row
 
 Tell me the row number and the change, or edit the CSV and send it back. The build script and the

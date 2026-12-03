@@ -6,7 +6,9 @@ import 'package:material_ui/material_ui.dart';
 import 'app_scope.dart';
 import 'audio/audio_controller.dart';
 import 'daily/name_of_day.dart';
+import 'data/name_meanings.dart';
 import 'data/names_repository.dart';
+import 'l10n/l10n.dart';
 import 'learn/learn_controller.dart';
 import 'notifications/reminder_controller.dart';
 import 'push/push_controller.dart';
@@ -18,6 +20,7 @@ import 'telemetry/telemetry.dart';
 import 'theme/lantern_theme.dart';
 import 'ui/detail_screen.dart';
 import 'ui/home_shell.dart';
+import 'ui/language_picker.dart';
 import 'update/update_controller.dart';
 
 /// Name ids to open from outside the widget tree (a tapped reminder or push).
@@ -33,6 +36,7 @@ class AsmaulHusnaApp extends StatefulWidget {
   const AsmaulHusnaApp({
     super.key,
     required this.names,
+    this.meanings = NameMeanings.none,
     required this.favourites,
     required this.settings,
     required this.audio,
@@ -53,6 +57,7 @@ class AsmaulHusnaApp extends StatefulWidget {
   final Random? quizRandom;
 
   final NamesRepository names;
+  final NameMeanings meanings;
   final FavouritesController favourites;
   final SettingsController settings;
   final AudioController audio;
@@ -84,17 +89,29 @@ class _AsmaulHusnaAppState extends State<AsmaulHusnaApp> {
     super.initState();
     _openSub = widget.openNameRequests.listen(_openName);
     widget.updates.addListener(_onUpdate);
+    _language = widget.settings.language;
+    widget.settings.addListener(_onSettings);
+  }
+
+  String? _language;
+
+  /// A new language: plan the coming reminders again, in that language.
+  void _onSettings() {
+    if (widget.settings.language == _language) return;
+    _language = widget.settings.language;
+    unawaited(widget.reminders.reschedule());
   }
 
   /// A flexible update finished downloading: offer a restart.
   void _onUpdate() {
     if (!widget.updates.readyToInstall) return;
+    final strings = stringsFor(widget.settings.language);
     _messenger.currentState?.showSnackBar(
       SnackBar(
         key: const Key('update-ready'),
         duration: const Duration(days: 1),
-        content: const Text('A new version is ready.'),
-        action: SnackBarAction(label: 'Restart', onPressed: widget.updates.installNow),
+        content: Text(strings.newVersionReady),
+        action: SnackBarAction(label: strings.restart, onPressed: widget.updates.installNow),
       ),
     );
   }
@@ -111,6 +128,7 @@ class _AsmaulHusnaAppState extends State<AsmaulHusnaApp> {
   @override
   void dispose() {
     widget.updates.removeListener(_onUpdate);
+    widget.settings.removeListener(_onSettings);
     unawaited(_openSub.cancel());
     super.dispose();
   }
@@ -129,6 +147,7 @@ class _AsmaulHusnaAppState extends State<AsmaulHusnaApp> {
   Widget build(BuildContext context) {
     return AppScope(
       names: widget.names,
+      meanings: widget.meanings,
       favourites: widget.favourites,
       settings: widget.settings,
       audio: widget.audio,
@@ -156,7 +175,17 @@ class _AsmaulHusnaAppState extends State<AsmaulHusnaApp> {
             AppThemeMode.light => ThemeMode.light,
             AppThemeMode.dark => ThemeMode.dark,
           },
-          home: HomeShell(quizRandom: widget.quizRandom),
+          locale: Locale(
+            widget.settings.language ??
+                SettingsController.suggestedLanguage(
+                  WidgetsBinding.instance.platformDispatcher.locales,
+                ),
+          ),
+          supportedLocales: supportedLocales,
+          localizationsDelegates: appLocalizationsDelegates,
+          home: widget.settings.language == null
+              ? const LanguagePickerScreen()
+              : HomeShell(quizRandom: widget.quizRandom),
         ),
       ),
     );

@@ -1,4 +1,4 @@
-/// Fixed text in the app. Religious text here is copied verbatim and has a
+/// Fixed text in the app, the same in every language. Religious text here is copied verbatim and has a
 /// test that checks it against the bundled source.
 abstract final class AppText {
   static const appName = 'Asmaul Husna';
@@ -8,7 +8,5 @@ abstract final class AppText {
   static const titleArabic = 'ٱلْأَسْمَآءُ ٱلْحُسْنَىٰ';
   static const titleArabicRef = '59:24';
 
-  static const reviewBanner = 'Draft content. The owner is still checking every name.';
-  static const needsReview = 'NEEDS REVIEW';
-  static const tanzilCredit = 'Quran text: Tanzil Project (tanzil.net), CC BY 3.0, used verbatim.';
+  // Everything else the app shows is in lib/l10n/app_en.arb and app_so.arb.
 }

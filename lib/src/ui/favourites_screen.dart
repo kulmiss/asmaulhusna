@@ -4,6 +4,7 @@ import '../app_scope.dart';
 import 'back_to_top.dart';
 import 'detail_screen.dart';
 import 'widgets.dart';
+import '../l10n/l10n.dart';
 
 class FavouritesScreen extends StatelessWidget {
   const FavouritesScreen({super.key});
@@ -24,15 +25,18 @@ class FavouritesScreen extends StatelessWidget {
                   padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
                   child: Semantics(
                     header: true,
-                    child: Text('Favourites', style: Theme.of(context).textTheme.displaySmall),
+                    child: Text(
+                      context.strings.favouritesTitle,
+                      style: Theme.of(context).textTheme.displaySmall,
+                    ),
                   ),
                 ),
               ),
               if (ids.isEmpty)
-                const SliverToBoxAdapter(
+                SliverToBoxAdapter(
                   child: EmptyState(
                     icon: Icons.favorite_border,
-                    message: 'No favourites yet.\nOpen a name and tap the heart to keep it here.',
+                    message: context.strings.noFavourites,
                   ),
                 )
               else

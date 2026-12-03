@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app_scope.dart';
 import '../theme/lantern_theme.dart';
+import '../l10n/l10n.dart';
 
 /// Play/stop for one name. Shows nothing when that name has no approved audio.
 class PlayNameButton extends StatelessWidget {
@@ -21,7 +22,7 @@ class PlayNameButton extends StatelessWidget {
         return IconButton.filledTonal(
           key: const Key('play-name'),
           iconSize: 30,
-          tooltip: playing ? 'Stop' : 'Play recitation',
+          tooltip: playing ? context.strings.stop : context.strings.playRecitation,
           style: IconButton.styleFrom(
             backgroundColor: p.gold.withValues(alpha: 0.18),
             foregroundColor: p.goldText,
@@ -51,7 +52,7 @@ class PlayAllButton extends StatelessWidget {
           key: const Key('play-all'),
           onPressed: () => on ? audio.stop() : audio.playAll(),
           icon: Icon(on ? Icons.stop_rounded : Icons.play_circle_outline),
-          label: Text(on ? 'Stop' : 'Play all'),
+          label: Text(on ? context.strings.stop : context.strings.playAll),
         );
       },
     );

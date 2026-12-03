@@ -8,6 +8,7 @@ import '../data/divine_name.dart';
 import '../theme/lantern_theme.dart';
 import '../theme/patterns.dart';
 import 'motion.dart';
+import '../l10n/l10n.dart';
 
 enum _Deck { toLearn, all }
 
@@ -64,11 +65,17 @@ class _LearnScreenState extends State<LearnScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Start again?'),
-        content: const Text('This clears all names you marked as learned.'),
+        title: Text(context.strings.startAgainQuestion),
+        content: Text(context.strings.startAgainBody),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
-          TextButton(onPressed: () => Navigator.pop(context, true), child: const Text('Clear')),
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(context.strings.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(context.strings.clear),
+          ),
         ],
       ),
     );
@@ -103,22 +110,22 @@ class _LearnScreenState extends State<LearnScreen> {
                     Expanded(
                       child: Semantics(
                         header: true,
-                        child: Text('Learn', style: text.displaySmall),
+                        child: Text(context.strings.learnTitle, style: text.displaySmall),
                       ),
                     ),
                     if (learn.learnedCount > 0)
-                      TextButton(onPressed: _confirmReset, child: const Text('Start again')),
+                      TextButton(onPressed: _confirmReset, child: Text(context.strings.startAgain)),
                   ],
                 ),
                 const SizedBox(height: 6),
                 Semantics(
-                  label: '${learn.learnedCount} of ${learn.total} names learned',
+                  label: context.strings.learnedLabel(learn.learnedCount, learn.total),
                   excludeSemantics: true,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        '${learn.learnedCount} of ${learn.total} learned',
+                        context.strings.learnedShort(learn.learnedCount, learn.total),
                         key: const Key('learn-progress'),
                         style: text.bodySmall,
                       ),
@@ -138,9 +145,9 @@ class _LearnScreenState extends State<LearnScreen> {
                 const SizedBox(height: 12),
                 SegmentedButton<_Deck>(
                   showSelectedIcon: true,
-                  segments: const [
-                    ButtonSegment(value: _Deck.toLearn, label: Text('To learn')),
-                    ButtonSegment(value: _Deck.all, label: Text('All 99')),
+                  segments: [
+                    ButtonSegment(value: _Deck.toLearn, label: Text(context.strings.deckToLearn)),
+                    ButtonSegment(value: _Deck.all, label: Text(context.strings.deckAll)),
                   ],
                   selected: {_deck},
                   onSelectionChanged: (s) => setState(() {
@@ -186,7 +193,7 @@ class _LearnScreenState extends State<LearnScreen> {
                           key: const Key('unlearn'),
                           onPressed: () => _mark(id, false),
                           icon: const Icon(Icons.undo),
-                          label: const Text('Still learning'),
+                          label: Text(context.strings.stillLearning),
                         )
                       else
                         FilledButton.icon(
@@ -197,7 +204,7 @@ class _LearnScreenState extends State<LearnScreen> {
                           ),
                           onPressed: () => _mark(id, true),
                           icon: const Icon(Icons.check),
-                          label: const Text('I know it'),
+                          label: Text(context.strings.iKnowIt),
                         ),
                     ],
                   );
@@ -227,12 +234,12 @@ class _AllLearned extends StatelessWidget {
             Icon(Icons.verified_outlined, size: 44, color: p.goldText),
             const SizedBox(height: 12),
             Text(
-              'You have marked all the names as learned.',
+              context.strings.allLearned,
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.titleMedium,
             ),
             const SizedBox(height: 12),
-            OutlinedButton(onPressed: onReviewAll, child: const Text('Review all 99')),
+            OutlinedButton(onPressed: onReviewAll, child: Text(context.strings.reviewAll)),
           ],
         ),
       ),
@@ -259,10 +266,14 @@ class _FlipCardState extends State<FlipCard> {
     final n = widget.name;
     return Semantics(
       button: true,
-      label: _back
-          ? 'Name ${n.id}. ${n.transliteration}. ${n.meaning}.${learned ? ' Learned.' : ''}'
-          : 'Name ${n.id}, Arabic side.${learned ? ' Learned.' : ''}',
-      onTapHint: _back ? 'show the Arabic' : 'show the meaning',
+      label: [
+        if (_back)
+          context.strings.nameRowLabel(n.id, n.transliteration, context.meaningOf(n))
+        else
+          context.strings.cardFrontLabel(n.id),
+        if (learned) context.strings.learnedMark,
+      ].join(' '),
+      onTapHint: _back ? context.strings.showArabicHint : context.strings.showMeaningHint,
       excludeSemantics: true,
       child: GestureDetector(
         onTap: () => setState(() => _back = !_back),
@@ -348,7 +359,7 @@ class _CardFace extends StatelessWidget {
                               ),
                               const SizedBox(height: 10),
                               Text(
-                                name.meaning,
+                                context.meaningOf(name),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontFamily: AppFonts.display,
@@ -382,7 +393,7 @@ class _CardFace extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(bottom: 12),
                 child: Text(
-                  back ? 'Tap to see the Arabic' : 'Tap to see the meaning',
+                  back ? context.strings.tapSeeArabic : context.strings.tapSeeMeaning,
                   style: text.bodySmall,
                 ),
               ),

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/lantern_theme.dart';
 import 'motion.dart';
+import '../l10n/l10n.dart';
 
 /// A long scrolling list with a small round "back to top" button.
 ///
@@ -92,11 +93,11 @@ class _Button extends StatelessWidget {
       key: const Key('back-to-top'),
       container: true,
       button: true,
-      label: 'Back to top',
+      label: context.strings.backToTop,
       onTap: onTap,
       excludeSemantics: true,
       child: Tooltip(
-        message: 'Back to top',
+        message: context.strings.backToTop,
         excludeFromSemantics: true,
         child: Material(
           color: p.surface,

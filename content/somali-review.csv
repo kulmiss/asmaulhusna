@@ -1,0 +1,233 @@
+kind,key,english,somali,somali_source,status
+ui,appName,Asmaul Husna,Asmaul Husna,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,navNames,Names,Magacyada,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,navLearn,Learn,Baro,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,navQuiz,Quiz,Imtixaan,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,navFavourites,Favourites,Xulashada,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,navSettings,Settings,Dejinta,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,searchHint,"Search name, meaning or number","Raadi magac, macne ama lambar","Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,clearSearch,Clear search,Tirtir raadinta,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,noSearchResults,No name matches your search.,Magac la mid ah raadintaada lama helin.,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,namesCount,{count} names,{count} magac,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,reviewBanner,Draft content. The owner is still checking every name.,Qoraal hordhac ah. Milkiiluhu wali wuu hubinayaa magac kasta.,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,needsReview,NEEDS REVIEW,WALI LAMA HUBIN,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,contentNeedsReview,Content needs review,Qoraalka wali lama hubin,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,nameRowLabel,Name {id}. {transliteration}. {meaning}.,Magaca {id}. {transliteration}. {meaning}.,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,favouriteMark,Favourite.,Waa la jecel yahay.,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,openHint,open,fur,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,nameOfDay,NAME OF THE DAY,MAGACA MAANTA,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,nameOfDayLabel,Name of the day: {transliteration}. {meaning}.,Magaca maanta: {transliteration}. {meaning}.,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,pushAskTitle,Stay in touch?,Ma rabtaa inaan kula soo xiriirno?,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,pushAskBody,May we tell you now and then when a new version is available? You can change this any time in Settings.,Ma ku ogeysiin karnaa marmar marka nooc cusub la helo? Waxaad tan ku beddeli kartaa wakhti kasta gudaha Dejinta.,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,notNow,Not now,Hadda maya,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,yesPlease,"Yes, please","Haa, fadlan","Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,notificationsOff,Notifications are off for this app. You can allow them in your phone settings.,Ogeysiisyada app-kan waa dansan yihiin. Waxaad ka oggolaan kartaa dejinta taleefankaaga.,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,addFavourite,Add to favourites,Ku dar xulashada,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,removeFavourite,Remove from favourites,Ka saar xulashada,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,arabicLabel,Arabic: {transliteration},Carabi: {transliteration},"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,sourceArabicTirmidhi,Arabic: Jāmiʿ at-Tirmidhī 3507,Carabiga: Jāmiʿ at-Tirmidhī 3507,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,sourceArabicQuran,Arabic spelling: from the Qurʾān (Tanzil),Higaadda Carabiga: Qurʾaanka (Tanzil),"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,sourceArabicQuranRef,Arabic spelling: Qurʾān {ref} (Tanzil),Higaadda Carabiga: Qurʾaanka {ref} (Tanzil),"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,meaningAndSources,MEANING & SOURCES,MACNAHA IYO ILAHA,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,meaningSourceLine,Meaning: {source},Macnaha: {source},"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,somaliMeaningMissing,Somali meaning: not added yet. The English meaning is shown.,Macnaha Soomaaliga: wali lama darin. Macnaha Ingiriisiga ayaa la muujiyey.,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,tasbih,Tasbih,Tasbiix,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,tasbihToday,Tasbih · {count} today,Tasbiix · {count} maanta,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,dailyGoalReached,Daily goal reached: {goal},Hadafka maalinta waa la gaaray: {goal},"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,resetTodayQuestion,Reset today's count?,Ma eber ka dhigaysaa tirinta maanta?,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,totalStays,Your total stays.,Wadartaadu way sii jiraysaa.,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,cancel,Cancel,Ka noqo,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,ok,OK,Haye,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,reset,Reset,Eber ka dhig,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,dailyGoal,Daily goal,Hadafka maalinta,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,otherGoal,Other…,Mid kale…,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,goalRange,1 to 9999,1 ilaa 9999,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,vibrationOn,Vibration on,Gariirku waa shidan yahay,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,vibrationOff,Vibration off,Gariirku waa dansan yahay,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,resetToday,Reset today,Eber ka dhig maanta,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,tasbihCountLabel,Count. Today {today} of {goal}. Total {total}.,Tirinta. Maanta {today} oo ka mid ah {goal}. Wadarta {total}.,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,countOneHint,count one,tiri hal,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,tasbihOfToday,of {goal} today,oo ka mid ah {goal} maanta,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,tasbihTotal,Total {total},Wadarta {total},"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,tapToCount,Tap anywhere here to count,Meel kasta oo halkan ah taabo si aad u tiriso,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,quizTitle,Quiz,Imtixaan,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,quizIntro,Match each name with its meaning. The questions use only the reviewed list.,Magac kasta ku aadi macnihiisa. Su'aaluhu waxay ka yimaadaan liiska la hubiyey oo keliya.,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,quizStart10,Start · 10 questions,Bilow · 10 su'aalood,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,quizStart25,Longer · 25 questions,Ka dheer · 25 su'aalood,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,quizQuestionOf,QUESTION {number} OF {total},SU'AASHA {number} EE {total},"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,quizScore,Score {score},Dhibcaha {score},"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,quizWhatMeaning,What does this name mean?,Magacani muxuu ka dhigan yahay?,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,quizWhichName,Which name means:,Magacee ayaa macnihiisu yahay:,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,quizCorrect,Correct.,Waa sax.,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,quizWrong,Not this one. The answer is {name}: {meaning}.,Kan maaha. Jawaabtu waa {name}: {meaning}.,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,quizSeeScore,See my score,Arag dhibcahayga,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,quizNext,Next,Xiga,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,quizCorrectAnswer,correct answer,jawaabta saxda ah,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,quizWrongAnswer,"your answer, wrong","jawaabtaada, waa khalad","Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,quizYourScore,YOUR SCORE,DHIBCAHAAGA,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,quizScoreLabel,Your score: {score} out of {total},Dhibcahaaga: {score} oo ka mid ah {total},"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,quizToReview,TO REVIEW,DIB U EEG,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,quizPlayAgain,Play again,Mar kale,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,quizDone,Done,Dhammaad,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,playRecitation,Play recitation,Dhageyso akhriska,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,stop,Stop,Jooji,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,playAll,Play all,Dhageyso dhammaan,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,backToTop,Back to top,Ku noqo xagga sare,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,newVersionReady,A new version is ready.,Nooc cusub ayaa diyaar ah.,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,restart,Restart,Dib u bilow,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,learnTitle,Learn,Baro,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,startAgainQuestion,Start again?,Ma dib u bilaabaysaa?,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,startAgainBody,This clears all names you marked as learned.,Tani waxay tirtiraysaa dhammaan magacyada aad u calaamadisay inaad baratay.,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,clear,Clear,Tirtir,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,startAgain,Start again,Dib u bilow,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,learnedLabel,{learned} of {total} names learned,{learned} ka mid ah {total} magac ayaa la bartay,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,learnedShort,{learned} of {total} learned,{learned} / {total} la bartay,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,deckToLearn,To learn,In la barto,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,deckAll,All 99,Dhammaan 99,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,stillLearning,Still learning,Wali waan baranayaa,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,iKnowIt,I know it,Waan aqaan,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,allLearned,You have marked all the names as learned.,Dhammaan magacyada waxaad u calaamadisay inaad baratay.,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,reviewAll,Review all 99,Dib u eeg dhammaan 99,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,cardFrontLabel,"Name {id}, Arabic side.","Magaca {id}, dhinaca Carabiga.","Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,learnedMark,Learned.,Waa la bartay.,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,showArabicHint,show the Arabic,tus Carabiga,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,showMeaningHint,show the meaning,tus macnaha,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,tapSeeArabic,Tap to see the Arabic,Taabo si aad u aragto Carabiga,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,tapSeeMeaning,Tap to see the meaning,Taabo si aad u aragto macnaha,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,favouritesTitle,Favourites,Xulashada,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,noFavourites,"No favourites yet.
+Open a name and tap the heart to keep it here.","Wali waxba ma xulan.
+Fur magac oo taabo wadnaha si aad halkan ugu kaydiso.","Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,settingsTitle,Settings,Dejinta,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,themeHeader,THEME,MUUQAALKA,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,themePhone,Phone,Taleefanka,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,themeLight,Light,Iftiin,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,themeDark,Dark,Mugdi,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,languageHeader,LANGUAGE,LUQADDA,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,languageEnglish,English,English,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,languageSomali,Af-Soomaali,Af-Soomaali,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,reminderHeader,DAILY REMINDER,XASUUSIN MAALINLE AH,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,reminderSwitch,Remind me of the name of the day,I xasuusi magaca maanta,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,reminderTime,Time,Waqtiga,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,reminderNote,It may arrive a few minutes late. This saves battery.,Waxaa laga yaabaa inuu dhowr daqiiqo daaho. Tani waxay badbaadisaa batariga.,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,aboutHeader,ABOUT THE CONTENT,KU SAABSAN QORAALKA,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,aboutList,List of names: {source}.,Liiska magacyada: {source}.,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,aboutArabic,Arabic: copied word for word from the Tanzil Quran text where the name appears exactly; otherwise from the Arabic text of Jāmiʿ at-Tirmidhī 3507.,Carabiga: erey erey looga soo guuriyey qoraalka Qurʾaanka ee Tanzil meesha magacu si sax ah uga muuqdo; haddii kale qoraalka Carabiga ee Jāmiʿ at-Tirmidhī 3507.,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,aboutMeanings,"Transliteration and meanings: Darussalam English translations, used with permission (Jāmiʿ at-Tirmidhī 3507; four meanings from Hilali & Khan).","Higaadda Laatiinka iyo macnayaasha Ingiriisiga: tarjumaadaha Ingiriisiga ee Darussalam, oggolaansho ayaa lagu isticmaalay (Jāmiʿ at-Tirmidhī 3507; afar macne waxay ka yimaadeen Hilali & Khan).","Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,aboutSomali,Somali meanings: not added yet. Until then the English meaning is shown.,Macnayaasha Soomaaliga: wali lama darin. Ilaa markaas macnaha Ingiriisiga ayaa la muujinayaa.,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,creditsHeader,CREDITS,MAHADNAQ,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,tanzilCredit,"Quran text: Tanzil Project (tanzil.net), CC BY 3.0, used verbatim.","Qoraalka Qurʾaanka: Tanzil Project (tanzil.net), CC BY 3.0, sidiisa ayaa loo isticmaalay.","Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,fontsCredit,"Fonts: Amiri, Cormorant Garamond and Manrope, under the SIL Open Font Licence.","Farta: Amiri, Cormorant Garamond iyo Manrope, oo hoos timaada SIL Open Font Licence.","Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,versionLine,Version {version}.,Nooca {version}.,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,appUpdatesHeader,APP UPDATES,CUSBOONAYSIINTA APP-KA,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,appUpdatesSwitch,Occasional app updates,Cusboonaysiin marmar ah,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,privacyHeader,PRIVACY,ASTURNAANTA,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,privacySwitch,Share anonymous usage and crash reports,"Wadaag warbixinnada isticmaalka iyo khaladaadka, magac la'aan","Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,privacySub,"No name, no email, no advertising ID. Helps fix problems.","Magac, iimayl iyo aqoonsi xayeysiis midna lama diro. Waxay ka caawisaa hagaajinta dhibaatooyinka.","Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,pickerTitle,Choose your language,Dooro luqaddaada,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,pickerNote,You can change this later in Settings.,Waxaad tan mar dambe ka beddeli kartaa Dejinta.,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,pickerContinue,Continue,Sii wad,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,reminderTitle,Name of the day · {name},Magaca maanta · {name},"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,channelDailyName,Name of the day,Magaca maanta,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,channelDailyDescription,A gentle daily reminder of the name of the day,Xasuusin maalinle ah oo deggan oo ku saabsan magaca maanta,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,channelUpdatesName,Updates,Cusboonaysiin,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,channelUpdatesDescription,Occasional app updates,Cusboonaysiin marmar ah,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+meaning,name_01 Allāh,The one whom there is none worthy of worship except for Him (Darussalam translation (sunnah.com): gloss of the phrase 'Allāhu Lā Ilāha Illā Huwa'),,,empty
+meaning,name_02 Ar-Raḥmān,"Most Merciful (to the creation) (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_03 Ar-Raḥīm,"Most Beneficent (to the believers) (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_04 Al-Malik,"King (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_05 Al-Quddūs,"Free of Deficiencies (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_06 As-Salām,"Granter of Safety (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_07 Al-Mu’min,"Granter of Security (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_08 Al-Muhaimin,"Watcher over His creatures (Hilali & Khan, The Noble Qur'an (Darussalam), words from Quran 59:23, via Tanzil)",,,empty
+meaning,name_09 Al-`Azīz,"Mighty (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_10 Al-Jabbār,"Compeller (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_11 Al-Mutakabbir,"Supreme (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_12 Al-Khāliq,"Creator (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_13 Al-Bāri’,"Inventor of all things (Hilali & Khan, The Noble Qur'an (Darussalam), words from Quran 59:24, via Tanzil)",,,empty
+meaning,name_14 Al-Muṣawwir,"Fashioner (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_15 Al-Ghaffār,"Pardoner (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_16 Al-Qahhār,"Overwhelming (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_17 Al-Wahhāb,"Giving (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_18 Ar-Razzāq,"Provider (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_19 Al-Fattāḥ,"Opener (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_20 Al-`Alīm,"Knowing (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_21 Al-Qābiḍ,"Taker (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_22 Al-Bāsiṭ,"Giver (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_23 Al-Khāfiḍ,"Abaser (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_24 Ar-Rāfi`,"Exalter (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_25 Al-Mu`izz,"One who grants honor (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_26 Al-Mudhil,"One who humiliates (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_27 As-Samī`,"Hearing (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_28 Al-Baṣīr,"Seeing (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_29 Al-Ḥakam,"Judge (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_30 Al-`Adl,"Just (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_31 Al-Laṭīf,"Most Subtle and Courteous (Hilali & Khan, The Noble Qur'an (Darussalam), words from Quran 6:103, via Tanzil)",,,empty
+meaning,name_32 Al-Khabīr,"Aware (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_33 Al-Ḥalīm,"Forbearing (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_34 Al-`Aẓīm,"Magnificent (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_35 Al-Ghafūr,"Oft-Forgiving (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_36 Ash-Shakūr,"Grateful (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_37 Al-`Aliyy,"Most High (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_38 Al-Kabīr,"Great (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_39 Al-Ḥafīẓ,"Guardian (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_40 Al-Muqīt,"Powerful (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_41 Al-Ḥasīb,"Reckoner (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_42 Al-Jalīl,"Glorious (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_43 Al-Karīm,"Generous (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_44 Ar-Raqīb,"Watcher (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_45 Al-Mujīb,"Responder (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_46 Al-Wāsi`,"Liberal Giver (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_47 Al-Ḥakīm,"Wise (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_48 Al-Wadūd,"Loving (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_49 Al-Majīd,"Majestic (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_50 Al-Bā`ith,"Reviver (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_51 Ash-Shahīd,"Witness (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_52 Al-Ḥaqq,"Truth (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_53 Al-Wakīl,"Guarantor (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_54 Al-Qawiyy,"Strong (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_55 Al-Matīn,"Firm (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_56 Al-Waliyy,"One Who Aids (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_57 Al-Ḥamīd,"Praiseworthy (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_58 Al-Muḥṣi,"Encompasser (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_59 Al-Mubdi’,"One Who Begins things (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_60 Al-Mu`īd,"One Who brings things back (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_61 Al-Muḥyi,"One Who gives life (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_62 Al-Mumīt,"One Who causes death (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_63 Al-Ḥayyu,"Living (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_64 Al-Qayyūm,"Self-Sufficient (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_65 Al-Wājid,"One Who brings into existence (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_66 Al-Mājid,"Illustrious (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_67 Al-Wāḥid,"One (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_68 Aṣ-Ṣamad,"Master (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_69 Al-Qādir,"Able (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_70 Al-Muqtadir,"Omnipotent (Hilali & Khan, The Noble Qur'an (Darussalam), words from Quran 54:55, via Tanzil)",,,empty
+meaning,name_71 Al-Muqaddim,"One who hastens (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_72 Al-Mu’akhkhir,"One who delays (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_73 Al-Awwal,"First (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_74 Al-Ākhir,"Last (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_75 Aẓ-Ẓāhir,"Apparent (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_76 Al-Bāṭin,"Inner (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_77 Al-Wāli,"Owner (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_78 Al-Muta`āli,"Exalted (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_79 Al-Barr,"Doer of Good (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_80 At-Tawwāb,"Acceptor of repentance (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_81 Al-Muntaqim,"Avenger (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_82 Al-`Afuww,"Pardoning (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_83 Ar-Ra’ūf,"Kind (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_84 Mālikul-Mulk,"Owner of Dominion (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_85 Dhul Jalāli wal Ikrām,"Possessor of Glory and Generosity (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_86 Al-Muqsiṭ,"One who does justice (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_87 Al-Jāmi`,"Gatherer (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_88 Al-Ghaniyy,"Rich (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_89 Al-Mughni,"Enricher (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_90 Al-Māni`,"Preventer (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_91 Aḍ-Ḍār,"Harmer (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_92 An-Nāfi`,"One who benefits (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_93 An-Nūr,"Light (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_94 Al-Hādi,"Guide (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_95 Al-Badī`,"Originator (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_96 Al-Bāqi,"Lasting (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_97 Al-Wārith,"Inheritor (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty
+meaning,name_98 Ar-Rashīd,Rightly-Guiding (Owner's choice: no Darussalam wording for this name),,,empty
+meaning,name_99 Aṣ-Ṣabūr,"Tolerant (Jāmiʿ at-Tirmidhī 3507, English translation (Darussalam), sunnah.com)",,,empty

@@ -46,7 +46,14 @@ String foldLatin(String input) {
 }
 
 /// Returns the names that match [query], in list order.
-List<DivineName> searchNames(List<DivineName> names, String query) {
+///
+/// Meanings are searched in English and, when given, in [meaningOf]'s
+/// language (for example Somali).
+List<DivineName> searchNames(
+  List<DivineName> names,
+  String query, {
+  String Function(DivineName)? meaningOf,
+}) {
   final q = query.trim();
   if (q.isEmpty) return names;
   final number = int.tryParse(q);
@@ -63,7 +70,8 @@ List<DivineName> searchNames(List<DivineName> names, String query) {
       if ((arabicQuery.isNotEmpty && foldArabic(n.arabic).contains(arabicQuery)) ||
           (latinQuery.isNotEmpty &&
               (foldLatin(n.transliteration).contains(latinQuery) ||
-                  foldLatin(n.meaning).contains(latinQuery))))
+                  foldLatin(n.meaning).contains(latinQuery) ||
+                  (meaningOf != null && foldLatin(meaningOf(n)).contains(latinQuery)))))
         n,
   ];
 }

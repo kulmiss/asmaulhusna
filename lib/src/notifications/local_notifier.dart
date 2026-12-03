@@ -4,6 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/timezone.dart' as tz;
 
+import '../l10n/strings_for.dart';
+
 /// One scheduled reminder.
 @immutable
 class ScheduledNote {
@@ -51,10 +53,14 @@ abstract class LocalNotifier {
 }
 
 class PluginLocalNotifier implements LocalNotifier {
-  PluginLocalNotifier([FlutterLocalNotificationsPlugin? plugin])
-    : _plugin = plugin ?? FlutterLocalNotificationsPlugin();
+  PluginLocalNotifier({FlutterLocalNotificationsPlugin? plugin, AppStrings Function()? strings})
+    : _plugin = plugin ?? FlutterLocalNotificationsPlugin(),
+      _strings = strings ?? (() => const AppStringsEn());
 
   final FlutterLocalNotificationsPlugin _plugin;
+
+  /// Channel names in the chosen language.
+  final AppStrings Function() _strings;
 
   AndroidFlutterLocalNotificationsPlugin? get _android =>
       _plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
@@ -62,13 +68,13 @@ class PluginLocalNotifier implements LocalNotifier {
   static const _icon = 'ic_stat_asmaulhusna';
   static const _gold = Color.fromARGB(255, 0xA8, 0x80, 0x3C);
 
-  static NotificationDetails _details(String channel) => NotificationDetails(
+  NotificationDetails _details(String channel) => NotificationDetails(
     android: AndroidNotificationDetails(
       channel,
-      channel == Channels.daily ? 'Name of the day' : 'Updates',
+      channel == Channels.daily ? _strings().channelDailyName : _strings().channelUpdatesName,
       channelDescription: channel == Channels.daily
-          ? 'A gentle daily reminder of the name of the day'
-          : 'Occasional app updates',
+          ? _strings().channelDailyDescription
+          : _strings().channelUpdatesDescription,
       icon: _icon,
       color: _gold,
       importance: Importance.defaultImportance,

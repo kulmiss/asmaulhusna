@@ -12,8 +12,10 @@ import 'src/app.dart';
 import 'src/audio/audio_catalog.dart';
 import 'src/audio/audio_controller.dart';
 import 'src/daily/name_of_day.dart';
+import 'src/data/name_meanings.dart';
 import 'src/data/names_repository.dart';
 import 'src/firebase/firebase_setup.dart';
+import 'src/l10n/strings_for.dart';
 import 'src/learn/learn_controller.dart';
 import 'src/notifications/local_notifier.dart';
 import 'src/notifications/reminder_controller.dart';
@@ -36,6 +38,8 @@ Future<void> main() async {
   final prefs = await SharedPreferences.getInstance();
   await AppOpens.increment(prefs);
   final names = await NamesRepository.load(rootBundle);
+  final meanings = NameMeanings.parseSomali(await rootBundle.loadString(NameMeanings.assetPath));
+  final settings = SettingsController(prefs);
   final audioCatalog = await AudioCatalog.load(rootBundle);
   final openRequests = OpenNameRequests();
 
@@ -67,7 +71,7 @@ Future<void> main() async {
     await routePushTap(tap, openName: openRequests.add, opener: linkOpener);
   }
 
-  final notifier = PluginLocalNotifier();
+  final notifier = PluginLocalNotifier(strings: () => stringsFor(settings.language));
   await notifier.init(
     onOpen: (payload) => unawaited(openTap(tapFromPayload(payload, maxNameId: names.names.length))),
   );
@@ -79,6 +83,8 @@ Future<void> main() async {
     notifier: notifier,
     names: names,
     now: () => tz.TZDateTime.now(tz.local),
+    language: () => settings.language ?? 'en',
+    meanings: meanings,
   );
   final info = await PackageInfo.fromPlatform();
   final updates = UpdateController(
@@ -99,8 +105,9 @@ Future<void> main() async {
   runApp(
     AsmaulHusnaApp(
       names: names,
+      meanings: meanings,
       favourites: FavouritesController(prefs, maxId: names.names.length),
-      settings: SettingsController(prefs),
+      settings: settings,
       audio: AudioController(audioCatalog),
       daily: DailyController(now: DateTime.now, count: names.names.length),
       reminders: reminders,

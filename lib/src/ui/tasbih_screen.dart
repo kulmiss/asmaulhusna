@@ -9,6 +9,7 @@ import '../data/divine_name.dart';
 import '../tasbih/tasbih_controller.dart';
 import '../theme/lantern_theme.dart';
 import '../theme/patterns.dart';
+import '../l10n/l10n.dart';
 
 /// Tasbih for one name. Almost the whole screen is one big tap area.
 class TasbihScreen extends StatelessWidget {
@@ -22,7 +23,7 @@ class TasbihScreen extends StatelessWidget {
       AppScope.of(context).telemetry.event('tasbih_goal', {'name_id': name.id, 'goal': t.goal});
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text('Daily goal reached: ${t.goal}')));
+        ..showSnackBar(SnackBar(content: Text(context.strings.dailyGoalReached(t.goal))));
     }
     // Not awaited: the count must never wait for the vibration.
     if (t.vibrate) {
@@ -34,11 +35,17 @@ class TasbihScreen extends StatelessWidget {
     final ok = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Reset today\'s count?'),
-        content: const Text('Your total stays.'),
+        title: Text(context.strings.resetTodayQuestion),
+        content: Text(context.strings.totalStays),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
-          TextButton(onPressed: () => Navigator.pop(context, true), child: const Text('Reset')),
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(context.strings.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(context.strings.reset),
+          ),
         ],
       ),
     );
@@ -52,7 +59,7 @@ class TasbihScreen extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const ListTile(title: Text('Daily goal')),
+            ListTile(title: Text(context.strings.dailyGoal)),
             for (final g in TasbihController.goalChoices)
               ListTile(
                 title: Text('$g'),
@@ -60,7 +67,7 @@ class TasbihScreen extends StatelessWidget {
                 onTap: () => Navigator.pop(context, g),
               ),
             ListTile(
-              title: const Text('Other…'),
+              title: Text(context.strings.otherGoal),
               onTap: () async {
                 final custom = await _askNumber(context, t.goal);
                 if (context.mounted) Navigator.pop(context, custom);
@@ -78,7 +85,7 @@ class TasbihScreen extends StatelessWidget {
     return showDialog<int>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Daily goal'),
+        title: Text(context.strings.dailyGoal),
         content: TextField(
           controller: field,
           autofocus: true,
@@ -87,10 +94,10 @@ class TasbihScreen extends StatelessWidget {
             FilteringTextInputFormatter.digitsOnly,
             LengthLimitingTextInputFormatter(4),
           ],
-          decoration: const InputDecoration(helperText: '1 to 9999'),
+          decoration: InputDecoration(helperText: context.strings.goalRange),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(context.strings.cancel)),
           TextButton(
             onPressed: () {
               final v = int.tryParse(field.text);
@@ -98,7 +105,7 @@ class TasbihScreen extends StatelessWidget {
                 Navigator.pop(context, v);
               }
             },
-            child: const Text('OK'),
+            child: Text(context.strings.ok),
           ),
         ],
       ),
@@ -121,19 +128,19 @@ class TasbihScreen extends StatelessWidget {
             actions: [
               IconButton(
                 key: const Key('tasbih-vibrate'),
-                tooltip: t.vibrate ? 'Vibration on' : 'Vibration off',
+                tooltip: t.vibrate ? context.strings.vibrationOn : context.strings.vibrationOff,
                 onPressed: () => t.setVibrate(!t.vibrate),
                 icon: Icon(t.vibrate ? Icons.vibration : Icons.mobile_off),
               ),
               IconButton(
                 key: const Key('tasbih-goal'),
-                tooltip: 'Daily goal',
+                tooltip: context.strings.dailyGoal,
                 onPressed: () => _pickGoal(context, t),
                 icon: const Icon(Icons.flag_outlined),
               ),
               IconButton(
                 key: const Key('tasbih-reset'),
-                tooltip: 'Reset today',
+                tooltip: context.strings.resetToday,
                 onPressed: today == 0 ? null : () => _confirmReset(context, t),
                 icon: const Icon(Icons.restart_alt),
               ),
@@ -162,13 +169,13 @@ class TasbihScreen extends StatelessWidget {
                       ),
                     ),
                   ),
-                  Text(name.meaning, style: text.bodySmall, textAlign: TextAlign.center),
+                  Text(context.meaningOf(name), style: text.bodySmall, textAlign: TextAlign.center),
                   Expanded(
                     child: Semantics(
                       button: true,
                       liveRegion: true,
-                      label: 'Count. Today $today of ${t.goal}. Total $total.',
-                      onTapHint: 'count one',
+                      label: context.strings.tasbihCountLabel(today, t.goal, total),
+                      onTapHint: context.strings.countOneHint,
                       excludeSemantics: true,
                       child: GestureDetector(
                         key: const Key('tasbih-tap'),
@@ -204,9 +211,15 @@ class TasbihScreen extends StatelessWidget {
                                               color: p.ink,
                                             ),
                                           ),
-                                          Text('of ${t.goal} today', style: text.bodyMedium),
+                                          Text(
+                                            context.strings.tasbihOfToday(t.goal),
+                                            style: text.bodyMedium,
+                                          ),
                                           const SizedBox(height: 4),
-                                          Text('Total $total', style: text.bodySmall),
+                                          Text(
+                                            context.strings.tasbihTotal(total),
+                                            style: text.bodySmall,
+                                          ),
                                         ],
                                       ),
                                     ),
@@ -221,7 +234,7 @@ class TasbihScreen extends StatelessWidget {
                   ),
                   Padding(
                     padding: const EdgeInsets.only(bottom: 18),
-                    child: Text('Tap anywhere here to count', style: text.bodySmall),
+                    child: Text(context.strings.tapToCount, style: text.bodySmall),
                   ),
                 ],
               ),

@@ -1,0 +1,311 @@
+{
+  "@@locale": "en",
+  "appName": "Asmaul Husna",
+  "navNames": "Names",
+  "navLearn": "Learn",
+  "navQuiz": "Quiz",
+  "navFavourites": "Favourites",
+  "navSettings": "Settings",
+  "searchHint": "Search name, meaning or number",
+  "clearSearch": "Clear search",
+  "noSearchResults": "No name matches your search.",
+  "namesCount": "{count} names",
+  "@namesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewBanner": "Draft content. The owner is still checking every name.",
+  "needsReview": "NEEDS REVIEW",
+  "contentNeedsReview": "Content needs review",
+  "nameRowLabel": "Name {id}. {transliteration}. {meaning}.",
+  "@nameRowLabel": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      },
+      "transliteration": {
+        "type": "String"
+      },
+      "meaning": {
+        "type": "String"
+      }
+    }
+  },
+  "favouriteMark": "Favourite.",
+  "openHint": "open",
+  "nameOfDay": "NAME OF THE DAY",
+  "nameOfDayLabel": "Name of the day: {transliteration}. {meaning}.",
+  "@nameOfDayLabel": {
+    "placeholders": {
+      "transliteration": {
+        "type": "String"
+      },
+      "meaning": {
+        "type": "String"
+      }
+    }
+  },
+  "pushAskTitle": "Stay in touch?",
+  "pushAskBody": "May we tell you now and then when a new version is available? You can change this any time in Settings.",
+  "notNow": "Not now",
+  "yesPlease": "Yes, please",
+  "notificationsOff": "Notifications are off for this app. You can allow them in your phone settings.",
+  "addFavourite": "Add to favourites",
+  "removeFavourite": "Remove from favourites",
+  "arabicLabel": "Arabic: {transliteration}",
+  "@arabicLabel": {
+    "placeholders": {
+      "transliteration": {
+        "type": "String"
+      }
+    }
+  },
+  "sourceArabicTirmidhi": "Arabic: Jāmiʿ at-Tirmidhī 3507",
+  "sourceArabicQuran": "Arabic spelling: from the Qurʾān (Tanzil)",
+  "sourceArabicQuranRef": "Arabic spelling: Qurʾān {ref} (Tanzil)",
+  "@sourceArabicQuranRef": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
+  "meaningAndSources": "MEANING & SOURCES",
+  "meaningSourceLine": "Meaning: {source}",
+  "@meaningSourceLine": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "somaliMeaningMissing": "Somali meaning: not added yet. The English meaning is shown.",
+  "tasbih": "Tasbih",
+  "tasbihToday": "Tasbih · {count} today",
+  "@tasbihToday": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyGoalReached": "Daily goal reached: {goal}",
+  "@dailyGoalReached": {
+    "placeholders": {
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "resetTodayQuestion": "Reset today's count?",
+  "totalStays": "Your total stays.",
+  "cancel": "Cancel",
+  "ok": "OK",
+  "reset": "Reset",
+  "dailyGoal": "Daily goal",
+  "otherGoal": "Other…",
+  "goalRange": "1 to 9999",
+  "vibrationOn": "Vibration on",
+  "vibrationOff": "Vibration off",
+  "resetToday": "Reset today",
+  "tasbihCountLabel": "Count. Today {today} of {goal}. Total {total}.",
+  "@tasbihCountLabel": {
+    "placeholders": {
+      "today": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "countOneHint": "count one",
+  "tasbihOfToday": "of {goal} today",
+  "@tasbihOfToday": {
+    "placeholders": {
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "tasbihTotal": "Total {total}",
+  "@tasbihTotal": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "tapToCount": "Tap anywhere here to count",
+  "quizTitle": "Quiz",
+  "quizIntro": "Match each name with its meaning. The questions use only the reviewed list.",
+  "quizStart10": "Start · 10 questions",
+  "quizStart25": "Longer · 25 questions",
+  "quizQuestionOf": "QUESTION {number} OF {total}",
+  "@quizQuestionOf": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "quizScore": "Score {score}",
+  "@quizScore": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "quizWhatMeaning": "What does this name mean?",
+  "quizWhichName": "Which name means:",
+  "quizCorrect": "Correct.",
+  "quizWrong": "Not this one. The answer is {name}: {meaning}.",
+  "@quizWrong": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "meaning": {
+        "type": "String"
+      }
+    }
+  },
+  "quizSeeScore": "See my score",
+  "quizNext": "Next",
+  "quizCorrectAnswer": "correct answer",
+  "quizWrongAnswer": "your answer, wrong",
+  "quizYourScore": "YOUR SCORE",
+  "quizScoreLabel": "Your score: {score} out of {total}",
+  "@quizScoreLabel": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "quizToReview": "TO REVIEW",
+  "quizPlayAgain": "Play again",
+  "quizDone": "Done",
+  "playRecitation": "Play recitation",
+  "stop": "Stop",
+  "playAll": "Play all",
+  "backToTop": "Back to top",
+  "newVersionReady": "A new version is ready.",
+  "restart": "Restart",
+  "learnTitle": "Learn",
+  "startAgainQuestion": "Start again?",
+  "startAgainBody": "This clears all names you marked as learned.",
+  "clear": "Clear",
+  "startAgain": "Start again",
+  "learnedLabel": "{learned} of {total} names learned",
+  "@learnedLabel": {
+    "placeholders": {
+      "learned": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "learnedShort": "{learned} of {total} learned",
+  "@learnedShort": {
+    "placeholders": {
+      "learned": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "deckToLearn": "To learn",
+  "deckAll": "All 99",
+  "stillLearning": "Still learning",
+  "iKnowIt": "I know it",
+  "allLearned": "You have marked all the names as learned.",
+  "reviewAll": "Review all 99",
+  "cardFrontLabel": "Name {id}, Arabic side.",
+  "@cardFrontLabel": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      }
+    }
+  },
+  "learnedMark": "Learned.",
+  "showArabicHint": "show the Arabic",
+  "showMeaningHint": "show the meaning",
+  "tapSeeArabic": "Tap to see the Arabic",
+  "tapSeeMeaning": "Tap to see the meaning",
+  "favouritesTitle": "Favourites",
+  "noFavourites": "No favourites yet.\nOpen a name and tap the heart to keep it here.",
+  "settingsTitle": "Settings",
+  "themeHeader": "THEME",
+  "themePhone": "Phone",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "languageHeader": "LANGUAGE",
+  "languageEnglish": "English",
+  "languageSomali": "Af-Soomaali",
+  "reminderHeader": "DAILY REMINDER",
+  "reminderSwitch": "Remind me of the name of the day",
+  "reminderTime": "Time",
+  "reminderNote": "It may arrive a few minutes late. This saves battery.",
+  "aboutHeader": "ABOUT THE CONTENT",
+  "aboutList": "List of names: {source}.",
+  "@aboutList": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutArabic": "Arabic: copied word for word from the Tanzil Quran text where the name appears exactly; otherwise from the Arabic text of Jāmiʿ at-Tirmidhī 3507.",
+  "aboutMeanings": "Transliteration and meanings: Darussalam English translations, used with permission (Jāmiʿ at-Tirmidhī 3507; four meanings from Hilali & Khan).",
+  "aboutSomali": "Somali meanings: not added yet. Until then the English meaning is shown.",
+  "creditsHeader": "CREDITS",
+  "tanzilCredit": "Quran text: Tanzil Project (tanzil.net), CC BY 3.0, used verbatim.",
+  "fontsCredit": "Fonts: Amiri, Cormorant Garamond and Manrope, under the SIL Open Font Licence.",
+  "versionLine": "Version {version}.",
+  "@versionLine": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "appUpdatesHeader": "APP UPDATES",
+  "appUpdatesSwitch": "Occasional app updates",
+  "privacyHeader": "PRIVACY",
+  "privacySwitch": "Share anonymous usage and crash reports",
+  "privacySub": "No name, no email, no advertising ID. Helps fix problems.",
+  "pickerTitle": "Choose your language",
+  "pickerNote": "You can change this later in Settings.",
+  "pickerContinue": "Continue",
+  "reminderTitle": "Name of the day · {name}",
+  "@reminderTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "channelDailyName": "Name of the day",
+  "channelDailyDescription": "A gentle daily reminder of the name of the day",
+  "channelUpdatesName": "Updates",
+  "channelUpdatesDescription": "Occasional app updates"
+}

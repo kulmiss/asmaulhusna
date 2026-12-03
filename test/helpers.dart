@@ -6,6 +6,7 @@ import 'package:asmaulhusna/src/app.dart';
 import 'package:asmaulhusna/src/audio/audio_catalog.dart';
 import 'package:asmaulhusna/src/audio/audio_controller.dart';
 import 'package:asmaulhusna/src/daily/name_of_day.dart';
+import 'package:asmaulhusna/src/data/name_meanings.dart';
 import 'package:asmaulhusna/src/data/names_repository.dart';
 import 'package:asmaulhusna/src/learn/learn_controller.dart';
 import 'package:asmaulhusna/src/notifications/reminder_controller.dart';
@@ -123,8 +124,13 @@ Future<TestApp> pumpApp(
   FakeFlags? updateFlags,
   int versionCode = 1,
   NamesRepository? names,
+  NameMeanings meanings = NameMeanings.none,
+  String? language = 'en',
 }) async {
-  SharedPreferences.setMockInitialValues(prefsValues);
+  SharedPreferences.setMockInitialValues({
+    SettingsController.languageKey: ?language,
+    ...prefsValues,
+  });
   final prefs = await SharedPreferences.getInstance();
   names ??= realNames();
   final notifier = FakeNotifier();
@@ -140,10 +146,11 @@ Future<TestApp> pumpApp(
   final telemetry = TelemetryController(prefs, telemetryService);
   final updateFake = updateService ?? FakeUpdateService();
   final reviewFake = FakeReviewService();
+  final settings = SettingsController(prefs);
   final app = TestApp(
     prefs,
     FavouritesController(prefs, maxId: names.names.length),
-    SettingsController(prefs),
+    settings,
     AudioController(audio, backendFactory: backend),
     DailyController(now: clock),
     ReminderController(
@@ -151,6 +158,8 @@ Future<TestApp> pumpApp(
       notifier: notifier,
       names: names,
       now: () => tz.TZDateTime.from(clock(), location),
+      language: () => settings.language ?? 'en',
+      meanings: meanings,
     ),
     push,
     notifier,
@@ -185,6 +194,7 @@ Future<TestApp> pumpApp(
   await tester.pumpWidget(
     AsmaulHusnaApp(
       names: names,
+      meanings: meanings,
       favourites: app.favourites,
       settings: app.settings,
       audio: app.audio,

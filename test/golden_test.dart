@@ -20,6 +20,7 @@ Future<void> _shoot(
   bool firebase = false,
   FakeUpdateService? updateService,
   bool settle = true,
+  String? language = 'en',
 }) async {
   await loadAppFonts();
   usePhoneSize(tester);
@@ -33,6 +34,7 @@ Future<void> _shoot(
     appOpens: appOpens,
     prefsValues: prefs,
     quizRandom: quizRandom,
+    language: language,
   );
   if (go != null) await go(app);
   if (settle) {
@@ -51,6 +53,30 @@ void main() {
     final mode = b.name;
 
     testWidgets('list $mode', (tester) => _shoot(tester, 'list_$mode', b));
+
+    testWidgets(
+      'language picker (first open) $mode',
+      (tester) => _shoot(tester, 'language_picker_$mode', b, language: null),
+    );
+
+    testWidgets(
+      'list in Somali $mode',
+      (tester) => _shoot(tester, 'list_so_$mode', b, language: 'so'),
+    );
+
+    testWidgets(
+      'detail in Somali $mode',
+      (tester) => _shoot(
+        tester,
+        'detail_so_$mode',
+        b,
+        language: 'so',
+        go: (_) async {
+          await tester.tap(find.text('Ar-Raḥmān'));
+          await tester.pumpAndSettle();
+        },
+      ),
+    );
 
     testWidgets(
       'detail $mode',
@@ -100,6 +126,20 @@ void main() {
         b,
         go: (_) async {
           await tester.tap(find.text('Settings').last);
+          await tester.pumpAndSettle();
+        },
+      ),
+    );
+
+    testWidgets(
+      'settings in Somali $mode',
+      (tester) => _shoot(
+        tester,
+        'settings_so_$mode',
+        b,
+        language: 'so',
+        go: (_) async {
+          await tester.tap(find.byKey(const Key('nav-settings')));
           await tester.pumpAndSettle();
         },
       ),
