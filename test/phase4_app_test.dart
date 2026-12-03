@@ -21,8 +21,8 @@ void main() {
     await pumpApp(tester);
     await _openTab(tester, 'Settings');
     expect(find.byKey(const Key('telemetry-switch')), findsNothing);
-    await tester.scrollUntilVisible(find.textContaining('Version 0.1.0 (1)'), 200);
-    expect(find.textContaining('Version 0.1.0 (1)'), findsOneWidget);
+    await tester.scrollUntilVisible(find.textContaining('Version 1.0.0 (1)'), 200);
+    expect(find.textContaining('Version 1.0.0 (1)'), findsOneWidget);
   });
 
   testWidgets('screens and events are counted (only allowed ones)', (tester) async {

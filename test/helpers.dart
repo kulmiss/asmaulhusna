@@ -195,7 +195,7 @@ Future<TestApp> pumpApp(
       telemetry: app.telemetry,
       updates: app.updates,
       review: app.review,
-      appVersion: '0.1.0 ($versionCode)',
+      appVersion: '1.0.0 ($versionCode)',
       openNameRequests: app.openRequests.stream,
       quizRandom: quizRandom,
     ),
