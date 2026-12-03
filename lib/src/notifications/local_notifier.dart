@@ -41,7 +41,15 @@ abstract class LocalNotifier {
   /// Asks for notification permission (Android 13+). True when allowed.
   Future<bool> requestPermission();
 
-  Future<void> schedule(List<ScheduledNote> notes);
+  /// True when Android lets the app set exact alarms ("Alarms & reminders").
+  Future<bool> canScheduleExact();
+
+  /// Opens the phone's "Alarms & reminders" page. True when allowed after.
+  Future<bool> requestExactPermission();
+
+  /// [exact]: on time (needs "Alarms & reminders"); otherwise Android may
+  /// deliver it up to about an hour late.
+  Future<void> schedule(List<ScheduledNote> notes, {required bool exact});
   Future<void> cancel(Iterable<int> notificationIds);
   Future<void> showNow({
     required int notificationId,
@@ -114,14 +122,36 @@ class PluginLocalNotifier implements LocalNotifier {
   }
 
   @override
-  Future<void> schedule(List<ScheduledNote> notes) async {
+  Future<bool> canScheduleExact() async {
+    final android = _android;
+    if (android == null) return true; // iOS delivers on time
+    return await android.canScheduleExactNotifications() ?? false;
+  }
+
+  @override
+  Future<bool> requestExactPermission() async {
+    final android = _android;
+    if (android == null) return true;
+    try {
+      await android.requestExactAlarmsPermission();
+    } catch (e) {
+      debugPrint('Could not open the "Alarms & reminders" setting: $e');
+    }
+    return canScheduleExact();
+  }
+
+  @override
+  Future<void> schedule(List<ScheduledNote> notes, {required bool exact}) async {
     for (final n in notes) {
       await _plugin.zonedSchedule(
         id: n.notificationId,
         scheduledDate: n.when,
         notificationDetails: _details(Channels.daily),
-        // Inexact on purpose: saves battery and needs no exact-alarm permission.
-        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        // Exact when the user allowed "Alarms & reminders"; otherwise inexact
+        // (Android 12+ delivers it within about an hour).
+        androidScheduleMode: exact
+            ? AndroidScheduleMode.exactAllowWhileIdle
+            : AndroidScheduleMode.inexactAllowWhileIdle,
         title: n.title,
         body: n.body,
         payload: n.payload,

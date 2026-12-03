@@ -1,7 +1,7 @@
 """Draws the launcher icon, splash mark and notification icon.
 
-Original artwork: an 8-point star (khatam) with "99" in Latin digits, as
-Somali writes numbers. No people.
+Original artwork: an 8-point star (khatam) with "99 MAGAC" (Somali: "99
+names"), digits in Latin as Somali writes them. No people.
 Run:  python3 -I tool/icons/make_icons.py <repo root>
 Needs: Pillow, Playwright + Chrome (draws the digits in the app's Cormorant font).
 """
@@ -32,7 +32,7 @@ def star_points(cx, cy, r, turn):
 
 
 def mark_svg(size, color, scale, digits=True, glow=False):
-    """The khatam + "99" mark, centred, `scale` = share of the canvas used."""
+    """The khatam + "99 MAGAC" mark, centred, `scale` = share of the canvas used."""
     c = size / 2
     r = size * scale / 2
     sq = []
@@ -41,11 +41,14 @@ def mark_svg(size, color, scale, digits=True, glow=False):
     inner = []
     for turn in (0, math.pi / 4):
         inner.append(f'<polygon points="{star_points(c, c, r * 0.80, turn)}"/>')
-    size_px = r * 0.74
+    big, small = r * 0.62, r * 0.165
     text = (
-        f'<text x="{c}" y="{c + size_px * 0.31:.1f}" text-anchor="middle" '
-        f'font-family="A" font-weight="600" font-size="{size_px:.1f}" '
+        f'<text x="{c}" y="{c + r * 0.10:.1f}" text-anchor="middle" '
+        f'font-family="A" font-weight="600" font-size="{big:.1f}" '
         f'style="font-variant-numeric: lining-nums" fill="{color}">99</text>'
+        f'<text x="{c}" y="{c + r * 0.34:.1f}" text-anchor="middle" '
+        f'font-family="A" font-weight="600" font-size="{small:.1f}" '
+        f'letter-spacing="{small * 0.18:.1f}" fill="{color}">MAGAC</text>'
         if digits else ""
     )
     filt = (

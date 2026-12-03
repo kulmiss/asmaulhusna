@@ -264,7 +264,9 @@
   "reminderHeader": "DAILY REMINDER",
   "reminderSwitch": "Remind me of the name of the day",
   "reminderTime": "Time",
-  "reminderNote": "It may arrive a few minutes late. This saves battery.",
+  "reminderOnTime": "It will arrive on time.",
+  "reminderMayBeLate": "Android may send it up to an hour late. Allow “Alarms & reminders” so it comes on time.",
+  "reminderAllowOnTime": "Allow on-time reminders",
   "aboutHeader": "ABOUT THE CONTENT",
   "aboutList": "List of names: {source}.",
   "@aboutList": {

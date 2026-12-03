@@ -109,7 +109,9 @@ ui,languageSomali,Af-Soomaali,Af-Soomaali,"Draft translation by Claude (AI), UI 
 ui,reminderHeader,DAILY REMINDER,XASUUSIN MAALINLE AH,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
 ui,reminderSwitch,Remind me of the name of the day,I xasuusi magaca maanta,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
 ui,reminderTime,Time,Waqtiga,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
-ui,reminderNote,It may arrive a few minutes late. This saves battery.,Waxaa laga yaabaa inuu dhowr daqiiqo daaho. Tani waxay badbaadisaa batariga.,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,reminderOnTime,It will arrive on time.,Wuxuu iman doonaa waqtigiisa.,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,reminderMayBeLate,Android may send it up to an hour late. Allow “Alarms & reminders” so it comes on time.,Android-ku wuxuu soo diri karaa ilaa saacad dambe. Oggolow “Alarms & reminders” si uu waqtigiisa u yimaado.,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,reminderAllowOnTime,Allow on-time reminders,Oggolow xasuusin waqtigeeda ah,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
 ui,aboutHeader,ABOUT THE CONTENT,KU SAABSAN QORAALKA,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
 ui,aboutList,List of names: {source}.,Liiska magacyada: {source}.,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
 ui,aboutArabic,Arabic: copied word for word from the Tanzil Quran text where the name appears exactly; otherwise from the Arabic text of Jāmiʿ at-Tirmidhī 3507.,Carabiga: erey erey looga soo guuriyey qoraalka Qurʾaanka ee Tanzil meesha magacu si sax ah uga muuqdo; haddii kale qoraalka Carabiga ee Jāmiʿ at-Tirmidhī 3507.,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review

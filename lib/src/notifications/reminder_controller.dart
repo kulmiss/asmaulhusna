@@ -116,9 +116,16 @@ class ReminderController extends ChangeNotifier {
 
   /// Turning on asks for notification permission first. Returns false (and
   /// stays off) when the user does not allow notifications.
+  /// True when reminders are planned as exact alarms (they arrive on time).
+  bool get onTime => _onTime;
+  bool _onTime = false;
+
   Future<bool> setEnabled(bool on) async {
     if (on == _enabled) return true;
     if (on && !await _notifier.requestPermission()) return false;
+    // Ask once for "Alarms & reminders". If refused, reminders still work,
+    // just not exactly on time.
+    if (on && !await _notifier.canScheduleExact()) await _notifier.requestExactPermission();
     _enabled = on;
     await _prefs.setBool(enabledEntry, on);
     notifyListeners();
@@ -134,10 +141,21 @@ class ReminderController extends ChangeNotifier {
     await reschedule();
   }
 
+  /// The "Allow on-time reminders" button: asks again, then plans again.
+  Future<void> askOnTime() async {
+    await _notifier.requestExactPermission();
+    await reschedule();
+  }
+
   /// Replaces all reminders with a fresh plan (or none when off).
   Future<void> reschedule() async {
     await _notifier.cancel(ownedIds);
     if (!_enabled) return;
+    final exact = await _notifier.canScheduleExact();
+    if (exact != _onTime) {
+      _onTime = exact;
+      notifyListeners();
+    }
     final plan = planReminders(now: _now(), time: _time, count: _names.names.length);
     final strings = stringsFor(_language());
     await _notifier.schedule([
@@ -152,6 +170,6 @@ class ReminderController extends ChangeNotifier {
             payload: payloadForName(name.id),
           );
         }(),
-    ]);
+    ], exact: exact);
   }
 }

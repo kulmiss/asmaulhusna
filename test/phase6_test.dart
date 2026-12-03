@@ -70,12 +70,13 @@ void main() {
       );
 
       // Gentle start: right after the pause it moves slower than its average speed.
-      await tester.pump(const Duration(milliseconds: 2200));
+      // Average speed is 55 px/s; the pause on the start is 1.5 s.
+      await tester.pump(const Duration(milliseconds: 1000));
       final a = _marqueeShift(tester);
       await tester.pump(const Duration(milliseconds: 500));
       final b = _marqueeShift(tester);
       expect(b - a, greaterThan(0));
-      expect(b - a, lessThan(30 * 0.5 * 0.6), reason: 'eases in, no jump');
+      expect(b - a, lessThan(55 * 0.5 * 0.6), reason: 'eases in, no jump');
     });
 
     testWidgets('name 85: only a thin soft edge', (tester) async {

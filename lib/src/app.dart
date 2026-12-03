@@ -91,6 +91,15 @@ class _AsmaulHusnaAppState extends State<AsmaulHusnaApp> {
     widget.updates.addListener(_onUpdate);
     _language = widget.settings.language;
     widget.settings.addListener(_onSettings);
+    _lifecycle = AppLifecycleListener(onResume: _onResume);
+  }
+
+  late final AppLifecycleListener _lifecycle;
+
+  /// Back in the app (maybe after allowing "Alarms & reminders" in the phone
+  /// settings): plan the reminders again, so they use the new setting.
+  void _onResume() {
+    if (widget.reminders.enabled) unawaited(widget.reminders.reschedule());
   }
 
   String? _language;
@@ -129,6 +138,7 @@ class _AsmaulHusnaAppState extends State<AsmaulHusnaApp> {
   void dispose() {
     widget.updates.removeListener(_onUpdate);
     widget.settings.removeListener(_onSettings);
+    _lifecycle.dispose();
     unawaited(_openSub.cancel());
     super.dispose();
   }

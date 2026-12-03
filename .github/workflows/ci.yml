@@ -82,11 +82,14 @@ jobs:
         run: flutter test
       - name: Release build (same command as docs/release-plan.md)
         run: flutter build appbundle --release --split-debug-info=build/symbols
-      - name: No exact-alarm or advertising-ID permission in the app
+      - name: No USE_EXACT_ALARM (Play-restricted) or advertising-ID permission
         run: |
           unzip -p build/app/outputs/bundle/release/app-release.aab base/manifest/AndroidManifest.xml > manifest.pb
-          if grep -a -q -E 'SCHEDULE_EXACT_ALARM|USE_EXACT_ALARM' manifest.pb; then
-            echo "Exact alarm permission found. The reminder must stay inexact." && exit 1
+          if grep -a -q -E 'USE_EXACT_ALARM' manifest.pb; then
+            echo "USE_EXACT_ALARM found. Play allows it only for alarm-clock and calendar apps." && exit 1
+          fi
+          if ! grep -a -q -E 'SCHEDULE_EXACT_ALARM' manifest.pb; then
+            echo "SCHEDULE_EXACT_ALARM missing: the on-time reminder needs it." && exit 1
           fi
           if grep -a -q -E 'permission\.AD_ID|ACCESS_ADSERVICES|INSTALL_REFERRER' manifest.pb; then
             echo "Advertising ID permission found. It must be removed." && exit 1

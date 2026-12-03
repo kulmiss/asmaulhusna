@@ -9,6 +9,10 @@
     <!-- Daily reminder: re-create the scheduled reminders after a phone restart.
          The reminder is inexact on purpose: NO SCHEDULE_EXACT_ALARM / USE_EXACT_ALARM. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <!-- "Alarms & reminders": the user may allow it so the daily reminder comes on time.
+         Asked once when the reminder is turned on; without it the reminder still works (inexact).
+         USE_EXACT_ALARM is NOT used (Play allows it only for alarm-clock and calendar apps). -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
     <application
         android:label="Asmaul Husna"
         android:name="${applicationName}"
