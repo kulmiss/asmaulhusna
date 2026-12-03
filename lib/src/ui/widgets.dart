@@ -4,7 +4,7 @@ import '../app_scope.dart';
 import '../data/divine_name.dart';
 import '../theme/lantern_theme.dart';
 import '../theme/patterns.dart';
-import 'strings.dart';
+import '../l10n/l10n.dart';
 
 /// Small gold "NEEDS REVIEW" chip.
 class ReviewChip extends StatelessWidget {
@@ -15,7 +15,7 @@ class ReviewChip extends StatelessWidget {
     final p = LanternPalette.of(context);
     return Semantics(
       container: true,
-      label: 'Content needs review',
+      label: context.strings.contentNeedsReview,
       excludeSemantics: true,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -23,7 +23,7 @@ class ReviewChip extends StatelessWidget {
           borderRadius: BorderRadius.circular(99),
           border: Border.all(color: p.gold.withValues(alpha: 0.6)),
         ),
-        child: Text(AppText.needsReview, style: Theme.of(context).textTheme.labelSmall),
+        child: Text(context.strings.needsReview, style: Theme.of(context).textTheme.labelSmall),
       ),
     );
   }
@@ -47,10 +47,11 @@ class NameTile extends StatelessWidget {
         final fav = favourites.isFavourite(name.id);
         return Semantics(
           button: true,
-          label:
-              'Name ${name.id}. ${name.transliteration}. ${name.meaning}.'
-              '${fav ? ' Favourite.' : ''}',
-          onTapHint: 'open',
+          label: [
+            context.strings.nameRowLabel(name.id, name.transliteration, context.meaningOf(name)),
+            if (fav) context.strings.favouriteMark,
+          ].join(' '),
+          onTapHint: context.strings.openHint,
           excludeSemantics: true,
           child: InkWell(
             onTap: onTap,
@@ -70,7 +71,7 @@ class NameTile extends StatelessWidget {
                       children: [
                         Text(name.transliteration, style: text.titleMedium),
                         const SizedBox(height: 2),
-                        Text(name.meaning, style: text.bodySmall),
+                        Text(context.meaningOf(name), style: text.bodySmall),
                       ],
                     ),
                   ),

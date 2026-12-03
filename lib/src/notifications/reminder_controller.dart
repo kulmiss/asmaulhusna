@@ -3,7 +3,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 import '../daily/name_of_day.dart';
+import '../data/name_meanings.dart';
 import '../data/names_repository.dart';
+import '../l10n/strings_for.dart';
 import 'local_notifier.dart';
 
 /// Reminder time of day.
@@ -77,7 +79,10 @@ class ReminderController extends ChangeNotifier {
     required this._notifier,
     required this._names,
     required this._now,
+    String Function()? language,
+    this._meanings = NameMeanings.none,
   }) : _prefs = prefs,
+       _language = language ?? _english,
        _enabled = prefs.getBool(enabledEntry) ?? false,
        _time = ReminderTime.parse(prefs.getString(timeEntry));
 
@@ -97,6 +102,12 @@ class ReminderController extends ChangeNotifier {
   final LocalNotifier _notifier;
   final NamesRepository _names;
   final tz.TZDateTime Function() _now;
+
+  /// The chosen language ('en' or 'so') when reminders are planned.
+  final String Function() _language;
+  final NameMeanings _meanings;
+
+  static String _english() => 'en';
   bool _enabled;
   ReminderTime _time;
 
@@ -128,6 +139,7 @@ class ReminderController extends ChangeNotifier {
     await _notifier.cancel(ownedIds);
     if (!_enabled) return;
     final plan = planReminders(now: _now(), time: _time, count: _names.names.length);
+    final strings = stringsFor(_language());
     await _notifier.schedule([
       for (var i = 0; i < plan.length; i++)
         () {
@@ -135,8 +147,8 @@ class ReminderController extends ChangeNotifier {
           return ScheduledNote(
             notificationId: firstNotificationId + i,
             when: plan[i].when,
-            title: 'Name of the day · ${name.transliteration}',
-            body: name.meaning,
+            title: strings.reminderTitle(name.transliteration),
+            body: _meanings.meaning(name, strings.languageCode),
             payload: payloadForName(name.id),
           );
         }(),

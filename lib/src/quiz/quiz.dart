@@ -15,7 +15,12 @@ enum QuizDirection {
 
 @immutable
 class QuizQuestion {
-  const QuizQuestion({required this.answer, required this.direction, required this.options});
+  const QuizQuestion({
+    required this.answer,
+    required this.direction,
+    required this.options,
+    this.meaningOf = englishMeaning,
+  });
 
   final DivineName answer;
   final QuizDirection direction;
@@ -23,11 +28,16 @@ class QuizQuestion {
   /// Four choices (shuffled), one of them [answer].
   final List<DivineName> options;
 
+  /// The meaning in the chosen language (English when missing).
+  final String Function(DivineName) meaningOf;
+
+  static String englishMeaning(DivineName n) => n.meaning;
+
   bool isCorrect(DivineName choice) => choice.id == answer.id;
 
   /// The text shown on a choice button.
   String optionText(DivineName n) =>
-      direction == QuizDirection.nameToMeaning ? n.meaning : n.transliteration;
+      direction == QuizDirection.nameToMeaning ? meaningOf(n) : n.transliteration;
 }
 
 /// Builds a quiz only from the bundled data: every question and every choice
@@ -41,6 +51,7 @@ List<QuizQuestion> buildQuiz(
   int length = 10,
   int choices = 4,
   Random? random,
+  String Function(DivineName) meaningOf = QuizQuestion.englishMeaning,
 }) {
   if (names.length < choices) {
     throw ArgumentError('Need at least $choices names, got ${names.length}');
@@ -53,7 +64,7 @@ List<QuizQuestion> buildQuiz(
       () {
         final direction = QuizDirection.values[rnd.nextInt(QuizDirection.values.length)];
         String text(DivineName n) =>
-            (direction == QuizDirection.nameToMeaning ? n.meaning : n.transliteration)
+            (direction == QuizDirection.nameToMeaning ? meaningOf(n) : n.transliteration)
                 .toLowerCase();
         final options = <DivineName>[answer];
         final seen = {text(answer)};
@@ -66,7 +77,12 @@ List<QuizQuestion> buildQuiz(
           throw StateError('Not enough different choices for name ${answer.id}');
         }
         options.shuffle(rnd);
-        return QuizQuestion(answer: answer, direction: direction, options: options);
+        return QuizQuestion(
+          answer: answer,
+          direction: direction,
+          options: options,
+          meaningOf: meaningOf,
+        );
       }(),
   ];
 }

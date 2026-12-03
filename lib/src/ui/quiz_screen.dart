@@ -8,6 +8,7 @@ import '../data/divine_name.dart';
 import '../quiz/quiz.dart';
 import '../theme/lantern_theme.dart';
 import 'motion.dart';
+import '../l10n/l10n.dart';
 
 /// Name ↔ meaning quiz from the reviewed data. [random] is for tests.
 class QuizScreen extends StatefulWidget {
@@ -32,6 +33,7 @@ class _QuizScreenState extends State<QuizScreen> {
         AppScope.of(context).names.names,
         length: length,
         random: widget.random,
+        meaningOf: context.meaningOf,
       );
       _index = 0;
       _picked = null;
@@ -109,12 +111,9 @@ class _Start extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
       children: [
-        Semantics(header: true, child: Text('Quiz', style: text.displaySmall)),
+        Semantics(header: true, child: Text(context.strings.quizTitle, style: text.displaySmall)),
         const SizedBox(height: 8),
-        Text(
-          'Match each name with its meaning. The questions use only the reviewed list.',
-          style: text.bodyMedium?.copyWith(color: p.inkMuted),
-        ),
+        Text(context.strings.quizIntro, style: text.bodyMedium?.copyWith(color: p.inkMuted)),
         const SizedBox(height: 24),
         FilledButton(
           key: const Key('quiz-start-10'),
@@ -124,14 +123,14 @@ class _Start extends StatelessWidget {
             minimumSize: const Size.fromHeight(52),
           ),
           onPressed: () => onStart(10),
-          child: const Text('Start · 10 questions'),
+          child: Text(context.strings.quizStart10),
         ),
         const SizedBox(height: 10),
         OutlinedButton(
           key: const Key('quiz-start-25'),
           style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52)),
           onPressed: () => onStart(25),
-          child: const Text('Longer · 25 questions'),
+          child: Text(context.strings.quizStart25),
         ),
       ],
     );
@@ -170,9 +169,11 @@ class _QuestionView extends StatelessWidget {
       children: [
         Row(
           children: [
-            Expanded(child: Text('QUESTION $number OF $total', style: text.labelSmall)),
+            Expanded(
+              child: Text(context.strings.quizQuestionOf(number, total), style: text.labelSmall),
+            ),
             const SizedBox(width: 8),
-            Text('Score $score', style: text.bodySmall),
+            Text(context.strings.quizScore(score), style: text.bodySmall),
           ],
         ),
         const SizedBox(height: 8),
@@ -196,7 +197,7 @@ class _QuestionView extends StatelessWidget {
           child: Column(
             children: [
               Text(
-                toMeaning ? 'What does this name mean?' : 'Which name means:',
+                toMeaning ? context.strings.quizWhatMeaning : context.strings.quizWhichName,
                 style: text.bodySmall,
               ),
               const SizedBox(height: 16),
@@ -220,7 +221,7 @@ class _QuestionView extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   child: Text(
-                    a.meaning,
+                    q.meaningOf(a),
                     key: const Key('quiz-prompt'),
                     textAlign: TextAlign.center,
                     style: TextStyle(
@@ -259,8 +260,8 @@ class _QuestionView extends StatelessWidget {
             liveRegion: true,
             child: Text(
               q.isCorrect(picked!)
-                  ? 'Correct.'
-                  : 'Not this one. The answer is ${a.transliteration}: ${a.meaning}.',
+                  ? context.strings.quizCorrect
+                  : context.strings.quizWrong(a.transliteration, q.meaningOf(a)),
               key: const Key('quiz-feedback'),
               style: text.bodyMedium,
               textAlign: TextAlign.center,
@@ -275,7 +276,7 @@ class _QuestionView extends StatelessWidget {
               minimumSize: const Size.fromHeight(50),
             ),
             onPressed: onNext,
-            child: Text(number == total ? 'See my score' : 'Next'),
+            child: Text(number == total ? context.strings.quizSeeScore : context.strings.quizNext),
           ),
         ],
       ],
@@ -307,8 +308,8 @@ class _Option extends StatelessWidget {
         ? const Color(0xFF8CC7A0)
         : const Color(0xFF2E7D4F);
     final (Color border, IconData? icon, String status) = switch (state) {
-      _OptionState.correct => (good, Icons.check_circle, ', correct answer'),
-      _OptionState.wrong => (scheme.error, Icons.cancel, ', your answer, wrong'),
+      _OptionState.correct => (good, Icons.check_circle, ', ${context.strings.quizCorrectAnswer}'),
+      _OptionState.wrong => (scheme.error, Icons.cancel, ', ${context.strings.quizWrongAnswer}'),
       _OptionState.dim => (p.line, null, ''),
       _OptionState.open => (p.gold.withValues(alpha: 0.6), null, ''),
     };
@@ -391,10 +392,10 @@ class _Result extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
       children: [
-        Text('YOUR SCORE', style: text.labelSmall, textAlign: TextAlign.center),
+        Text(context.strings.quizYourScore, style: text.labelSmall, textAlign: TextAlign.center),
         const SizedBox(height: 6),
         Semantics(
-          label: 'Your score: $score out of $total',
+          label: context.strings.quizScoreLabel(score, total),
           excludeSemantics: true,
           child: Text(
             '$score / $total',
@@ -405,13 +406,13 @@ class _Result extends StatelessWidget {
         ),
         const SizedBox(height: 20),
         if (missed.isNotEmpty) ...[
-          Text('TO REVIEW', style: text.labelSmall),
+          Text(context.strings.quizToReview, style: text.labelSmall),
           const SizedBox(height: 6),
           for (final q in missed)
             ListTile(
               contentPadding: EdgeInsets.zero,
               title: Text(q.answer.transliteration, style: text.titleMedium),
-              subtitle: Text(q.answer.meaning),
+              subtitle: Text(q.meaningOf(q.answer)),
               trailing: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 130),
                 child: FittedBox(
@@ -435,13 +436,13 @@ class _Result extends StatelessWidget {
             minimumSize: const Size.fromHeight(50),
           ),
           onPressed: onAgain,
-          child: const Text('Play again'),
+          child: Text(context.strings.quizPlayAgain),
         ),
         const SizedBox(height: 10),
         OutlinedButton(
           style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(50)),
           onPressed: onDone,
-          child: const Text('Done'),
+          child: Text(context.strings.quizDone),
         ),
       ],
     );

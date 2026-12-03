@@ -69,8 +69,8 @@ List<String> textContrastProblems(WidgetTester tester, Brightness b) {
 
 typedef Go = Future<void> Function(WidgetTester tester);
 
-Future<void> _tab(WidgetTester tester, String label) async {
-  await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text(label)));
+Future<void> _tab(WidgetTester tester, String key) async {
+  await tester.tap(find.byKey(Key('nav-$key')));
   await tester.pumpAndSettle();
 }
 
@@ -88,22 +88,22 @@ final Map<String, Go> screens = {
   'detail': (t) async {
     await _openRahman(t);
   },
-  'learn': (t) => _tab(t, 'Learn'),
+  'learn': (t) => _tab(t, 'learn'),
   'learn back': (t) async {
-    await _tab(t, 'Learn');
+    await _tab(t, 'learn');
     await t.tap(find.byKey(const Key('card-front')).first);
     await t.pumpAndSettle();
   },
-  'quiz start': (t) => _tab(t, 'Quiz'),
+  'quiz start': (t) => _tab(t, 'quiz'),
   'quiz question': (t) async {
-    await _tab(t, 'Quiz');
+    await _tab(t, 'quiz');
     await t.tap(find.byKey(const Key('quiz-start-10')));
     await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('quiz-option-0')));
     await t.pumpAndSettle();
   },
-  'favourites': (t) => _tab(t, 'Favourites'),
-  'settings': (t) => _tab(t, 'Settings'),
+  'favourites': (t) => _tab(t, 'favourites'),
+  'settings': (t) => _tab(t, 'settings'),
   'tasbih': (t) async {
     await _openRahman(t);
     await t.tap(find.byKey(const Key('open-tasbih')));
@@ -114,31 +114,35 @@ final Map<String, Go> screens = {
 void main() {
   setUpAll(loadAppFonts);
 
-  for (final b in Brightness.values) {
-    for (final e in screens.entries) {
-      testWidgets('${e.key} (${b.name}): contrast, tap targets, labels', (tester) async {
-        usePhoneSize(tester);
-        tester.platformDispatcher.platformBrightnessTestValue = b;
-        addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
-        final handle = tester.ensureSemantics();
-        await pumpApp(tester, firebase: true);
-        await e.value(tester);
-        expect(textContrastProblems(tester, b), isEmpty);
-        await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
-        await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
-        handle.dispose();
-      });
+  for (final lang in ['en', 'so']) {
+    for (final b in Brightness.values) {
+      for (final e in screens.entries) {
+        testWidgets('${e.key} ($lang, ${b.name}): contrast, tap targets, labels', (tester) async {
+          usePhoneSize(tester);
+          tester.platformDispatcher.platformBrightnessTestValue = b;
+          addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+          final handle = tester.ensureSemantics();
+          await pumpApp(tester, firebase: true, language: lang);
+          await e.value(tester);
+          expect(textContrastProblems(tester, b), isEmpty);
+          await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+          await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+          handle.dispose();
+        });
+      }
     }
   }
 
-  for (final e in screens.entries) {
-    testWidgets('${e.key}: 200% text, no overflow', (tester) async {
-      usePhoneSize(tester);
-      tester.platformDispatcher.textScaleFactorTestValue = 2.0;
-      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-      await pumpApp(tester, firebase: true);
-      await e.value(tester);
-      expect(tester.takeException(), isNull);
-    });
+  for (final lang in ['en', 'so']) {
+    for (final e in screens.entries) {
+      testWidgets('${e.key} ($lang): 200% text, no overflow', (tester) async {
+        usePhoneSize(tester);
+        tester.platformDispatcher.textScaleFactorTestValue = 2.0;
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        await pumpApp(tester, firebase: true, language: lang);
+        await e.value(tester);
+        expect(tester.takeException(), isNull);
+      });
+    }
   }
 }

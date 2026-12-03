@@ -5,8 +5,8 @@ import 'dart:io';
 import 'package:asmaulhusna/src/data/names_repository.dart';
 import 'package:asmaulhusna/src/state/favourites_controller.dart';
 import 'package:asmaulhusna/src/ui/arabic_marquee.dart';
-import 'package:asmaulhusna/src/ui/strings.dart';
 import 'package:flutter/rendering.dart';
+import 'package:asmaulhusna/l10n/app_strings.g.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -116,9 +116,9 @@ void main() {
     testWidgets('all 99 approved: no "Draft" banner or "Needs review" badge', (tester) async {
       usePhoneSize(tester);
       await pumpApp(tester);
-      expect(find.text(AppText.reviewBanner), findsNothing);
+      expect(find.text(const AppStringsEn().reviewBanner), findsNothing);
       await _openName(tester, '2', 'Ar-Raḥmān');
-      expect(find.text(AppText.needsReview), findsNothing);
+      expect(find.text(const AppStringsEn().needsReview), findsNothing);
     });
 
     testWidgets('if a name were not approved, the banner would come back', (tester) async {

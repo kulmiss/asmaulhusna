@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../app_scope.dart';
 import '../theme/lantern_theme.dart';
 import 'detail_screen.dart';
+import '../l10n/l10n.dart';
 
 /// "Name of the day" card on the home screen.
 class NameOfDayCard extends StatelessWidget {
@@ -19,8 +20,8 @@ class NameOfDayCard extends StatelessWidget {
         final name = scope.names.byId(scope.daily.todayId);
         return Semantics(
           button: true,
-          label: 'Name of the day: ${name.transliteration}. ${name.meaning}.',
-          onTapHint: 'open',
+          label: context.strings.nameOfDayLabel(name.transliteration, context.meaningOf(name)),
+          onTapHint: context.strings.openHint,
           excludeSemantics: true,
           child: Material(
             key: const Key('name-of-day'),
@@ -50,10 +51,10 @@ class NameOfDayCard extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('NAME OF THE DAY', style: text.labelSmall),
+                          Text(context.strings.nameOfDay, style: text.labelSmall),
                           const SizedBox(height: 2),
                           Text(name.transliteration, style: text.titleLarge),
-                          Text(name.meaning, style: text.bodySmall),
+                          Text(context.meaningOf(name), style: text.bodySmall),
                         ],
                       ),
                     ),
@@ -111,17 +112,13 @@ class PushAskCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Stay in touch?', style: text.titleMedium),
+              Text(context.strings.pushAskTitle, style: text.titleMedium),
               const SizedBox(height: 4),
-              Text(
-                'May we tell you now and then when a new version is available? '
-                'You can change this any time in Settings.',
-                style: text.bodySmall,
-              ),
+              Text(context.strings.pushAskBody, style: text.bodySmall),
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  TextButton(onPressed: push.decline, child: const Text('Not now')),
+                  TextButton(onPressed: push.decline, child: Text(context.strings.notNow)),
                   TextButton(
                     onPressed: () async {
                       final on = await push.accept();
@@ -129,16 +126,12 @@ class PushAskCard extends StatelessWidget {
                         AppScope.of(context).telemetry.event('push_optin', {'on': 1});
                       }
                       if (!on && context.mounted) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text(
-                              'Notifications are off for this app. You can allow them in your phone settings.',
-                            ),
-                          ),
-                        );
+                        ScaffoldMessenger.of(
+                          context,
+                        ).showSnackBar(SnackBar(content: Text(context.strings.notificationsOff)));
                       }
                     },
-                    child: const Text('Yes, please'),
+                    child: Text(context.strings.yesPlease),
                   ),
                 ],
               ),

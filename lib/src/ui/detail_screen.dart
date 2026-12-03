@@ -9,6 +9,7 @@ import 'audio_buttons.dart';
 import 'motion.dart';
 import 'tasbih_screen.dart';
 import 'widgets.dart';
+import '../l10n/l10n.dart';
 
 /// Route to the name page (named for screen statistics).
 Route<void> detailRoute({required List<int> ids, required int initialIndex}) =>
@@ -69,7 +70,7 @@ class _DetailScreenState extends State<DetailScreen> {
               final fav = scope.favourites.isFavourite(current.id);
               return IconButton(
                 key: const Key('favourite'),
-                tooltip: fav ? 'Remove from favourites' : 'Add to favourites',
+                tooltip: fav ? context.strings.removeFavourite : context.strings.addFavourite,
                 isSelected: fav,
                 color: p.goldText,
                 onPressed: () {
@@ -124,7 +125,7 @@ class NameDetailView extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            name.meaning,
+            context.meaningOf(name),
             textAlign: TextAlign.center,
             style: TextStyle(
               fontFamily: AppFonts.display,
@@ -157,7 +158,7 @@ class _ArabicPanel extends StatelessWidget {
     final p = LanternPalette.of(context);
     return Semantics(
       container: true,
-      label: 'Arabic: ${name.transliteration}',
+      label: context.strings.arabicLabel(name.transliteration),
       excludeSemantics: true,
       child: Container(
         decoration: BoxDecoration(
@@ -215,11 +216,14 @@ class _SourcesCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = LanternPalette.of(context);
     final text = Theme.of(context).textTheme;
+    final strings = context.strings;
+    final meanings = AppScope.of(context).meanings;
+    final somali = strings.languageCode == 'so';
     final arabicLine = !name.spellingFromQuran
-        ? 'Arabic: Jāmiʿ at-Tirmidhī 3507'
+        ? strings.sourceArabicTirmidhi
         : name.spellingRefHidden
-        ? 'Arabic spelling: from the Qurʾān (Tanzil)'
-        : 'Arabic spelling: Qurʾān ${name.spellingRef} (Tanzil)';
+        ? strings.sourceArabicQuran
+        : strings.sourceArabicQuranRef(name.spellingRef);
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -232,7 +236,7 @@ class _SourcesCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Expanded(child: Text('MEANING & SOURCES', style: text.labelSmall)),
+              Expanded(child: Text(strings.meaningAndSources, style: text.labelSmall)),
               if (name.needsReview) const ReviewChip(),
             ],
           ),
@@ -245,7 +249,15 @@ class _SourcesCard extends StatelessWidget {
           ],
           Text(arabicLine, style: text.bodySmall),
           const SizedBox(height: 4),
-          Text('Meaning: ${name.meaningSource}', style: text.bodySmall),
+          if (somali && meanings.hasSomali(name.id))
+            Text(strings.meaningSourceLine(meanings.somaliSource(name.id)), style: text.bodySmall)
+          else ...[
+            Text(strings.meaningSourceLine(name.meaningSource), style: text.bodySmall),
+            if (somali) ...[
+              const SizedBox(height: 4),
+              Text(strings.somaliMeaningMissing, style: text.bodySmall),
+            ],
+          ],
         ],
       ),
     );
@@ -279,7 +291,7 @@ class _TasbihButton extends StatelessWidget {
             ),
           ),
           icon: const Icon(Icons.touch_app_outlined),
-          label: Text(today == 0 ? 'Tasbih' : 'Tasbih · $today today'),
+          label: Text(today == 0 ? context.strings.tasbih : context.strings.tasbihToday(today)),
         );
       },
     );

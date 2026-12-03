@@ -58,6 +58,11 @@ jobs:
         run: dart format --output=none --set-exit-if-changed lib test
       - name: Analyze (no errors, no warnings, no infos)
         run: flutter analyze --fatal-infos --fatal-warnings
+      - name: Translations complete; app text code and Somali review file up to date
+        run: |
+          python3 -I tool/l10n/gen_strings.py
+          dart format lib/l10n > /dev/null
+          git diff --exit-code -- lib/l10n content/somali-review.csv
       - name: Content files match their sources
         run: |
           python3 -I tool/build_names.py tool/sources/quran-uthmani.txt tool/sources/tirmidhi-3507.json content/names-review.json content/names-review.csv > /dev/null

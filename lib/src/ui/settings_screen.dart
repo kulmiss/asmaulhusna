@@ -4,7 +4,7 @@ import '../app_scope.dart';
 import '../notifications/reminder_controller.dart';
 import '../state/settings_controller.dart';
 import '../theme/lantern_theme.dart';
-import 'strings.dart';
+import '../l10n/l10n.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -16,29 +16,48 @@ class SettingsScreen extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 18, 20, 32),
       children: [
-        Semantics(header: true, child: Text('Settings', style: text.displaySmall)),
+        Semantics(
+          header: true,
+          child: Text(context.strings.settingsTitle, style: text.displaySmall),
+        ),
         const SizedBox(height: 20),
-        Text('THEME', style: text.labelSmall),
+        Text(context.strings.languageHeader, style: text.labelSmall),
+        const SizedBox(height: 10),
+        ListenableBuilder(
+          listenable: scope.settings,
+          builder: (context, _) => SegmentedButton<String>(
+            key: const Key('language'),
+            showSelectedIcon: true,
+            segments: [
+              ButtonSegment(value: 'en', label: Text(context.strings.languageEnglish)),
+              ButtonSegment(value: 'so', label: Text(context.strings.languageSomali)),
+            ],
+            selected: {scope.settings.language ?? 'en'},
+            onSelectionChanged: (s) => scope.settings.setLanguage(s.single),
+          ),
+        ),
+        const SizedBox(height: 28),
+        Text(context.strings.themeHeader, style: text.labelSmall),
         const SizedBox(height: 10),
         ListenableBuilder(
           listenable: scope.settings,
           builder: (context, _) => SegmentedButton<AppThemeMode>(
             key: const Key('theme-mode'),
             showSelectedIcon: true,
-            segments: const [
+            segments: [
               ButtonSegment(
                 value: AppThemeMode.system,
-                label: Text('Phone'),
+                label: Text(context.strings.themePhone),
                 icon: Icon(Icons.phone_android),
               ),
               ButtonSegment(
                 value: AppThemeMode.light,
-                label: Text('Light'),
+                label: Text(context.strings.themeLight),
                 icon: Icon(Icons.light_mode_outlined),
               ),
               ButtonSegment(
                 value: AppThemeMode.dark,
-                label: Text('Dark'),
+                label: Text(context.strings.themeDark),
                 icon: Icon(Icons.dark_mode_outlined),
               ),
             ],
@@ -50,32 +69,31 @@ class SettingsScreen extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 28),
-        Text('DAILY REMINDER', style: text.labelSmall),
+        Text(context.strings.reminderHeader, style: text.labelSmall),
         const SizedBox(height: 6),
         const _ReminderSettings(),
         const _PushSettings(),
         const _PrivacySettings(),
         const SizedBox(height: 28),
-        Text('ABOUT THE CONTENT', style: text.labelSmall),
+        Text(context.strings.aboutHeader, style: text.labelSmall),
         const SizedBox(height: 10),
         _InfoCard(
           lines: [
-            'List of names: ${scope.names.listSource}.',
-            'Arabic: copied word for word from the Tanzil Quran text where the name '
-                'appears exactly; otherwise from the Arabic text of Jāmiʿ at-Tirmidhī 3507.',
-            'Transliteration and meanings: Darussalam English translations, used with '
-                'permission (Jāmiʿ at-Tirmidhī 3507; four meanings from Hilali & Khan).',
-            if (scope.names.names.any((n) => n.needsReview)) AppText.reviewBanner,
+            context.strings.aboutList(scope.names.listSource),
+            context.strings.aboutArabic,
+            context.strings.aboutMeanings,
+            context.strings.aboutSomali,
+            if (scope.names.names.any((n) => n.needsReview)) context.strings.reviewBanner,
           ],
         ),
         const SizedBox(height: 20),
-        Text('CREDITS', style: text.labelSmall),
+        Text(context.strings.creditsHeader, style: text.labelSmall),
         const SizedBox(height: 10),
         _InfoCard(
           lines: [
-            AppText.tanzilCredit,
-            'Fonts: Amiri, Cormorant Garamond and Manrope, under the SIL Open Font Licence.',
-            'Version ${scope.appVersion}.',
+            context.strings.tanzilCredit,
+            context.strings.fontsCredit,
+            context.strings.versionLine(scope.appVersion),
           ],
         ),
       ],
@@ -113,13 +131,8 @@ class _InfoCard extends StatelessWidget {
 }
 
 void _notificationsOff(BuildContext context) {
-  ScaffoldMessenger.of(context).showSnackBar(
-    const SnackBar(
-      content: Text(
-        'Notifications are off for this app. You can allow them in your phone settings.',
-      ),
-    ),
-  );
+  ScaffoldMessenger.of(context)
+      .showSnackBar(SnackBar(content: Text(context.strings.notificationsOff)));
 }
 
 class _ReminderSettings extends StatelessWidget {
@@ -137,7 +150,7 @@ class _ReminderSettings extends StatelessWidget {
           SwitchListTile(
             key: const Key('reminder-switch'),
             contentPadding: EdgeInsets.zero,
-            title: const Text('Remind me of the name of the day'),
+            title: Text(context.strings.reminderSwitch),
             value: reminders.enabled,
             onChanged: (on) async {
               final ok = await reminders.setEnabled(on);
@@ -151,7 +164,7 @@ class _ReminderSettings extends StatelessWidget {
             key: const Key('reminder-time'),
             contentPadding: EdgeInsets.zero,
             enabled: reminders.enabled,
-            title: const Text('Time'),
+            title: Text(context.strings.reminderTime),
             trailing: Text(reminders.time.label, style: text.titleMedium),
             onTap: () async {
               final picked = await showTimePicker(
@@ -163,7 +176,7 @@ class _ReminderSettings extends StatelessWidget {
               }
             },
           ),
-          Text('It may arrive a few minutes late. This saves battery.', style: text.bodySmall),
+          Text(context.strings.reminderNote, style: text.bodySmall),
         ],
       ),
     );
@@ -186,11 +199,11 @@ class _PushSettings extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('APP UPDATES', style: text.labelSmall),
+            Text(context.strings.appUpdatesHeader, style: text.labelSmall),
             SwitchListTile(
               key: const Key('push-switch'),
               contentPadding: EdgeInsets.zero,
-              title: const Text('Occasional app updates'),
+              title: Text(context.strings.appUpdatesSwitch),
               value: push.optedIn,
               onChanged: (on) async {
                 final ok = await push.setOptIn(on);
@@ -223,12 +236,12 @@ class _PrivacySettings extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('PRIVACY', style: text.labelSmall),
+            Text(context.strings.privacyHeader, style: text.labelSmall),
             SwitchListTile(
               key: const Key('telemetry-switch'),
               contentPadding: EdgeInsets.zero,
-              title: const Text('Share anonymous usage and crash reports'),
-              subtitle: const Text('No name, no email, no advertising ID. Helps fix problems.'),
+              title: Text(context.strings.privacySwitch),
+              subtitle: Text(context.strings.privacySub),
               value: telemetry.enabled,
               onChanged: telemetry.setEnabled,
             ),
