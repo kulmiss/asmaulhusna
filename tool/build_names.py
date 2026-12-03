@@ -233,7 +233,7 @@ for r in rows:
 for r in rows:
     if r["id"] in MEANING_OWNER_CHOICE:
         r["meaning"] = MEANING_OWNER_CHOICE[r["id"]]
-        r["meaning_source"] = "Owner's choice (Kulmiss): no Darussalam wording for this name"
+        r["meaning_source"] = "Owner's choice: no Darussalam wording for this name"
     r["spelling_ref_hidden"] = r["id"] in HIDE_SPELLING_REF
 
 _glosses = Counter(r["meaning"].lower() for r in rows)

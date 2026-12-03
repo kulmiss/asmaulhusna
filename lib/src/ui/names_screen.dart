@@ -5,6 +5,7 @@ import '../data/divine_name.dart';
 import '../data/search.dart';
 import '../theme/lantern_theme.dart';
 import 'audio_buttons.dart';
+import 'back_to_top.dart';
 import 'daily_cards.dart';
 import 'detail_screen.dart';
 import 'strings.dart';
@@ -34,47 +35,50 @@ class _NamesScreenState extends State<NamesScreen> {
     final shown = searchNames(all, _query);
     final anyDraft = all.any((n) => n.needsReview);
 
-    return CustomScrollView(
-      slivers: [
-        SliverToBoxAdapter(child: _Header(draft: anyDraft)),
-        const SliverToBoxAdapter(child: PushAskCard()),
-        SliverToBoxAdapter(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-            child: TextField(
-              key: const Key('search'),
-              controller: _search,
-              onChanged: (v) => setState(() => _query = v),
-              textInputAction: TextInputAction.search,
-              decoration: InputDecoration(
-                hintText: 'Search name, meaning or number',
-                prefixIcon: const Icon(Icons.search),
-                suffixIcon: _query.isEmpty
-                    ? null
-                    : IconButton(
-                        tooltip: 'Clear search',
-                        icon: const Icon(Icons.close),
-                        onPressed: () => setState(() {
-                          _search.clear();
-                          _query = '';
-                        }),
-                      ),
+    return BackToTop(
+      builder: (context, controller) => CustomScrollView(
+        controller: controller,
+        slivers: [
+          SliverToBoxAdapter(child: _Header(draft: anyDraft)),
+          const SliverToBoxAdapter(child: PushAskCard()),
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+              child: TextField(
+                key: const Key('search'),
+                controller: _search,
+                onChanged: (v) => setState(() => _query = v),
+                textInputAction: TextInputAction.search,
+                decoration: InputDecoration(
+                  hintText: 'Search name, meaning or number',
+                  prefixIcon: const Icon(Icons.search),
+                  suffixIcon: _query.isEmpty
+                      ? null
+                      : IconButton(
+                          tooltip: 'Clear search',
+                          icon: const Icon(Icons.close),
+                          onPressed: () => setState(() {
+                            _search.clear();
+                            _query = '';
+                          }),
+                        ),
+                ),
               ),
             ),
           ),
-        ),
-        if (shown.isEmpty)
-          const SliverToBoxAdapter(
-            child: EmptyState(icon: Icons.search_off, message: 'No name matches your search.'),
-          )
-        else
-          SliverList.builder(
-            itemCount: shown.length,
-            itemBuilder: (context, i) =>
-                NameTile(name: shown[i], onTap: () => _open(context, shown, i)),
-          ),
-        const SliverToBoxAdapter(child: SizedBox(height: 24)),
-      ],
+          if (shown.isEmpty)
+            const SliverToBoxAdapter(
+              child: EmptyState(icon: Icons.search_off, message: 'No name matches your search.'),
+            )
+          else
+            SliverList.builder(
+              itemCount: shown.length,
+              itemBuilder: (context, i) =>
+                  NameTile(name: shown[i], onTap: () => _open(context, shown, i)),
+            ),
+          const SliverToBoxAdapter(child: SizedBox(height: 24)),
+        ],
+      ),
     );
   }
 

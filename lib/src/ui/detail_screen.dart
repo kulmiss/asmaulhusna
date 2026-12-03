@@ -4,6 +4,7 @@ import '../app_scope.dart';
 import '../data/divine_name.dart';
 import '../theme/lantern_theme.dart';
 import '../theme/patterns.dart';
+import 'arabic_marquee.dart';
 import 'audio_buttons.dart';
 import 'motion.dart';
 import 'tasbih_screen.dart';
@@ -179,23 +180,18 @@ class _ArabicPanel extends StatelessWidget {
                   height: 190,
                   alignment: Alignment.center,
                   padding: const EdgeInsets.fromLTRB(16, 26, 16, 6),
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(
-                      name.arabic,
-                      textDirection: TextDirection.rtl,
-                      textScaler: TextScaler.noScaling,
-                      style: TextStyle(
-                        fontFamily: AppFonts.arabic,
-                        fontWeight: FontWeight.w700,
-                        fontSize: 66,
-                        height: 1.75,
-                        color: p.arabic,
-                        shadows: [
-                          if (Theme.of(context).brightness == Brightness.dark)
-                            Shadow(color: p.gold.withValues(alpha: 0.35), blurRadius: 22),
-                        ],
-                      ),
+                  child: ArabicMarquee(
+                    text: name.arabic,
+                    style: TextStyle(
+                      fontFamily: AppFonts.arabic,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 66,
+                      height: 1.75,
+                      color: p.arabic,
+                      shadows: [
+                        if (Theme.of(context).brightness == Brightness.dark)
+                          Shadow(color: p.gold.withValues(alpha: 0.35), blurRadius: 22),
+                      ],
                     ),
                   ),
                 ),

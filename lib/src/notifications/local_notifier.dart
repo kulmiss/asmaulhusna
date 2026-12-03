@@ -68,7 +68,7 @@ class PluginLocalNotifier implements LocalNotifier {
       channel == Channels.daily ? 'Name of the day' : 'Updates',
       channelDescription: channel == Channels.daily
           ? 'A gentle daily reminder of the name of the day'
-          : 'Occasional updates from Kulmiss',
+          : 'Occasional app updates',
       icon: _icon,
       color: _gold,
       importance: Importance.defaultImportance,

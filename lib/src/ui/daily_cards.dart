@@ -58,9 +58,11 @@ class NameOfDayCard extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 10),
-                    Flexible(
+                    // Ends on the card's right edge, like the list below.
+                    Expanded(
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerRight,
                         child: Text(
                           name.arabic,
                           textDirection: TextDirection.rtl,
@@ -112,7 +114,7 @@ class PushAskCard extends StatelessWidget {
               Text('Stay in touch?', style: text.titleMedium),
               const SizedBox(height: 4),
               Text(
-                'May we send you an occasional update from Kulmiss? '
+                'May we tell you now and then when a new version is available? '
                 'You can change this any time in Settings.',
                 style: text.bodySmall,
               ),

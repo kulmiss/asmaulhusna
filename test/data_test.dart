@@ -22,7 +22,7 @@ void main() {
       expect(repo.byId(1).id, 1);
       expect(repo.byId(99).id, 99);
       expect(repo.listSource, contains('Tirmidhī 3507'));
-      expect(repo.names.every((n) => n.needsReview), isTrue);
+      expect(repo.names.any((n) => n.needsReview), isFalse, reason: 'owner approved all 99');
     });
 
     test('rejects 98 names', () {

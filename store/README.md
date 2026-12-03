@@ -32,9 +32,8 @@ Upload them in this order (Play shows the first ones first).
 
 ## Before you publish
 
-- The screenshots still show the **"Draft content"** banner and
-  **"Needs review"** badges, because the names are not approved yet.
-  After you approve the names, the goldens are updated. Then run
+- All 99 names are approved, so the screenshots show no "Draft" banner.
+  If the app's screens change, the goldens are updated; then run
   `python3 -I tool/store/make_store_assets.py` to remake every picture.
 - Check the Arabic title in `feature-graphic.png` (drawn by the script with
   the Amiri font, text copied from the app).

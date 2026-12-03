@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:asmaulhusna/src/notifications/local_notifier.dart';
+import 'package:asmaulhusna/src/push/push_link.dart';
 import 'package:asmaulhusna/src/push/push_service.dart';
 import 'package:asmaulhusna/src/review/review_controller.dart';
 import 'package:asmaulhusna/src/telemetry/telemetry.dart';
@@ -53,7 +54,7 @@ class FakePush implements PushService {
   bool subscribed = false;
   int subscribeCalls = 0;
   final messages = StreamController<PushMessage>.broadcast();
-  final opened = StreamController<int>.broadcast();
+  final opened = StreamController<PushTap>.broadcast();
 
   @override
   Future<bool> requestPermission() async => allow;
@@ -68,7 +69,7 @@ class FakePush implements PushService {
   Stream<PushMessage> get foregroundMessages => messages.stream;
 
   @override
-  Stream<int> get openedNameIds => opened.stream;
+  Stream<PushTap> get openedTaps => opened.stream;
 
   Future<void> close() async {
     await messages.close();
