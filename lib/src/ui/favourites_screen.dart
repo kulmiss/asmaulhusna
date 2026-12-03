@@ -37,11 +37,7 @@ class FavouritesScreen extends StatelessWidget {
                 itemCount: ids.length,
                 itemBuilder: (context, i) => NameTile(
                   name: scope.names.byId(ids[i]),
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => DetailScreen(ids: ids, initialIndex: i),
-                    ),
-                  ),
+                  onTap: () => Navigator.of(context).push(detailRoute(ids: ids, initialIndex: i)),
                 ),
               ),
           ],

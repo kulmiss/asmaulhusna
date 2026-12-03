@@ -9,6 +9,13 @@ import 'motion.dart';
 import 'tasbih_screen.dart';
 import 'widgets.dart';
 
+/// Route to the name page (named for screen statistics).
+Route<void> detailRoute({required List<int> ids, required int initialIndex}) =>
+    MaterialPageRoute<void>(
+      settings: const RouteSettings(name: 'name_detail'),
+      builder: (_) => DetailScreen(ids: ids, initialIndex: initialIndex),
+    );
+
 /// Swipe through [ids], starting at [initialIndex].
 class DetailScreen extends StatefulWidget {
   const DetailScreen({super.key, required this.ids, required this.initialIndex})
@@ -24,6 +31,16 @@ class DetailScreen extends StatefulWidget {
 class _DetailScreenState extends State<DetailScreen> {
   late final PageController _pages = PageController(initialPage: widget.initialIndex);
   late int _index = widget.initialIndex;
+  bool _logged = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_logged) {
+      _logged = true;
+      AppScope.of(context).telemetry.event('name_open', {'name_id': widget.ids[_index]});
+    }
+  }
 
   @override
   void dispose() {
@@ -54,7 +71,10 @@ class _DetailScreenState extends State<DetailScreen> {
                 tooltip: fav ? 'Remove from favourites' : 'Add to favourites',
                 isSelected: fav,
                 color: p.goldText,
-                onPressed: () => scope.favourites.toggle(current.id),
+                onPressed: () {
+                  scope.telemetry.event('favourite', {'name_id': current.id, 'on': fav ? 0 : 1});
+                  scope.favourites.toggle(current.id);
+                },
                 icon: const Icon(Icons.favorite_border),
                 selectedIcon: const Icon(Icons.favorite),
               );
@@ -67,7 +87,10 @@ class _DetailScreenState extends State<DetailScreen> {
         child: PageView.builder(
           controller: _pages,
           itemCount: widget.ids.length,
-          onPageChanged: (i) => setState(() => _index = i),
+          onPageChanged: (i) {
+            setState(() => _index = i);
+            scope.telemetry.event('name_open', {'name_id': widget.ids[i]});
+          },
           itemBuilder: (context, i) => NameDetailView(name: scope.names.byId(widget.ids[i])),
         ),
       ),
@@ -253,9 +276,12 @@ class _TasbihButton extends StatelessWidget {
             side: BorderSide(color: p.gold.withValues(alpha: 0.7)),
             minimumSize: const Size(160, 48),
           ),
-          onPressed: () =>
-              Navigator.of(context)
-                  .push(MaterialPageRoute<void>(builder: (_) => TasbihScreen(name: name))),
+          onPressed: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              settings: const RouteSettings(name: 'tasbih'),
+              builder: (_) => TasbihScreen(name: name),
+            ),
+          ),
           icon: const Icon(Icons.touch_app_outlined),
           label: Text(today == 0 ? 'Tasbih' : 'Tasbih · $today today'),
         );

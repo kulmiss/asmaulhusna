@@ -177,6 +177,18 @@ ThemeData buildLanternTheme(Brightness brightness) {
       ),
     ),
     dividerTheme: DividerThemeData(color: p.line, space: 1, thickness: 1),
+    snackBarTheme: SnackBarThemeData(
+      behavior: SnackBarBehavior.floating,
+      elevation: 1,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+      backgroundColor: brightness == Brightness.dark ? p.surfaceStrong : p.ink,
+      contentTextStyle: TextStyle(
+        fontFamily: AppFonts.ui,
+        fontSize: 14,
+        color: brightness == Brightness.dark ? p.ink : p.background,
+      ),
+      actionTextColor: brightness == Brightness.dark ? p.gold : const Color(0xFFE3C27E),
+    ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: p.surface,

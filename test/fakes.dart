@@ -2,6 +2,9 @@ import 'dart:async';
 
 import 'package:asmaulhusna/src/notifications/local_notifier.dart';
 import 'package:asmaulhusna/src/push/push_service.dart';
+import 'package:asmaulhusna/src/review/review_controller.dart';
+import 'package:asmaulhusna/src/telemetry/telemetry.dart';
+import 'package:asmaulhusna/src/update/update_controller.dart';
 
 class FakeNotifier implements LocalNotifier {
   bool allow = true;
@@ -71,4 +74,80 @@ class FakePush implements PushService {
     await messages.close();
     await opened.close();
   }
+}
+
+class FakeTelemetry implements Telemetry {
+  FakeTelemetry({this.available = true});
+
+  @override
+  final bool available;
+  final List<String> screens = [];
+  final List<(String, Map<String, Object>)> events = [];
+  final List<Object> errors = [];
+  bool? collection;
+
+  @override
+  void screen(String name) => screens.add(name);
+
+  @override
+  void event(String name, [Map<String, Object> params = const {}]) {
+    // Same rule as the real one: blocked events fail the test.
+    final reason = blockReason(name, params);
+    if (reason != null) throw StateError('Blocked analytics event: $reason');
+    events.add((name, params));
+  }
+
+  @override
+  Future<void> recordError(Object error, StackTrace? stack, {bool fatal = false}) async =>
+      errors.add(error);
+
+  @override
+  Future<void> setCollectionEnabled(bool on) async => collection = on;
+
+  List<String> get eventNames => [for (final e in events) e.$1];
+}
+
+class FakeUpdateService implements UpdateService {
+  PlayUpdateInfo? info;
+  int flexibleStarts = 0;
+  int immediateRuns = 0;
+  int completes = 0;
+  final _downloaded = StreamController<void>.broadcast();
+
+  void finishDownload() => _downloaded.add(null);
+
+  @override
+  Future<PlayUpdateInfo?> check() async => info;
+  @override
+  Future<bool> startFlexible() async {
+    flexibleStarts++;
+    return true;
+  }
+
+  @override
+  Future<void> completeFlexible() async => completes++;
+  @override
+  Future<void> performImmediate() async => immediateRuns++;
+  @override
+  Stream<void> get downloaded => _downloaded.stream;
+
+  Future<void> close() => _downloaded.close();
+}
+
+class FakeFlags implements UpdateFlags {
+  FakeFlags([this.mode = UpdateMode.soft, this.minVersionCode = 0]);
+  UpdateMode mode;
+  int minVersionCode;
+  @override
+  Future<({UpdateMode mode, int minVersionCode})> read() async =>
+      (mode: mode, minVersionCode: minVersionCode);
+}
+
+class FakeReviewService implements ReviewService {
+  bool available = true;
+  int requests = 0;
+  @override
+  Future<bool> isAvailable() async => available;
+  @override
+  Future<void> request() async => requests++;
 }

@@ -6,8 +6,11 @@ import 'data/names_repository.dart';
 import 'learn/learn_controller.dart';
 import 'notifications/reminder_controller.dart';
 import 'push/push_controller.dart';
+import 'review/review_controller.dart';
 import 'state/favourites_controller.dart';
 import 'tasbih/tasbih_controller.dart';
+import 'telemetry/telemetry.dart';
+import 'update/update_controller.dart';
 import 'state/settings_controller.dart';
 
 /// Gives every screen the loaded data and controllers.
@@ -23,6 +26,10 @@ class AppScope extends InheritedWidget {
     required this.push,
     required this.learn,
     required this.tasbih,
+    required this.telemetry,
+    required this.updates,
+    required this.review,
+    required this.appVersion,
     required super.child,
   });
 
@@ -35,6 +42,12 @@ class AppScope extends InheritedWidget {
   final PushController push;
   final LearnController learn;
   final TasbihController tasbih;
+  final TelemetryController telemetry;
+  final UpdateController updates;
+  final ReviewController review;
+
+  /// e.g. "0.1.0 (1)".
+  final String appVersion;
 
   static AppScope of(BuildContext context) {
     final scope = context.dependOnInheritedWidgetOfExactType<AppScope>();
@@ -52,5 +65,9 @@ class AppScope extends InheritedWidget {
       reminders != old.reminders ||
       push != old.push ||
       learn != old.learn ||
-      tasbih != old.tasbih;
+      tasbih != old.tasbih ||
+      telemetry != old.telemetry ||
+      updates != old.updates ||
+      review != old.review ||
+      appVersion != old.appVersion;
 }

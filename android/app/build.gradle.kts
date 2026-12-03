@@ -6,10 +6,12 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-// Firebase (push, later analytics) needs android/app/google-services.json, which is
-// never committed. Without it the app still builds and runs; push is simply off.
+// Firebase (push, analytics, crash reports, remote flags) needs
+// android/app/google-services.json, which is never committed. Without it the app
+// still builds and runs; those features are simply off.
 if (file("google-services.json").exists()) {
     apply(plugin = "com.google.gms.google-services")
+    apply(plugin = "com.google.firebase.crashlytics")
 }
 
 // Release signing comes from android/key.properties (never committed).

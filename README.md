@@ -48,6 +48,16 @@ build is signed with the debug key: fine for testing, not for Google Play.
 - **Tasbih** (from a name's page): big tap area, count per name per day, all-time total, daily goal
   (33, 99, 100 or your own), vibration on/off.
 
+## Firebase + Play (Phase 4)
+
+- **Analytics + Crashlytics**: anonymous only (no advertising ID, no Android ID, no ad use). Users can turn them off in
+  Settings → Privacy. Events are limited to an allow-list in `lib/src/telemetry/telemetry.dart`.
+- **In-app update**: flexible for normal releases, immediate when important. The owner controls this with Firebase Remote Config
+  (`update_mode` = soft / forced / off, `min_version_code`).
+- **In-app review**: after a good quiz (10+ questions, 70%+) or the 20th learned name; never on the first open.
+- Everything is off, and the app still works, without `android/app/google-services.json`.
+- Your steps: [`docs/firebase-play-setup.md`](docs/firebase-play-setup.md).
+
 ## Adding approved audio (only after the owner confirms the set)
 
 1. Put the files in one folder, named by id: `001.mp3` … `099.mp3` (any format).

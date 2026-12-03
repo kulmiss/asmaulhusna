@@ -23,6 +23,7 @@ plugins {
     id("org.jetbrains.kotlin.android") version "2.4.20" apply false
     // Firebase: only applied by the app module when google-services.json exists.
     id("com.google.gms.google-services") version "4.6.0" apply false
+    id("com.google.firebase.crashlytics") version "3.0.8" apply false
 }
 
 include(":app")

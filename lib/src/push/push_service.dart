@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 
@@ -58,17 +57,10 @@ class FirebasePushService implements PushService {
 
   final FirebaseMessaging _messaging;
 
-  /// Starts Firebase. Any problem (most often: no google-services.json)
-  /// gives [NoPushService], so the app always runs.
-  static Future<PushService> create() async {
-    try {
-      await Firebase.initializeApp();
-      return FirebasePushService._(FirebaseMessaging.instance);
-    } catch (e) {
-      debugPrint('Push is off: Firebase is not configured ($e)');
-      return const NoPushService();
-    }
-  }
+  /// [firebaseReady] comes from initFirebase(). Without Firebase (most
+  /// often: no google-services.json) this gives [NoPushService].
+  static PushService create({required bool firebaseReady}) =>
+      firebaseReady ? FirebasePushService._(FirebaseMessaging.instance) : const NoPushService();
 
   @override
   bool get available => true;

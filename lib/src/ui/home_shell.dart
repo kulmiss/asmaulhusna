@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/patterns.dart';
+import '../app_scope.dart';
 import 'favourites_screen.dart';
 import 'learn_screen.dart';
 import 'names_screen.dart';
@@ -20,7 +21,24 @@ class HomeShell extends StatefulWidget {
 }
 
 class _HomeShellState extends State<HomeShell> {
+  static const _screens = ['names', 'learn', 'quiz', 'favourites', 'settings'];
   int _tab = 0;
+  bool _tracked = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_tracked) {
+      _tracked = true;
+      AppScope.of(context).telemetry.screen(_screens[_tab]);
+    }
+  }
+
+  void _select(int i) {
+    if (i == _tab) return;
+    setState(() => _tab = i);
+    AppScope.of(context).telemetry.screen(_screens[i]);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +60,7 @@ class _HomeShellState extends State<HomeShell> {
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _tab,
-        onDestinationSelected: (i) => setState(() => _tab = i),
+        onDestinationSelected: _select,
         destinations: const [
           NavigationDestination(
             icon: Icon(Icons.auto_awesome_outlined),

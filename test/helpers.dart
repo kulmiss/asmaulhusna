@@ -10,9 +10,13 @@ import 'package:asmaulhusna/src/data/names_repository.dart';
 import 'package:asmaulhusna/src/learn/learn_controller.dart';
 import 'package:asmaulhusna/src/notifications/reminder_controller.dart';
 import 'package:asmaulhusna/src/push/push_controller.dart';
+import 'package:asmaulhusna/src/review/review_controller.dart';
+import 'package:asmaulhusna/src/state/app_opens.dart';
 import 'package:asmaulhusna/src/state/favourites_controller.dart';
 import 'package:asmaulhusna/src/state/settings_controller.dart';
 import 'package:asmaulhusna/src/tasbih/tasbih_controller.dart';
+import 'package:asmaulhusna/src/telemetry/telemetry.dart';
+import 'package:asmaulhusna/src/update/update_controller.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -77,6 +81,12 @@ class TestApp {
     this.openRequests,
     this.learn,
     this.tasbih,
+    this.telemetryService,
+    this.telemetry,
+    this.updateService,
+    this.updates,
+    this.reviewService,
+    this.review,
   );
 
   final SharedPreferences prefs;
@@ -91,6 +101,12 @@ class TestApp {
   final OpenNameRequests openRequests;
   final LearnController learn;
   final TasbihController tasbih;
+  final FakeTelemetry telemetryService;
+  final TelemetryController telemetry;
+  final FakeUpdateService updateService;
+  final UpdateController updates;
+  final FakeReviewService reviewService;
+  final ReviewController review;
 }
 
 Future<TestApp> pumpApp(
@@ -102,6 +118,10 @@ Future<TestApp> pumpApp(
   int appOpens = 1,
   DateTime Function()? now,
   Random? quizRandom,
+  bool firebase = false,
+  FakeUpdateService? updateService,
+  FakeFlags? updateFlags,
+  int versionCode = 1,
 }) async {
   SharedPreferences.setMockInitialValues(prefsValues);
   final prefs = await SharedPreferences.getInstance();
@@ -112,8 +132,13 @@ Future<TestApp> pumpApp(
   final clock = now ?? () => testToday;
   final push = PushController(prefs: prefs, service: fakePush);
   for (var i = 0; i < appOpens; i++) {
-    await push.onAppStart();
+    await AppOpens.increment(prefs);
   }
+  await push.onAppStart();
+  final telemetryService = FakeTelemetry(available: firebase);
+  final telemetry = TelemetryController(prefs, telemetryService);
+  final updateFake = updateService ?? FakeUpdateService();
+  final reviewFake = FakeReviewService();
   final app = TestApp(
     prefs,
     FavouritesController(prefs, maxId: names.names.length),
@@ -132,10 +157,30 @@ Future<TestApp> pumpApp(
     OpenNameRequests(),
     LearnController(prefs, maxId: names.names.length),
     TasbihController(prefs, now: clock),
+    telemetryService,
+    telemetry,
+    updateFake,
+    UpdateController(
+      prefs: prefs,
+      service: updateFake,
+      flags: updateFlags ?? FakeFlags(),
+      currentVersionCode: versionCode,
+      now: clock,
+      onPrompt: (kind) => telemetry.event('update_prompt', {'kind': kind}),
+    ),
+    reviewFake,
+    ReviewController(
+      prefs: prefs,
+      service: reviewFake,
+      now: clock,
+      onPrompt: (reason) => telemetry.event('review_prompt', {'reason': reason}),
+    ),
   );
   addTearDown(app.daily.dispose);
   addTearDown(app.openRequests.close);
   addTearDown(fakePush.close);
+  addTearDown(updateFake.close);
+  addTearDown(app.updates.dispose);
   await tester.pumpWidget(
     AsmaulHusnaApp(
       names: names,
@@ -147,6 +192,10 @@ Future<TestApp> pumpApp(
       push: app.push,
       learn: app.learn,
       tasbih: app.tasbih,
+      telemetry: app.telemetry,
+      updates: app.updates,
+      review: app.review,
+      appVersion: '0.1.0 ($versionCode)',
       openNameRequests: app.openRequests.stream,
       quizRandom: quizRandom,
     ),

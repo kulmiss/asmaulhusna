@@ -70,11 +70,14 @@ jobs:
         run: flutter test
       - name: Release build
         run: flutter build appbundle --release
-      - name: No exact-alarm permission in the app
+      - name: No exact-alarm or advertising-ID permission in the app
         run: |
           unzip -p build/app/outputs/bundle/release/app-release.aab base/manifest/AndroidManifest.xml > manifest.pb
           if grep -a -q -E 'SCHEDULE_EXACT_ALARM|USE_EXACT_ALARM' manifest.pb; then
             echo "Exact alarm permission found. The reminder must stay inexact." && exit 1
+          fi
+          if grep -a -q -E 'permission\.AD_ID|ACCESS_ADSERVICES|INSTALL_REFERRER' manifest.pb; then
+            echo "Advertising ID permission found. It must be removed." && exit 1
           fi
       - name: App size
         run: |

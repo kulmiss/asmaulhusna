@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
@@ -52,10 +53,18 @@ class _QuizScreenState extends State<QuizScreen> {
     });
   }
 
-  void _next() => setState(() {
-    _index++;
-    _picked = null;
-  });
+  void _next() {
+    setState(() {
+      _index++;
+      _picked = null;
+    });
+    final total = _questions!.length;
+    if (_index == total) {
+      final scope = AppScope.of(context);
+      scope.telemetry.event('quiz_complete', {'score': _score, 'total': total});
+      unawaited(scope.review.onQuizFinished(score: _score, total: total));
+    }
+  }
 
   @override
   Widget build(BuildContext context) {

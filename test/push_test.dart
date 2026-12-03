@@ -1,5 +1,6 @@
 import 'package:asmaulhusna/src/push/push_controller.dart';
 import 'package:asmaulhusna/src/push/push_service.dart';
+import 'package:asmaulhusna/src/state/app_opens.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -17,6 +18,7 @@ void main() {
   test('Firebase not set up: never asks, cannot opt in', () async {
     final c = await make(const NoPushService());
     for (var i = 0; i < 5; i++) {
+      await AppOpens.increment(prefs);
       await c.onAppStart();
     }
     expect(c.available, isFalse);
@@ -26,8 +28,10 @@ void main() {
 
   test('never asks on the first open, asks from the second', () async {
     final c = await make(FakePush());
+    await AppOpens.increment(prefs);
     await c.onAppStart();
     expect(c.shouldAsk, isFalse);
+    await AppOpens.increment(prefs);
     await c.onAppStart();
     expect(c.shouldAsk, isTrue);
   });
@@ -35,11 +39,13 @@ void main() {
   test('"Not now" means we do not ask again, even later', () async {
     final push = FakePush();
     final c = await make(push, {PushController.opensEntry: 1});
+    await AppOpens.increment(prefs);
     await c.onAppStart();
     await c.decline();
     expect(c.shouldAsk, isFalse);
     expect(push.subscribeCalls, 0);
     final again = PushController(prefs: prefs, service: push);
+    await AppOpens.increment(prefs);
     await again.onAppStart();
     expect(again.shouldAsk, isFalse);
   });
@@ -47,6 +53,7 @@ void main() {
   test('"Yes": permission, then subscribe', () async {
     final push = FakePush();
     final c = await make(push, {PushController.opensEntry: 1});
+    await AppOpens.increment(prefs);
     await c.onAppStart();
     expect(await c.accept(), isTrue);
     expect(c.optedIn, isTrue);
@@ -57,6 +64,7 @@ void main() {
   test('"Yes" but the phone refuses: not subscribed, not asked again', () async {
     final push = FakePush(allow: false);
     final c = await make(push, {PushController.opensEntry: 1});
+    await AppOpens.increment(prefs);
     await c.onAppStart();
     expect(await c.accept(), isFalse);
     expect(c.optedIn, isFalse);
@@ -67,6 +75,7 @@ void main() {
   test('opted in: re-subscribes on start; turning off unsubscribes', () async {
     final push = FakePush();
     final c = await make(push, {PushController.optInEntry: true});
+    await AppOpens.increment(prefs);
     await c.onAppStart();
     expect(push.subscribed, isTrue);
     await c.setOptIn(false);

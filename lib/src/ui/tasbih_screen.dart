@@ -19,6 +19,7 @@ class TasbihScreen extends StatelessWidget {
   void _tap(BuildContext context, TasbihController t) {
     final tick = t.increment(name.id);
     if (tick.reachedGoal) {
+      AppScope.of(context).telemetry.event('tasbih_goal', {'name_id': name.id, 'goal': t.goal});
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
         ..showSnackBar(SnackBar(content: Text('Daily goal reached: ${t.goal}')));

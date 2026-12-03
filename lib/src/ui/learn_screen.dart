@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
@@ -38,7 +39,15 @@ class _LearnScreenState extends State<LearnScreen> {
   }
 
   Future<void> _mark(int id, bool learned) async {
-    await AppScope.of(context).learn.setLearned(id, learned);
+    final scope = AppScope.of(context);
+    await scope.learn.setLearned(id, learned);
+    if (learned) {
+      scope.telemetry.event('learn_mark', {
+        'name_id': id,
+        'learned_count': scope.learn.learnedCount,
+      });
+      unawaited(scope.review.onLearnedCount(scope.learn.learnedCount));
+    }
     if (!mounted) return;
     final ids = _ids!;
     if (learned && _index < ids.length - 1) {

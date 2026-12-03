@@ -43,7 +43,10 @@ class SettingsScreen extends StatelessWidget {
               ),
             ],
             selected: {scope.settings.themeMode},
-            onSelectionChanged: (s) => scope.settings.setThemeMode(s.single),
+            onSelectionChanged: (s) {
+              scope.telemetry.event('theme', {'mode': s.single.name});
+              scope.settings.setThemeMode(s.single);
+            },
           ),
         ),
         const SizedBox(height: 28),
@@ -51,6 +54,7 @@ class SettingsScreen extends StatelessWidget {
         const SizedBox(height: 6),
         const _ReminderSettings(),
         const _PushSettings(),
+        const _PrivacySettings(),
         const SizedBox(height: 28),
         Text('ABOUT THE CONTENT', style: text.labelSmall),
         const SizedBox(height: 10),
@@ -67,11 +71,11 @@ class SettingsScreen extends StatelessWidget {
         const SizedBox(height: 20),
         Text('CREDITS', style: text.labelSmall),
         const SizedBox(height: 10),
-        const _InfoCard(
+        _InfoCard(
           lines: [
             AppText.tanzilCredit,
             'Fonts: Amiri, Cormorant Garamond and Manrope, under the SIL Open Font Licence.',
-            'Made by Kulmiss.',
+            'Made by Kulmiss. Version ${scope.appVersion}.',
           ],
         ),
       ],
@@ -137,6 +141,9 @@ class _ReminderSettings extends StatelessWidget {
             value: reminders.enabled,
             onChanged: (on) async {
               final ok = await reminders.setEnabled(on);
+              if (ok && context.mounted) {
+                AppScope.of(context).telemetry.event('reminder', {'on': on ? 1 : 0});
+              }
               if (!ok && context.mounted) _notificationsOff(context);
             },
           ),
@@ -187,8 +194,43 @@ class _PushSettings extends StatelessWidget {
               value: push.optedIn,
               onChanged: (on) async {
                 final ok = await push.setOptIn(on);
+                if (ok && context.mounted) {
+                  AppScope.of(context).telemetry.event('push_optin', {'on': on ? 1 : 0});
+                }
                 if (!ok && on && context.mounted) _notificationsOff(context);
               },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Shown only when Firebase is set up.
+class _PrivacySettings extends StatelessWidget {
+  const _PrivacySettings();
+
+  @override
+  Widget build(BuildContext context) {
+    final telemetry = AppScope.of(context).telemetry;
+    if (!telemetry.available) return const SizedBox.shrink();
+    final text = Theme.of(context).textTheme;
+    return ListenableBuilder(
+      listenable: telemetry,
+      builder: (context, _) => Padding(
+        padding: const EdgeInsets.only(top: 22),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('PRIVACY', style: text.labelSmall),
+            SwitchListTile(
+              key: const Key('telemetry-switch'),
+              contentPadding: EdgeInsets.zero,
+              title: const Text('Share anonymous usage and crash reports'),
+              subtitle: const Text('No name, no email, no advertising ID. Helps fix problems.'),
+              value: telemetry.enabled,
+              onChanged: telemetry.setEnabled,
             ),
           ],
         ),

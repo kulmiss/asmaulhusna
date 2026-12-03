@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../state/app_opens.dart';
 import 'push_service.dart';
 
 /// Polite opt-in for push. Never asks on the first open, asks once, and the
@@ -13,7 +14,7 @@ class PushController extends ChangeNotifier {
 
   static const optInEntry = 'push.optin.v1';
   static const askedEntry = 'push.asked.v1';
-  static const opensEntry = 'app.opens.v1';
+  static const opensEntry = AppOpens.prefsEntry;
 
   /// Ask from this app open onwards (so never on the very first open).
   static const askFromOpen = 2;
@@ -28,10 +29,9 @@ class PushController extends ChangeNotifier {
   bool get optedIn => _optedIn;
   bool get shouldAsk => available && !_asked && !_optedIn && _opens >= askFromOpen;
 
-  /// Call once per app start.
+  /// Call once per app start, after [AppOpens.increment].
   Future<void> onAppStart() async {
-    _opens = (_prefs.getInt(opensEntry) ?? 0) + 1;
-    await _prefs.setInt(opensEntry, _opens);
+    _opens = AppOpens.count(_prefs);
     if (_optedIn && available) await _service.setSubscribed(true);
     notifyListeners();
   }

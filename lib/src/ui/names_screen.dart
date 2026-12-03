@@ -79,11 +79,7 @@ class _NamesScreenState extends State<NamesScreen> {
   }
 
   void _open(BuildContext context, List<DivineName> list, int index) {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => DetailScreen(ids: [for (final n in list) n.id], initialIndex: index),
-      ),
-    );
+    Navigator.of(context).push(detailRoute(ids: [for (final n in list) n.id], initialIndex: index));
   }
 }
 

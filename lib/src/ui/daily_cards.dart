@@ -28,11 +28,9 @@ class NameOfDayCard extends StatelessWidget {
             child: InkWell(
               borderRadius: BorderRadius.circular(18),
               onTap: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => DetailScreen(
-                    ids: [for (final n in scope.names.names) n.id],
-                    initialIndex: name.id - 1,
-                  ),
+                detailRoute(
+                  ids: [for (final n in scope.names.names) n.id],
+                  initialIndex: name.id - 1,
                 ),
               ),
               child: Ink(
@@ -125,6 +123,9 @@ class PushAskCard extends StatelessWidget {
                   TextButton(
                     onPressed: () async {
                       final on = await push.accept();
+                      if (on && context.mounted) {
+                        AppScope.of(context).telemetry.event('push_optin', {'on': 1});
+                      }
                       if (!on && context.mounted) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(

@@ -1,5 +1,7 @@
 # Push (FCM) setup: your steps
 
+> The full guide (keystore, Firebase, Play Console) is [`firebase-play-setup.md`](firebase-play-setup.md).
+
 The app works **without** this. Push stays off and the "Stay in touch?" card never appears until
 `android/app/google-services.json` exists. **Never commit that file** (it is in `.gitignore`).
 
