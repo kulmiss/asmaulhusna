@@ -11,6 +11,7 @@ the exact Play download here (that needs Google's bundletool).
 | Before (Phase 4 assets) | 23.4 MB |
 | Smaller Latin fonts + smaller PNGs (same pixels) | 23.1 MB |
 | Plus `--split-debug-info` | **22.1 MB** |
+| Plus full time zone data (fixes East African zones) | **22.3 MB** |
 
 ## What uses the space (arm64 APK, before compression)
 

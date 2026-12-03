@@ -6,7 +6,6 @@ import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:timezone/data/latest.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
 import 'src/app.dart';
@@ -26,6 +25,7 @@ import 'src/state/favourites_controller.dart';
 import 'src/state/settings_controller.dart';
 import 'src/tasbih/tasbih_controller.dart';
 import 'src/telemetry/telemetry.dart';
+import 'src/time/time_zone.dart';
 import 'src/update/update_controller.dart';
 
 Future<void> main() async {
@@ -131,13 +131,16 @@ Future<void> main() async {
   });
 }
 
-/// Reminders use the phone's time zone. If it cannot be read, UTC is used.
+/// Reminders and the name of the day use the phone's time zone. If its name
+/// cannot be read or found, the phone's current offset is used (never UTC).
 Future<void> _setLocalTimeZone() async {
-  tz_data.initializeTimeZones();
+  loadTimeZoneData();
+  final offset = DateTime.now().timeZoneOffset;
   try {
     final info = await FlutterTimezone.getLocalTimezone();
-    tz.setLocalLocation(tz.getLocation(info.identifier));
+    tz.setLocalLocation(resolveTimeZone(info.identifier, fallbackOffset: offset));
   } catch (e) {
-    debugPrint('Time zone not found, using UTC: $e');
+    debugPrint('Time zone name not readable, using the phone offset: $e');
+    tz.setLocalLocation(resolveTimeZone('', fallbackOffset: offset));
   }
 }
