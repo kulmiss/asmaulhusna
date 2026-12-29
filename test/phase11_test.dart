@@ -241,6 +241,16 @@ void main() {
     }
   });
 
+  testWidgets('switching tabs closes the search keyboard', (tester) async {
+    usePhoneSize(tester);
+    await pumpApp(tester);
+    await tester.tap(find.byKey(const Key('search')));
+    await tester.pump();
+    expect(tester.testTextInput.isVisible, isTrue);
+    await _tab(tester, 'learn');
+    expect(tester.testTextInput.isVisible, isFalse, reason: 'keyboard over the Learn tab');
+  });
+
   group('start-up', () {
     test('one failing step does not stop the next ones', () async {
       final ran = <String>[];

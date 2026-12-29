@@ -219,6 +219,30 @@ void main() {
       expect(() => NameMeanings.parseSomali(jsonEncode(raw)), throwsFormatException);
     });
 
+    test('Somali rows with wrong or repeated ids are refused', () {
+      Map<String, Object?> fresh() =>
+          jsonDecode(File('content/names-somali.json').readAsStringSync()) as Map<String, Object?>;
+      List<Map<String, Object?>> rowsOf(Map<String, Object?> raw) =>
+          (raw['names']! as List<Object?>).cast<Map<String, Object?>>();
+      // A repeated id would put a meaning on the wrong name.
+      final repeated = fresh();
+      rowsOf(repeated)[5]['id'] = 5;
+      expect(() => NameMeanings.parseSomali(jsonEncode(repeated)), throwsFormatException);
+      // Swapped rows.
+      final swapped = fresh();
+      final rows = rowsOf(swapped);
+      final first = rows[0];
+      rows[0] = rows[1];
+      rows[1] = first;
+      expect(() => NameMeanings.parseSomali(jsonEncode(swapped)), throwsFormatException);
+      // A row that is not an object, or a missing list: a clear FormatException.
+      final broken = fresh();
+      (broken['names']! as List<Object?>)[3] = 'x';
+      expect(() => NameMeanings.parseSomali(jsonEncode(broken)), throwsFormatException);
+      expect(() => NameMeanings.parseSomali('{}'), throwsFormatException);
+      expect(() => NameMeanings.parseSomali('[]'), throwsFormatException);
+    });
+
     testWidgets('a drafted Somali meaning shows "needs review" until approved', (tester) async {
       usePhoneSize(tester);
       final handle = tester.ensureSemantics();
