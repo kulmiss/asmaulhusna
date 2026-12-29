@@ -1,5 +1,7 @@
 // Every screen on very different phones: small, landscape and tablet,
 // in English and Somali, at 100%, 150% and 200% text. No overflow, no error.
+import 'dart:math';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -50,7 +52,10 @@ final Map<String, Future<void> Function(WidgetTester)> _screens = {
     await _nav(t, 'nav-quiz');
     await t.tap(find.byKey(const Key('quiz-start-10')));
     await t.pumpAndSettle();
-    await t.tap(find.byKey(const Key('quiz-option-0')));
+    // In landscape with big text the answers are below the question.
+    final option = find.byKey(const Key('quiz-option-0'));
+    await t.scrollUntilVisible(option, 200, scrollable: find.byType(Scrollable).last);
+    await t.tap(option);
     await t.pumpAndSettle();
   },
   'favourites': (t) => _nav(t, 'nav-favourites'),
@@ -64,6 +69,8 @@ const _sizes = {
   'tablet': Size(800, 1280),
 };
 
+const quizSeed = int.fromEnvironment('QUIZ_SEED', defaultValue: 7);
+
 void main() {
   for (final size in _sizes.entries) {
     for (final lang in ['en', 'so']) {
@@ -75,7 +82,12 @@ void main() {
             tester.platformDispatcher.textScaleFactorTestValue = scale;
             addTearDown(tester.view.reset);
             addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-            await pumpApp(tester, language: screen.key == 'picker' ? null : lang);
+            await pumpApp(
+              tester,
+              language: screen.key == 'picker' ? null : lang,
+              // The same questions every run.
+              quizRandom: Random(quizSeed),
+            );
             await screen.value(tester);
             expect(tester.takeException(), isNull);
           });
