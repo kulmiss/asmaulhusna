@@ -2,6 +2,7 @@
 // translation files, and meanings that fall back to English.
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:asmaulhusna/l10n/app_strings.g.dart';
 import 'package:asmaulhusna/src/data/divine_name.dart';
@@ -62,7 +63,10 @@ final Map<String, Future<void> Function(WidgetTester)> _screens = {
     await _nav(t, 'nav-quiz');
     await t.tap(find.byKey(const Key('quiz-start-10')));
     await t.pumpAndSettle();
-    await t.tap(find.byKey(const Key('quiz-option-0')));
+    // With big text the answers can be below the question.
+    final option = find.byKey(const Key('quiz-option-0'));
+    await t.scrollUntilVisible(option, 200, scrollable: find.byType(Scrollable).last);
+    await t.tap(option);
     await t.pumpAndSettle();
   },
   'favourites': (t) => _nav(t, 'nav-favourites'),
@@ -175,7 +179,7 @@ void main() {
     for (final e in _screens.entries) {
       testWidgets(e.key, (tester) async {
         usePhoneSize(tester);
-        await pumpApp(tester, language: 'so', firebase: true);
+        await pumpApp(tester, language: 'so', firebase: true, quizRandom: Random(7));
         await e.value(tester);
         final shown = _visibleTexts(tester);
         expect(shown.intersection(englishOnly), isEmpty);

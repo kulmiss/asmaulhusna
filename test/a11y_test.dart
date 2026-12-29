@@ -6,6 +6,8 @@
 // 1.06 for text that measures 5:1 or more). So this test reads the real
 // colour of every visible text and icon on screen and checks it, with the
 // WCAG formula, against every paper colour of that theme.
+import 'dart:math';
+
 import 'package:asmaulhusna/src/theme/lantern_theme.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -99,7 +101,10 @@ final Map<String, Go> screens = {
     await _tab(t, 'quiz');
     await t.tap(find.byKey(const Key('quiz-start-10')));
     await t.pumpAndSettle();
-    await t.tap(find.byKey(const Key('quiz-option-0')));
+    // With big text the answers can be below the question.
+    final option = find.byKey(const Key('quiz-option-0'));
+    await t.scrollUntilVisible(option, 200, scrollable: find.byType(Scrollable).last);
+    await t.tap(option);
     await t.pumpAndSettle();
   },
   'favourites': (t) => _tab(t, 'favourites'),
@@ -122,7 +127,7 @@ void main() {
           tester.platformDispatcher.platformBrightnessTestValue = b;
           addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
           final handle = tester.ensureSemantics();
-          await pumpApp(tester, firebase: true, language: lang);
+          await pumpApp(tester, firebase: true, language: lang, quizRandom: Random(7));
           await e.value(tester);
           expect(textContrastProblems(tester, b), isEmpty);
           await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
@@ -139,7 +144,7 @@ void main() {
         usePhoneSize(tester);
         tester.platformDispatcher.textScaleFactorTestValue = 2.0;
         addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-        await pumpApp(tester, firebase: true, language: lang);
+        await pumpApp(tester, firebase: true, language: lang, quizRandom: Random(7));
         await e.value(tester);
         expect(tester.takeException(), isNull);
       });
