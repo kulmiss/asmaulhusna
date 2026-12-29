@@ -18,6 +18,7 @@ import 'package:asmaulhusna/src/state/settings_controller.dart';
 import 'package:asmaulhusna/src/tasbih/tasbih_controller.dart';
 import 'package:asmaulhusna/src/telemetry/telemetry.dart';
 import 'package:asmaulhusna/src/update/update_controller.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -126,6 +127,8 @@ Future<TestApp> pumpApp(
   NamesRepository? names,
   NameMeanings meanings = NameMeanings.none,
   String? language = 'en',
+  // The phone's clock style (null: the test default, 12-hour).
+  bool? use24HourClock,
 }) async {
   SharedPreferences.setMockInitialValues({
     SettingsController.languageKey: ?language,
@@ -191,25 +194,33 @@ Future<TestApp> pumpApp(
   addTearDown(fakePush.close);
   addTearDown(updateFake.close);
   addTearDown(app.updates.dispose);
+  final appWidget = AsmaulHusnaApp(
+    names: names,
+    meanings: meanings,
+    favourites: app.favourites,
+    settings: app.settings,
+    audio: app.audio,
+    daily: app.daily,
+    reminders: app.reminders,
+    push: app.push,
+    learn: app.learn,
+    tasbih: app.tasbih,
+    telemetry: app.telemetry,
+    updates: app.updates,
+    review: app.review,
+    appVersion: '1.0.0 ($versionCode)',
+    openNameRequests: app.openRequests.stream,
+    quizRandom: quizRandom,
+  );
   await tester.pumpWidget(
-    AsmaulHusnaApp(
-      names: names,
-      meanings: meanings,
-      favourites: app.favourites,
-      settings: app.settings,
-      audio: app.audio,
-      daily: app.daily,
-      reminders: app.reminders,
-      push: app.push,
-      learn: app.learn,
-      tasbih: app.tasbih,
-      telemetry: app.telemetry,
-      updates: app.updates,
-      review: app.review,
-      appVersion: '1.0.0 ($versionCode)',
-      openNameRequests: app.openRequests.stream,
-      quizRandom: quizRandom,
-    ),
+    use24HourClock == null
+        ? appWidget
+        : Builder(
+            builder: (context) => MediaQuery(
+              data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: use24HourClock),
+              child: appWidget,
+            ),
+          ),
   );
   await tester.pumpAndSettle();
   return app;

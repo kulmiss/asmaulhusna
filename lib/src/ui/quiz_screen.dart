@@ -28,12 +28,15 @@ class _QuizScreenState extends State<QuizScreen> {
   int _score = 0;
 
   void _start(int length) {
+    final scope = AppScope.of(context);
+    // The quiz keeps the language it started in, even if it is changed meanwhile.
+    final language = context.strings.languageCode;
     setState(() {
       _questions = buildQuiz(
-        AppScope.of(context).names.names,
+        scope.names.names,
         length: length,
         random: widget.random,
-        meaningOf: context.meaningOf,
+        meaningOf: (n) => scope.meanings.meaning(n, language),
       );
       _index = 0;
       _picked = null;
@@ -56,6 +59,7 @@ class _QuizScreenState extends State<QuizScreen> {
   }
 
   void _next() {
+    if (_picked == null) return; // a second fast tap: this question is already done
     setState(() {
       _index++;
       _picked = null;

@@ -130,6 +130,8 @@ ui,pickerTitle,Choose your language,Dooro luqaddaada,"Draft translation by Claud
 ui,pickerNote,You can change this later in Settings.,Waxaad tan mar dambe ka beddeli kartaa Dejinta.,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
 ui,pickerContinue,Continue,Sii wad,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
 ui,reminderTitle,Name of the day · {name},Magaca maanta · {name},"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,reminderBackupTitle,Name of the day,Magaca maanta,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
+ui,reminderBackupBody,Tap to see today's name.,Taabo si aad u aragto magaca maanta.,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
 ui,channelDailyName,Name of the day,Magaca maanta,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
 ui,channelDailyDescription,A gentle daily reminder of the name of the day,Xasuusin maalinle ah oo deggan oo ku saabsan magaca maanta,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review
 ui,channelUpdatesName,Updates,Cusboonaysiin,"Draft translation by Claude (AI), UI text only. Needs a Somali speaker's review.",needs_review

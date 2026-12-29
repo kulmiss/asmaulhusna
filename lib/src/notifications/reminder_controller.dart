@@ -69,10 +69,15 @@ List<PlannedReminder> planReminders({
   ];
 }
 
-/// Optional daily reminder. Inexact (may come a few minutes late) and needs no
-/// exact-alarm permission. Because each day has a different name, it schedules
-/// the next [daysAhead] days one by one and refreshes them each time the app
-/// starts.
+/// Optional daily reminder. On time when the user allows "Alarms & reminders"
+/// (exact alarms); otherwise inexact (Android 12+ may deliver it up to about an
+/// hour late). Because each day has a different name, it schedules the next
+/// [daysAhead] days one by one and refreshes them each time the app starts.
+/// After those days, one repeating backup reminder ("Name of the day") keeps
+/// coming every day, in case the app is not opened for a long time.
+///
+/// Changes run one at a time, in order, so a double tap or a change during
+/// planning can never leave old reminders behind.
 class ReminderController extends ChangeNotifier {
   ReminderController({
     required SharedPreferences prefs,
@@ -98,6 +103,9 @@ class ReminderController extends ChangeNotifier {
     }
   }
 
+  /// The repeating backup reminder after the planned days.
+  static const backupNotificationId = firstNotificationId + 63;
+
   final SharedPreferences _prefs;
   final LocalNotifier _notifier;
   final NamesRepository _names;
@@ -114,13 +122,24 @@ class ReminderController extends ChangeNotifier {
   bool get enabled => _enabled;
   ReminderTime get time => _time;
 
-  /// Turning on asks for notification permission first. Returns false (and
-  /// stays off) when the user does not allow notifications.
   /// True when reminders are planned as exact alarms (they arrive on time).
   bool get onTime => _onTime;
   bool _onTime = false;
 
-  Future<bool> setEnabled(bool on) async {
+  /// The last change in line; each new one waits for it.
+  Future<void> _line = Future.value();
+
+  Future<T> _inLine<T>(Future<T> Function() change) {
+    final result = _line.then((_) => change());
+    _line = result.then<void>((_) {}, onError: (Object _) {});
+    return result;
+  }
+
+  /// Turning on asks for notification permission first. Returns false (and
+  /// stays off) when the user does not allow notifications.
+  Future<bool> setEnabled(bool on) => _inLine(() => _setEnabled(on));
+
+  Future<bool> _setEnabled(bool on) async {
     if (on == _enabled) return true;
     if (on && !await _notifier.requestPermission()) return false;
     // Ask once for "Alarms & reminders". If refused, reminders still work,
@@ -129,26 +148,28 @@ class ReminderController extends ChangeNotifier {
     _enabled = on;
     await _prefs.setBool(enabledEntry, on);
     notifyListeners();
-    await reschedule();
+    await _reschedule();
     return true;
   }
 
-  Future<void> setTime(ReminderTime t) async {
+  Future<void> setTime(ReminderTime t) => _inLine(() async {
     if (t == _time) return;
     _time = t;
     await _prefs.setString(timeEntry, t.label);
     notifyListeners();
-    await reschedule();
-  }
+    await _reschedule();
+  });
 
   /// The "Allow on-time reminders" button: asks again, then plans again.
-  Future<void> askOnTime() async {
+  Future<void> askOnTime() => _inLine(() async {
     await _notifier.requestExactPermission();
-    await reschedule();
-  }
+    await _reschedule();
+  });
 
   /// Replaces all reminders with a fresh plan (or none when off).
-  Future<void> reschedule() async {
+  Future<void> reschedule() => _inLine(_reschedule);
+
+  Future<void> _reschedule() async {
     await _notifier.cancel(ownedIds);
     if (!_enabled) return;
     final exact = await _notifier.canScheduleExact();
@@ -170,6 +191,22 @@ class ReminderController extends ChangeNotifier {
             payload: payloadForName(name.id),
           );
         }(),
+      // Backup: every day after the planned days, until the app plans again.
+      ScheduledNote(
+        notificationId: backupNotificationId,
+        when: tz.TZDateTime(
+          plan.last.when.location,
+          plan.last.when.year,
+          plan.last.when.month,
+          plan.last.when.day + 1,
+          _time.hour,
+          _time.minute,
+        ),
+        title: strings.reminderBackupTitle,
+        body: strings.reminderBackupBody,
+        payload: todayPayload,
+        repeatDaily: true,
+      ),
     ], exact: exact);
   }
 }

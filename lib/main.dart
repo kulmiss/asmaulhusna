@@ -25,6 +25,7 @@ import 'src/push/push_service.dart';
 import 'src/review/review_controller.dart';
 import 'src/state/app_opens.dart';
 import 'src/state/favourites_controller.dart';
+import 'src/startup.dart';
 import 'src/state/settings_controller.dart';
 import 'src/tasbih/tasbih_controller.dart';
 import 'src/telemetry/telemetry.dart';
@@ -46,8 +47,10 @@ Future<void> main() async {
   // Firebase is optional: without google-services.json all of this is off.
   final firebaseReady = await initFirebase();
   final Telemetry telemetryService = firebaseReady
-      ? await FirebaseTelemetry.create(
-          enabled: prefs.getBool(TelemetryController.prefsEntry) ?? true,
+      ? await createTelemetrySafely(
+          () => FirebaseTelemetry.create(
+            enabled: prefs.getBool(TelemetryController.prefsEntry) ?? true,
+          ),
         )
       : const NoTelemetry();
   final telemetry = TelemetryController(prefs, telemetryService);
@@ -71,10 +74,12 @@ Future<void> main() async {
     await routePushTap(tap, openName: openRequests.add, opener: linkOpener);
   }
 
+  final daily = DailyController(now: DateTime.now, count: names.names.length);
+  PushTap? notificationTap(String? payload) =>
+      tapFromNotificationPayload(payload, todayId: daily.todayId, maxNameId: names.names.length);
+
   final notifier = PluginLocalNotifier(strings: () => stringsFor(settings.language));
-  await notifier.init(
-    onOpen: (payload) => unawaited(openTap(tapFromPayload(payload, maxNameId: names.names.length))),
-  );
+  await notifier.init(onOpen: (payload) => unawaited(openTap(notificationTap(payload))));
 
   final pushService = FirebasePushService.create(firebaseReady: firebaseReady);
   final push = PushController(prefs: prefs, service: pushService);
@@ -109,7 +114,7 @@ Future<void> main() async {
       favourites: FavouritesController(prefs, maxId: names.names.length),
       settings: settings,
       audio: AudioController(audioCatalog),
-      daily: DailyController(now: DateTime.now, count: names.names.length),
+      daily: daily,
       reminders: reminders,
       push: push,
       learn: LearnController(prefs, maxId: names.names.length),
@@ -122,22 +127,39 @@ Future<void> main() async {
     ),
   );
 
-  // After the first frame: work that must not slow down the start.
+  // After the first frame: work that must not slow down the start. Each step
+  // runs even if an earlier one fails; failures go to the crash reports.
   WidgetsBinding.instance.addPostFrameCallback((_) async {
-    await openTap(tapFromPayload(await notifier.launchPayload(), maxNameId: names.names.length));
-    await reminders.reschedule(); // keeps the next 30 days fresh
-    await push.onAppStart();
-    pushService.openedTaps.listen((tap) => unawaited(openTap(tap)));
-    pushService.foregroundMessages.listen(
-      (m) => notifier.showNow(
-        notificationId: 2000 + DateTime.now().millisecondsSinceEpoch % 1000,
-        channel: Channels.updates,
-        title: m.title,
-        body: m.body,
-        payload: payloadForTap(m.tap),
-      ),
+    await runStartupSteps(
+      [
+        (
+          'open tapped notification',
+          () async => openTap(notificationTap(await notifier.launchPayload())),
+        ),
+        ('plan reminders', reminders.reschedule), // keeps the next 30 days fresh
+        ('push', push.onAppStart),
+        (
+          'push listeners',
+          () async {
+            pushService.openedTaps.listen((tap) => unawaited(openTap(tap)));
+            pushService.foregroundMessages.listen(
+              (m) => notifier.showNow(
+                notificationId: 2000 + DateTime.now().millisecondsSinceEpoch % 1000,
+                channel: Channels.updates,
+                title: m.title,
+                body: m.body,
+                payload: payloadForTap(m.tap),
+              ),
+            );
+          },
+        ),
+        ('in-app update', updates.run),
+      ],
+      onError: (step, error, stack) {
+        debugPrint('Start-up step "$step" failed: $error');
+        if (telemetry.enabled) unawaited(telemetryService.recordError(error, stack, fatal: false));
+      },
     );
-    await updates.run();
   });
 }
 

@@ -38,7 +38,8 @@ void main() {
       await _turnOn(tester);
       expect(app.reminders.enabled, isTrue);
       expect(app.notifier.lastExact, isFalse);
-      expect(app.notifier.scheduled, hasLength(30));
+      expect(app.notifier.scheduled.where((n) => !n.repeatDaily), hasLength(30));
+      expect(app.notifier.scheduled.where((n) => n.repeatDaily), hasLength(1));
       expect(find.textContaining('up to an hour late'), findsOneWidget);
 
       app.notifier.grantExactOnAsk = true;

@@ -80,37 +80,10 @@ class TasbihScreen extends StatelessWidget {
     if (picked != null) await t.setGoal(picked);
   }
 
-  static Future<int?> _askNumber(BuildContext context, int current) {
-    final field = TextEditingController(text: '$current');
-    return showDialog<int>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(context.strings.dailyGoal),
-        content: TextField(
-          controller: field,
-          autofocus: true,
-          keyboardType: TextInputType.number,
-          inputFormatters: [
-            FilteringTextInputFormatter.digitsOnly,
-            LengthLimitingTextInputFormatter(4),
-          ],
-          decoration: InputDecoration(helperText: context.strings.goalRange),
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: Text(context.strings.cancel)),
-          TextButton(
-            onPressed: () {
-              final v = int.tryParse(field.text);
-              if (v != null && v >= TasbihController.minGoal && v <= TasbihController.maxGoal) {
-                Navigator.pop(context, v);
-              }
-            },
-            child: Text(context.strings.ok),
-          ),
-        ],
-      ),
-    ).whenComplete(field.dispose);
-  }
+  static Future<int?> _askNumber(BuildContext context, int current) => showDialog<int>(
+    context: context,
+    builder: (_) => _GoalNumberDialog(current: current),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -118,7 +91,8 @@ class TasbihScreen extends StatelessWidget {
     final p = LanternPalette.of(context);
     final text = Theme.of(context).textTheme;
     return ListenableBuilder(
-      listenable: t,
+      // The daily clock too: at midnight "today" starts again from 0.
+      listenable: Listenable.merge([t, AppScope.of(context).daily]),
       builder: (context, _) {
         final today = t.today(name.id);
         final total = t.total(name.id);
@@ -294,4 +268,54 @@ class _Ring extends CustomPainter {
   @override
   bool shouldRepaint(_Ring old) =>
       old.progress != progress || old.track != track || old.color != color;
+}
+
+/// Asks for a custom daily goal. Owns its text field, so the field lives as
+/// long as the dialog (also during its closing animation).
+class _GoalNumberDialog extends StatefulWidget {
+  const _GoalNumberDialog({required this.current});
+
+  final int current;
+
+  @override
+  State<_GoalNumberDialog> createState() => _GoalNumberDialogState();
+}
+
+class _GoalNumberDialogState extends State<_GoalNumberDialog> {
+  late final _field = TextEditingController(text: '${widget.current}');
+
+  @override
+  void dispose() {
+    _field.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    final v = int.tryParse(_field.text);
+    if (v != null && v >= TasbihController.minGoal && v <= TasbihController.maxGoal) {
+      Navigator.pop(context, v);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: Text(context.strings.dailyGoal),
+      content: TextField(
+        controller: _field,
+        autofocus: true,
+        keyboardType: TextInputType.number,
+        inputFormatters: [
+          FilteringTextInputFormatter.digitsOnly,
+          LengthLimitingTextInputFormatter(4),
+        ],
+        decoration: InputDecoration(helperText: context.strings.goalRange),
+        onSubmitted: (_) => _submit(),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(context.strings.cancel)),
+        TextButton(onPressed: _submit, child: Text(context.strings.ok)),
+      ],
+    );
+  }
 }

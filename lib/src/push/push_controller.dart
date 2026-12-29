@@ -47,12 +47,22 @@ class PushController extends ChangeNotifier {
 
   Future<bool> setOptIn(bool on) async {
     if (!available) return false;
-    if (on && !await _service.requestPermission()) return false;
+    if (on && !await _askPermission()) return false;
     _optedIn = on;
     await _prefs.setBool(optInEntry, on);
     notifyListeners();
     await _service.setSubscribed(on);
     return true;
+  }
+
+  /// A failing request (Play busy, no services) counts as "not allowed".
+  Future<bool> _askPermission() async {
+    try {
+      return await _service.requestPermission();
+    } catch (e) {
+      debugPrint('Push permission request failed: $e');
+      return false;
+    }
   }
 
   Future<void> _markAsked() async {

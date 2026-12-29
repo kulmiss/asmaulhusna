@@ -40,10 +40,25 @@ class NameMeanings {
 
   /// Reads content/names-somali.json. Every Somali meaning must name its
   /// source, and its status must fit (empty / needs_review / approved).
+  /// Rows must have ids 1..99 in order, so no meaning lands on the wrong name.
   static NameMeanings parseSomali(String raw) {
-    final data = jsonDecode(raw) as Map<String, Object?>;
-    final rows = (data['names']! as List<Object?>).cast<Map<String, Object?>>();
-    if (rows.length != 99) throw FormatException('Expected 99 Somali rows, got ${rows.length}');
+    final data = jsonDecode(raw);
+    final list = data is Map<String, Object?> ? data['names'] : null;
+    if (list is! List<Object?>) throw const FormatException('"names" must be a list');
+    if (list.length != 99) throw FormatException('Expected 99 Somali rows, got ${list.length}');
+    final rows = <Map<String, Object?>>[];
+    for (var i = 0; i < list.length; i++) {
+      final r = list[i];
+      if (r is! Map<String, Object?> || r['id'] != i + 1) {
+        throw FormatException('Somali row ${i + 1} must be an object with id ${i + 1}');
+      }
+      for (final field in ['meaning_so', 'meaning_so_source', 'status']) {
+        if (r[field] != null && r[field] is! String) {
+          throw FormatException('Somali row ${i + 1}: "$field" must be text');
+        }
+      }
+      rows.add(r);
+    }
     for (final r in rows) {
       final meaning = ((r['meaning_so'] as String?) ?? '').trim();
       final source = ((r['meaning_so_source'] as String?) ?? '').trim();

@@ -129,6 +129,8 @@
   "pickerNote": "Waxaad tan mar dambe ka beddeli kartaa Dejinta.",
   "pickerContinue": "Sii wad",
   "reminderTitle": "Magaca maanta · {name}",
+  "reminderBackupTitle": "Magaca maanta",
+  "reminderBackupBody": "Taabo si aad u aragto magaca maanta.",
   "channelDailyName": "Magaca maanta",
   "channelDailyDescription": "Xasuusin maalinle ah oo deggan oo ku saabsan magaca maanta",
   "channelUpdatesName": "Cusboonaysiin",

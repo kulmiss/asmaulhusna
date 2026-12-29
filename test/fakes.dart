@@ -10,6 +10,15 @@ import 'package:asmaulhusna/src/update/update_controller.dart';
 class FakeNotifier implements LocalNotifier {
   bool allow = true;
   int permissionAsks = 0;
+
+  /// When set, requestPermission waits for it (to test double taps).
+  Completer<void>? holdPermission;
+
+  /// When set, schedule waits for it (to test races).
+  Completer<void>? holdSchedule;
+
+  /// True while a schedule call is waiting on [holdSchedule].
+  bool waitingInSchedule = false;
   final List<ScheduledNote> scheduled = [];
   final List<int> cancelled = [];
   final List<String> shown = [];
@@ -29,6 +38,7 @@ class FakeNotifier implements LocalNotifier {
   @override
   Future<bool> requestPermission() async {
     permissionAsks++;
+    await holdPermission?.future;
     return allow;
   }
 
@@ -44,6 +54,11 @@ class FakeNotifier implements LocalNotifier {
 
   @override
   Future<void> schedule(List<ScheduledNote> notes, {required bool exact}) async {
+    if (holdSchedule != null) {
+      waitingInSchedule = true;
+      await holdSchedule!.future;
+      waitingInSchedule = false;
+    }
     lastExact = exact;
     scheduled.addAll(notes);
   }
@@ -75,8 +90,14 @@ class FakePush implements PushService {
   final messages = StreamController<PushMessage>.broadcast();
   final opened = StreamController<PushTap>.broadcast();
 
+  /// Makes the permission request fail, like a real PlatformException.
+  Object? failPermissionWith;
+
   @override
-  Future<bool> requestPermission() async => allow;
+  Future<bool> requestPermission() async {
+    if (failPermissionWith != null) throw failPermissionWith!;
+    return allow;
+  }
 
   @override
   Future<void> setSubscribed(bool on) async {
@@ -129,6 +150,9 @@ class FakeTelemetry implements Telemetry {
 
 class FakeUpdateService implements UpdateService {
   PlayUpdateInfo? info;
+
+  /// Makes the Play calls fail, like a real PlatformException.
+  Object? failWith;
   int flexibleStarts = 0;
   int immediateRuns = 0;
   int completes = 0;
@@ -141,13 +165,22 @@ class FakeUpdateService implements UpdateService {
   @override
   Future<bool> startFlexible() async {
     flexibleStarts++;
+    if (failWith != null) throw failWith!;
     return true;
   }
 
   @override
-  Future<void> completeFlexible() async => completes++;
+  Future<void> completeFlexible() async {
+    completes++;
+    if (failWith != null) throw failWith!;
+  }
+
   @override
-  Future<void> performImmediate() async => immediateRuns++;
+  Future<void> performImmediate() async {
+    immediateRuns++;
+    if (failWith != null) throw failWith!;
+  }
+
   @override
   Stream<void> get downloaded => _downloaded.stream;
 

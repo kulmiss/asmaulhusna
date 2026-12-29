@@ -165,7 +165,11 @@ class _ReminderSettings extends StatelessWidget {
             contentPadding: EdgeInsets.zero,
             enabled: reminders.enabled,
             title: Text(context.strings.reminderTime),
-            trailing: Text(reminders.time.label, style: text.titleMedium),
+            // In the phone's own style: "8:00 PM" or "20:00".
+            trailing: Text(
+              TimeOfDay(hour: reminders.time.hour, minute: reminders.time.minute).format(context),
+              style: text.titleMedium,
+            ),
             onTap: () async {
               final picked = await showTimePicker(
                 context: context,

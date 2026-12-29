@@ -2,6 +2,7 @@
 // translation files, and meanings that fall back to English.
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:asmaulhusna/l10n/app_strings.g.dart';
 import 'package:asmaulhusna/src/data/divine_name.dart';
@@ -62,7 +63,10 @@ final Map<String, Future<void> Function(WidgetTester)> _screens = {
     await _nav(t, 'nav-quiz');
     await t.tap(find.byKey(const Key('quiz-start-10')));
     await t.pumpAndSettle();
-    await t.tap(find.byKey(const Key('quiz-option-0')));
+    // With big text the answers can be below the question.
+    final option = find.byKey(const Key('quiz-option-0'));
+    await t.scrollUntilVisible(option, 200, scrollable: find.byType(Scrollable).last);
+    await t.tap(option);
     await t.pumpAndSettle();
   },
   'favourites': (t) => _nav(t, 'nav-favourites'),
@@ -175,7 +179,7 @@ void main() {
     for (final e in _screens.entries) {
       testWidgets(e.key, (tester) async {
         usePhoneSize(tester);
-        await pumpApp(tester, language: 'so', firebase: true);
+        await pumpApp(tester, language: 'so', firebase: true, quizRandom: Random(7));
         await e.value(tester);
         final shown = _visibleTexts(tester);
         expect(shown.intersection(englishOnly), isEmpty);
@@ -217,6 +221,30 @@ void main() {
       rows[0]['meaning_so_source'] = '';
       rows[0]['status'] = 'needs_review';
       expect(() => NameMeanings.parseSomali(jsonEncode(raw)), throwsFormatException);
+    });
+
+    test('Somali rows with wrong or repeated ids are refused', () {
+      Map<String, Object?> fresh() =>
+          jsonDecode(File('content/names-somali.json').readAsStringSync()) as Map<String, Object?>;
+      List<Map<String, Object?>> rowsOf(Map<String, Object?> raw) =>
+          (raw['names']! as List<Object?>).cast<Map<String, Object?>>();
+      // A repeated id would put a meaning on the wrong name.
+      final repeated = fresh();
+      rowsOf(repeated)[5]['id'] = 5;
+      expect(() => NameMeanings.parseSomali(jsonEncode(repeated)), throwsFormatException);
+      // Swapped rows.
+      final swapped = fresh();
+      final rows = rowsOf(swapped);
+      final first = rows[0];
+      rows[0] = rows[1];
+      rows[1] = first;
+      expect(() => NameMeanings.parseSomali(jsonEncode(swapped)), throwsFormatException);
+      // A row that is not an object, or a missing list: a clear FormatException.
+      final broken = fresh();
+      (broken['names']! as List<Object?>)[3] = 'x';
+      expect(() => NameMeanings.parseSomali(jsonEncode(broken)), throwsFormatException);
+      expect(() => NameMeanings.parseSomali('{}'), throwsFormatException);
+      expect(() => NameMeanings.parseSomali('[]'), throwsFormatException);
     });
 
     testWidgets('a drafted Somali meaning shows "needs review" until approved', (tester) async {
