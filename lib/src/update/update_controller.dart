@@ -176,20 +176,26 @@ class UpdateController extends ChangeNotifier {
       currentVersionCode: _currentVersionCode,
     );
     if (action == UpdateAction.flexible && !_flexibleDue()) action = UpdateAction.none;
-    switch (action) {
-      case UpdateAction.none:
-        break;
-      case UpdateAction.immediate:
-        onPrompt?.call('immediate');
-        await _service.performImmediate();
-      case UpdateAction.flexible:
-        onPrompt?.call('flexible');
-        await _prefs.setInt(lastFlexibleEntry, _now().millisecondsSinceEpoch);
-        _sub ??= _service.downloaded.listen((_) {
-          _readyToInstall = true;
-          notifyListeners();
-        });
-        await _service.startFlexible();
+    // Play can fail here (no network, user cancelled, Play busy). The app
+    // simply goes on; the next start tries again.
+    try {
+      switch (action) {
+        case UpdateAction.none:
+          break;
+        case UpdateAction.immediate:
+          onPrompt?.call('immediate');
+          await _service.performImmediate();
+        case UpdateAction.flexible:
+          onPrompt?.call('flexible');
+          await _prefs.setInt(lastFlexibleEntry, _now().millisecondsSinceEpoch);
+          _sub ??= _service.downloaded.listen((_) {
+            _readyToInstall = true;
+            notifyListeners();
+          });
+          await _service.startFlexible();
+      }
+    } catch (e) {
+      debugPrint('In-app update did not finish: $e');
     }
     return action;
   }
@@ -204,7 +210,11 @@ class UpdateController extends ChangeNotifier {
   Future<void> installNow() async {
     _readyToInstall = false;
     notifyListeners();
-    await _service.completeFlexible();
+    try {
+      await _service.completeFlexible();
+    } catch (e) {
+      debugPrint('Could not install the downloaded update: $e');
+    }
   }
 
   @override

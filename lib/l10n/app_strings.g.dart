@@ -137,6 +137,8 @@ abstract class AppStrings {
   String get pickerNote;
   String get pickerContinue;
   String reminderTitle(String name);
+  String get reminderBackupTitle;
+  String get reminderBackupBody;
   String get channelDailyName;
   String get channelDailyDescription;
   String get channelUpdatesName;
@@ -418,6 +420,10 @@ class AppStringsEn extends AppStrings {
   String get pickerContinue => 'Continue';
   @override
   String reminderTitle(String name) => 'Name of the day · $name';
+  @override
+  String get reminderBackupTitle => 'Name of the day';
+  @override
+  String get reminderBackupBody => 'Tap to see today\'s name.';
   @override
   String get channelDailyName => 'Name of the day';
   @override
@@ -708,6 +714,10 @@ class AppStringsSo extends AppStrings {
   String get pickerContinue => 'Sii wad';
   @override
   String reminderTitle(String name) => 'Magaca maanta · $name';
+  @override
+  String get reminderBackupTitle => 'Magaca maanta';
+  @override
+  String get reminderBackupBody => 'Taabo si aad u aragto magaca maanta.';
   @override
   String get channelDailyName => 'Magaca maanta';
   @override

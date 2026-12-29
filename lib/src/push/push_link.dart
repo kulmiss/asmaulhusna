@@ -69,6 +69,13 @@ PushTap? tapFromPayload(String? payload, {int maxNameId = 99}) {
   return link == null ? null : PushTap(link: link);
 }
 
+/// What a tapped notification opens. The daily backup reminder opens the
+/// name of the day as it is at the moment of the tap ([todayId]).
+PushTap? tapFromNotificationPayload(String? payload, {required int todayId, int maxNameId = 99}) {
+  if (parseTodayPayload(payload)) return PushTap(nameId: todayId);
+  return tapFromPayload(payload, maxNameId: maxNameId);
+}
+
 /// Opens a link outside the app.
 abstract class LinkOpener {
   /// Returns false when no app on the phone can open it.

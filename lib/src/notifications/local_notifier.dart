@@ -15,6 +15,7 @@ class ScheduledNote {
     required this.title,
     required this.body,
     required this.payload,
+    this.repeatDaily = false,
   });
 
   final int notificationId;
@@ -22,7 +23,15 @@ class ScheduledNote {
   final String title;
   final String body;
   final String payload;
+
+  /// Repeats every day at the same time (the backup after the planned days).
+  final bool repeatDaily;
 }
+
+/// Payload of the backup reminder: open today's name.
+const todayPayload = 'today';
+
+bool parseTodayPayload(String? payload) => payload == todayPayload;
 
 /// Notification channels (Android shows these in the app's settings).
 abstract final class Channels {
@@ -152,6 +161,7 @@ class PluginLocalNotifier implements LocalNotifier {
         androidScheduleMode: exact
             ? AndroidScheduleMode.exactAllowWhileIdle
             : AndroidScheduleMode.inexactAllowWhileIdle,
+        matchDateTimeComponents: n.repeatDaily ? DateTimeComponents.time : null,
         title: n.title,
         body: n.body,
         payload: n.payload,

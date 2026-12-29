@@ -276,7 +276,8 @@ class _TasbihButton extends StatelessWidget {
     final tasbih = AppScope.of(context).tasbih;
     final p = LanternPalette.of(context);
     return ListenableBuilder(
-      listenable: tasbih,
+      // The daily clock too: at midnight "today" starts again from 0.
+      listenable: Listenable.merge([tasbih, AppScope.of(context).daily]),
       builder: (context, _) {
         final today = tasbih.today(name.id);
         return OutlinedButton.icon(

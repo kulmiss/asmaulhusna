@@ -111,7 +111,8 @@ void main() {
     test('turn on: 30 reminders with the right names and texts', () async {
       final c = await make();
       expect(await c.setEnabled(true), isTrue);
-      expect(notifier.scheduled, hasLength(30));
+      expect(notifier.scheduled.where((n) => !n.repeatDaily), hasLength(30));
+      expect(notifier.scheduled.where((n) => n.repeatDaily), hasLength(1), reason: 'daily backup');
       final first = notifier.scheduled.first;
       expect(first.notificationId, ReminderController.firstNotificationId);
       expect(first.when, tz.TZDateTime(nairobi, 2026, 12, 4, 8));
@@ -127,7 +128,8 @@ void main() {
       final c = await make();
       await c.setEnabled(true);
       await c.setTime(const ReminderTime(6, 45));
-      expect(notifier.scheduled, hasLength(30));
+      expect(notifier.scheduled.where((n) => !n.repeatDaily), hasLength(30));
+      expect(notifier.scheduled.where((n) => n.repeatDaily), hasLength(1), reason: 'daily backup');
       expect(notifier.scheduled.every((n) => n.when.hour == 6 && n.when.minute == 45), isTrue);
       expect(prefs.getString(ReminderController.timeEntry), '06:45');
     });

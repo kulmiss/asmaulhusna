@@ -306,6 +306,8 @@
       }
     }
   },
+  "reminderBackupTitle": "Name of the day",
+  "reminderBackupBody": "Tap to see today's name.",
   "channelDailyName": "Name of the day",
   "channelDailyDescription": "A gentle daily reminder of the name of the day",
   "channelUpdatesName": "Updates",

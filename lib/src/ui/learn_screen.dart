@@ -51,6 +51,11 @@ class _LearnScreenState extends State<LearnScreen> {
     }
     if (!mounted) return;
     final ids = _ids!;
+    // The last one in "To learn": show the "all learned" message.
+    if (learned && _deck == _Deck.toLearn && scope.learn.toLearn.isEmpty) {
+      setState(_rebuildDeck);
+      return;
+    }
     if (learned && _index < ids.length - 1) {
       final d = Motion.of(context);
       if (d == Duration.zero) {
@@ -173,7 +178,8 @@ class _LearnScreenState extends State<LearnScreen> {
                     onPageChanged: (i) => setState(() => _index = i),
                     itemBuilder: (context, i) => Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
-                      child: FlipCard(name: scope.names.byId(ids[i])),
+                      // Keyed by name: a flipped card never stays flipped for another name.
+                      child: FlipCard(key: ValueKey(ids[i]), name: scope.names.byId(ids[i])),
                     ),
                   ),
           ),
