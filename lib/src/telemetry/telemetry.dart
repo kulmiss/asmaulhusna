@@ -127,6 +127,17 @@ class FirebaseTelemetry implements Telemetry {
   }
 }
 
+/// Starts analytics and crash reports. If that fails (for example no Play
+/// services), the app goes on without them instead of failing to start.
+Future<Telemetry> createTelemetrySafely(Future<Telemetry> Function() create) async {
+  try {
+    return await create();
+  } catch (e) {
+    debugPrint('Analytics not started, going on without it: $e');
+    return const NoTelemetry();
+  }
+}
+
 /// The user's choice (on by default), saved, applied to [Telemetry].
 class TelemetryController extends ChangeNotifier {
   TelemetryController(this._prefs, this.telemetry);

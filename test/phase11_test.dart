@@ -3,10 +3,14 @@ import 'dart:async';
 
 import 'package:asmaulhusna/src/data/name_meanings.dart';
 import 'package:asmaulhusna/src/notifications/local_notifier.dart';
+import 'package:asmaulhusna/src/notifications/reminder_controller.dart';
+import 'package:asmaulhusna/src/push/push_controller.dart';
 import 'package:asmaulhusna/src/push/push_link.dart';
+import 'package:asmaulhusna/src/telemetry/telemetry.dart';
 import 'package:asmaulhusna/src/startup.dart';
 import 'package:asmaulhusna/src/update/update_controller.dart';
 import 'package:flutter/services.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -199,6 +203,42 @@ void main() {
       await app.updates.installNow();
       expect(tester.takeException(), isNull);
     });
+  });
+
+  group('start-up robustness', () {
+    test('analytics that fails to start: the app goes on without it', () async {
+      final t = await createTelemetrySafely(() async => throw StateError('no Play services'));
+      expect(t.available, isFalse);
+      final ok = await createTelemetrySafely(() async => const NoTelemetry());
+      expect(ok, isA<NoTelemetry>());
+    });
+
+    test('a push permission error counts as "not allowed"', () async {
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await SharedPreferences.getInstance();
+      final push = PushController(
+        prefs: prefs,
+        service: FakePush()..failPermissionWith = PlatformException(code: 'busy'),
+      );
+      expect(await push.setOptIn(true), isFalse);
+      expect(push.optedIn, isFalse);
+    });
+  });
+
+  group('reminder time follows the phone clock style', () {
+    for (final (use24, shown) in [(false, '8:00 PM'), (true, '20:00')]) {
+      testWidgets(use24 ? '24-hour phone: $shown' : '12-hour phone: $shown', (tester) async {
+        usePhoneSize(tester);
+        final app = await pumpApp(tester, use24HourClock: use24);
+        await app.reminders.setEnabled(true);
+        await app.reminders.setTime(const ReminderTime(20, 0));
+        await _tab(tester, 'settings');
+        expect(
+          find.descendant(of: find.byKey(const Key('reminder-time')), matching: find.text(shown)),
+          findsOneWidget,
+        );
+      });
+    }
   });
 
   group('start-up', () {

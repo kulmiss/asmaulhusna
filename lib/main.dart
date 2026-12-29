@@ -47,8 +47,10 @@ Future<void> main() async {
   // Firebase is optional: without google-services.json all of this is off.
   final firebaseReady = await initFirebase();
   final Telemetry telemetryService = firebaseReady
-      ? await FirebaseTelemetry.create(
-          enabled: prefs.getBool(TelemetryController.prefsEntry) ?? true,
+      ? await createTelemetrySafely(
+          () => FirebaseTelemetry.create(
+            enabled: prefs.getBool(TelemetryController.prefsEntry) ?? true,
+          ),
         )
       : const NoTelemetry();
   final telemetry = TelemetryController(prefs, telemetryService);

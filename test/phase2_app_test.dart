@@ -105,7 +105,7 @@ void main() {
       hasLength(1),
       reason: 'daily backup',
     );
-    expect(find.text('08:00'), findsOneWidget);
+    expect(find.text('8:00 AM'), findsOneWidget, reason: 'shown in the phone clock style');
   });
 
   testWidgets('a tapped reminder opens that name', (tester) async {

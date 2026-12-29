@@ -337,77 +337,96 @@ class _CardFace extends StatelessWidget {
               painter: StarLatticePainter(color: p.pattern.withValues(alpha: p.patternOpacity)),
             ),
           ),
-          Column(
-            children: [
-              const ArabesqueBand(),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
-                child: Row(
-                  children: [
-                    NumberMedallion(number: name.id, size: 36),
-                    const Spacer(),
-                    if (learned) Icon(Icons.check_circle, color: p.goldText, size: 22),
-                  ],
-                ),
-              ),
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: Center(
-                    child: back
-                        ? Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(
-                                name.transliteration,
-                                textAlign: TextAlign.center,
-                                style: text.headlineMedium,
-                              ),
-                              const SizedBox(height: 10),
-                              Text(
-                                context.meaningOf(name),
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                  fontFamily: AppFonts.display,
-                                  fontStyle: FontStyle.italic,
-                                  fontWeight: FontWeight.w500,
-                                  fontSize: 22,
-                                  height: 1.3,
-                                  color: p.goldText,
+          LayoutBuilder(
+            // A short card (landscape, small phones): only the name, scaled to fit.
+            builder: (context, box) {
+              final roomy = box.maxHeight >= compactCardHeight;
+              return Column(
+                children: [
+                  if (roomy) const ArabesqueBand(),
+                  if (roomy)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+                      child: Row(
+                        children: [
+                          NumberMedallion(number: name.id, size: 36),
+                          const Spacer(),
+                          if (learned) Icon(Icons.check_circle, color: p.goldText, size: 22),
+                        ],
+                      ),
+                    ),
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      child: Center(
+                        child: back
+                            ? FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: ConstrainedBox(
+                                  constraints: BoxConstraints(
+                                    maxWidth: math.max(0, box.maxWidth - 40),
+                                  ),
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Text(
+                                        name.transliteration,
+                                        textAlign: TextAlign.center,
+                                        style: text.headlineMedium,
+                                      ),
+                                      const SizedBox(height: 10),
+                                      Text(
+                                        context.meaningOf(name),
+                                        textAlign: TextAlign.center,
+                                        style: TextStyle(
+                                          fontFamily: AppFonts.display,
+                                          fontStyle: FontStyle.italic,
+                                          fontWeight: FontWeight.w500,
+                                          fontSize: 22,
+                                          height: 1.3,
+                                          color: p.goldText,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              )
+                            : FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  name.arabic,
+                                  textDirection: TextDirection.rtl,
+                                  textScaler: TextScaler.noScaling,
+                                  style: TextStyle(
+                                    fontFamily: AppFonts.arabic,
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: 64,
+                                    height: 1.75,
+                                    color: p.arabic,
+                                  ),
                                 ),
                               ),
-                            ],
-                          )
-                        : FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Text(
-                              name.arabic,
-                              textDirection: TextDirection.rtl,
-                              textScaler: TextScaler.noScaling,
-                              style: TextStyle(
-                                fontFamily: AppFonts.arabic,
-                                fontWeight: FontWeight.w700,
-                                fontSize: 64,
-                                height: 1.75,
-                                color: p.arabic,
-                              ),
-                            ),
-                          ),
+                      ),
+                    ),
                   ),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: Text(
-                  back ? context.strings.tapSeeArabic : context.strings.tapSeeMeaning,
-                  style: text.bodySmall,
-                ),
-              ),
-              const ArabesqueBand(),
-            ],
+                  if (roomy)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: Text(
+                        back ? context.strings.tapSeeArabic : context.strings.tapSeeMeaning,
+                        style: text.bodySmall,
+                      ),
+                    ),
+                  if (roomy) const ArabesqueBand(),
+                ],
+              );
+            },
           ),
         ],
       ),
     );
   }
 }
+
+/// Below this card height the card shows only the name (no bands or hints).
+const compactCardHeight = 260.0;

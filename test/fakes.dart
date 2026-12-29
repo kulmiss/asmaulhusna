@@ -90,8 +90,14 @@ class FakePush implements PushService {
   final messages = StreamController<PushMessage>.broadcast();
   final opened = StreamController<PushTap>.broadcast();
 
+  /// Makes the permission request fail, like a real PlatformException.
+  Object? failPermissionWith;
+
   @override
-  Future<bool> requestPermission() async => allow;
+  Future<bool> requestPermission() async {
+    if (failPermissionWith != null) throw failPermissionWith!;
+    return allow;
+  }
 
   @override
   Future<void> setSubscribed(bool on) async {
